@@ -1,92 +1,62 @@
 package org.fao.geonet.schema.iso19139_rndt;
 
 import com.google.common.base.Optional;
-import jeeves.server.UserSession;
 import jeeves.server.context.ServiceContext;
-import org.fao.geonet.ApplicationContextHolder;
 import org.fao.geonet.constants.Geonet;
-import org.fao.geonet.constants.Params;
-import org.fao.geonet.domain.*;
-import org.fao.geonet.kernel.SchemaManager;
-import org.fao.geonet.kernel.ThesaurusManager;
+import org.fao.geonet.domain.AbstractMetadata;
+import org.fao.geonet.domain.Group;
+import org.fao.geonet.domain.ISODate;
+import org.fao.geonet.domain.MetadataDraft;
+import org.fao.geonet.domain.MetadataType;
 import org.fao.geonet.kernel.UpdateDatestamp;
-import org.fao.geonet.kernel.XmlSerializer;
-import org.fao.geonet.kernel.datamanager.IMetadataIndexer;
-import org.fao.geonet.kernel.datamanager.IMetadataOperations;
 import org.fao.geonet.kernel.datamanager.IMetadataSchemaUtils;
-import org.fao.geonet.kernel.datamanager.IMetadataValidator;
 import org.fao.geonet.kernel.datamanager.draft.DraftMetadataManager;
-import org.fao.geonet.kernel.schema.MetadataSchema;
 import org.fao.geonet.kernel.search.IndexingMode;
 import org.fao.geonet.kernel.search.submission.IDeletionSubmitter;
 import org.fao.geonet.kernel.search.submission.IIndexSubmitter;
-import org.fao.geonet.kernel.setting.SettingManager;
-import org.fao.geonet.kernel.setting.Settings;
-import org.fao.geonet.lib.Lib;
 import org.fao.geonet.repository.GroupRepository;
-import org.fao.geonet.repository.UserRepository;
 import org.fao.geonet.utils.Xml;
-import org.apache.commons.lang.StringUtils;
 import org.jdom.Element;
-import org.jdom.JDOMException;
-import org.jdom.Namespace;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.ConfigurableApplicationContext;
-import org.springframework.context.annotation.Lazy;
 
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
-import org.fao.geonet.kernel.datamanager.base.BaseMetadataUtils;
 
 /**
  * Metadata manager of the RNDT profile: RNDT rules when a record is inserted, on top of the working copies of
  * GeoNetwork 4. It replaces the core manager (bean "metadataManager", primary), so it extends DraftMetadataManager:
  * with BaseMetadataManager, editing an approved record changed the published record instead of creating a working
  * copy, because the core creates working copies only when the metadata manager is a DraftMetadataManager.
+ * <p>
+ * Two things are specific to RNDT:
+ * <ul>
+ * <li>update-fixed-info.xsl needs the description of the group owning the record, which holds the iPA code the
+ * profile puts in front of the file identifier (RC.3) and of the resource identifier (RC.11). It is added to the
+ * environment built by the core, see {@link #buildUpdateFixedInfoEnv};</li>
+ * <li>update-fixed-info may therefore change the UUID of a record which is being inserted, which the core does not
+ * expect: the new UUID has to be set on the record and replaced wherever the old one was used.</li>
+ * </ul>
  */
 public class RNDTMetadataManager extends DraftMetadataManager {
-    @Autowired
-    @Lazy
-    private SettingManager settingManager;
 
-    @Autowired
-    private ThesaurusManager thesaurusManager;
+    private static final Logger LOGGER_DATA_MANAGER = LoggerFactory.getLogger(Geonet.DATA_MANAGER);
 
-    @Autowired
-    private SchemaManager schemaManager;
+    private static final String RNDT_SCHEMA = "iso19139.rndt";
 
     @Autowired
     private IMetadataSchemaUtils metadataSchemaUtils;
 
     @Autowired
-    private ApplicationContext _applicationContext;
-
-    @Autowired
     private GroupRepository groupRepository;
 
-    @Autowired
-    private IMetadataOperations metadataOperations;
-
-    @Autowired
-    private IMetadataIndexer metadataIndexer;
-
-    @Autowired
-    private IMetadataValidator metadataValidator;
-
-    @Autowired(required = false)
-    private XmlSerializer xmlSerializer;
-
-    private static final Logger LOGGER_DATA_MANAGER = LoggerFactory.getLogger(Geonet.DATA_MANAGER);
-
+    /**
+     * Group owning the record being inserted. A record which is not saved yet has no id to read the group from, and
+     * update-fixed-info runs on the thread which is inserting it.
+     */
+    private final ThreadLocal<Integer> newRecordGroupOwner = new ThreadLocal<>();
 
     @Override
     public AbstractMetadata insertMetadata(ServiceContext context, AbstractMetadata newMetadata, Element metadataXml,
@@ -94,68 +64,23 @@ public class RNDTMetadataManager extends DraftMetadataManager {
                                            boolean fullRightsForGroup, IIndexSubmitter indexSubmittor) throws Exception {
         final String schema = newMetadata.getDataInfo().getSchemaId();
 
-        // Check if the schema is allowed by settings
-        String mdImportSetting = settingManager.getValue(Settings.METADATA_IMPORT_RESTRICT);
-        if (mdImportSetting != null) {
-            // Remove spaces from the list so that "iso19115-3.2018, dublin-core" will also work
-            mdImportSetting = mdImportSetting.replace(" ", "");
-        }
-        if (!StringUtils.isBlank(mdImportSetting)) {
-            if (!newMetadata.getHarvestInfo().isHarvested()
-                && !Arrays.asList(mdImportSetting.split(",")).contains(schema)) {
-                throw new IllegalArgumentException(
-                    schema + " is not permitted in the database as a non-harvested metadata.  "
-                        + "Apply a import stylesheet to convert file to allowed schemas");
-            }
-        }
-
-        // --- force namespace prefix for iso19139 metadata
-        setNamespacePrefixUsingSchemas(schema, metadataXml);
         if (newMetadata.getDataInfo().getType() == MetadataType.METADATA) {
             // This var should catch the case when a new metadata is uploaded and the UUID is recreated
-            boolean forceUFI = schema.equals("iso19139.rndt") && !newMetadata.getUuid().contains(":"); 
+            boolean forceUFI = RNDT_SCHEMA.equals(schema) && !newMetadata.getUuid().contains(":");
             if (!updateFixedInfo && forceUFI) {
                 LOGGER_DATA_MANAGER.warn("Forcing updateFixedInfo");
             }
             if (updateFixedInfo || forceUFI) {
-                String parentUuid = null;
-                metadataXml = updateFixedInfo(newMetadata.getSourceInfo().getGroupOwner(), schema, Optional.<Integer>absent(), newMetadata.getUuid(), metadataXml,
-                    parentUuid, updateDatestamp, context);
-                
-                // RNDT UFI may change the UUID by adding the IPA code
-                String oldUUID = newMetadata.getUuid();
-                String newUUID = metadataUtils.extractUUID(schema, metadataXml);
-                if(!oldUUID.equals(newUUID)) {
-                    LOGGER_DATA_MANAGER.warn("Changing metadata UUID from " + oldUUID + " --> " + newUUID);
-                    newMetadata.setUuid(newUUID);
-
-                    // check if the old UUID has to be replaced elsewhere (maybe the graphicOverview, even if it will point to a not existing resource
-                    Path styleSheet = metadataSchemaUtils.getSchemaDir(schema).resolve("rndt_replace.xsl");
-                    if(Files.exists(styleSheet)) {
-                        HashMap<String, Object> params = new HashMap<>();
-                        params.put("src", oldUUID);
-                        params.put("trg", newUUID);                                                    
-                        metadataXml = Xml.transform(metadataXml, styleSheet, params);                            
-                    }
-                }
+                // the core applies this before update-fixed-info
+                setNamespacePrefixUsingSchemas(schema, metadataXml);
+                metadataXml = updateFixedInfoOfNewRecord(context, newMetadata, metadataXml, updateDatestamp);
+                // applied here, so that the UUID it may have changed is handled below
+                updateFixedInfo = false;
             }
         }
 
-        // --- store metadata
-        final AbstractMetadata savedMetadata = getXmlSerializer().insert(newMetadata, metadataXml, context);
-
-        final String stringId = String.valueOf(savedMetadata.getId());
-        String groupId = null;
-        final Integer groupIdI = newMetadata.getSourceInfo().getGroupOwner();
-        if (groupIdI != null) {
-            groupId = String.valueOf(groupIdI);
-        }
-        metadataOperations.copyDefaultPrivForGroup(context, stringId, groupId, fullRightsForGroup);
-
-        if (indexingMode != IndexingMode.none) {
-            metadataIndexer.indexMetadata(stringId, indexSubmittor, indexingMode);
-        }
-        return savedMetadata;
+        return super.insertMetadata(context, newMetadata, metadataXml, indexingMode, updateFixedInfo, updateDatestamp,
+            fullRightsForGroup, indexSubmittor);
     }
 
     /**
@@ -175,217 +100,72 @@ public class RNDTMetadataManager extends DraftMetadataManager {
         }
     }
 
-    public Element updateFixedInfo(Integer groupOwner, String schema,
-                                   Optional<Integer> metadataId, String uuid,
-                                   Element md, String parentUuid,
-                                   UpdateDatestamp updateDatestamp,
-                                   ServiceContext context) throws Exception {
-        boolean autoFixing = settingManager.getValueAsBool(Settings.SYSTEM_AUTOFIXING_ENABLE, true);
-        if (autoFixing) {
-            LOGGER_DATA_MANAGER.debug("Autofixing is enabled, trying update-fixed-info (updateDatestamp: {})",
-                updateDatestamp.name());
+    /**
+     * Applies update-fixed-info to a record which is not saved yet and takes over the UUID it returns.
+     */
+    private Element updateFixedInfoOfNewRecord(ServiceContext context, AbstractMetadata newMetadata, Element metadataXml,
+                                               UpdateDatestamp updateDatestamp) throws Exception {
+        final String schema = newMetadata.getDataInfo().getSchemaId();
+        final String oldUuid = newMetadata.getUuid();
 
-            AbstractMetadata metadata = getMetadataIfPresent(metadataId);
-
-            String currentUuid = metadata != null ? metadata.getUuid() : null;
-            String id = metadata != null ? metadata.getId() + "" : null;
-            uuid = uuid == null ? currentUuid : uuid;
-
-
-            // add original metadata to result
-            Element result = new Element("root");
-
-            Element env = setUpEnvironment(context, md, result,schema, id, uuid,
-                parentUuid, metadataId, updateDatestamp);
-            env=addGroupToEnv(env, groupOwner);
-            result.addContent(env);
-            // apply update-fixed-info.xsl
-            Path styleSheet = metadataSchemaUtils.getSchemaDir(schema)
-                .resolve(metadata != null && metadata.getDataInfo().getType() == MetadataType.SUB_TEMPLATE
-                    ? Geonet.File.UPDATE_FIXED_INFO_SUBTEMPLATE
-                    : Geonet.File.UPDATE_FIXED_INFO);
-            result = Xml.transform(result, styleSheet);
-            return result;
-        } else {
-            LOGGER_DATA_MANAGER.debug("Autofixing is disabled, not applying update-fixed-info");
-            return md;
-        }
-    }
-
-    @Override
-    public Element updateFixedInfo( String schema,
-                                   Optional<Integer> metadataId, String uuid,
-                                   Element md, String parentUuid,
-                                   UpdateDatestamp updateDatestamp,
-                                   ServiceContext context) throws Exception {
-        boolean autoFixing = settingManager.getValueAsBool(Settings.SYSTEM_AUTOFIXING_ENABLE, true);
-        if (autoFixing) {
-            LOGGER_DATA_MANAGER.debug("Autofixing is enabled, trying update-fixed-info (updateDatestamp: {})",
-                updateDatestamp.name());
-
-            AbstractMetadata metadata = getMetadataIfPresent(metadataId);
-
-            String currentUuid = metadata != null ? metadata.getUuid() : null;
-            String id = metadata != null ? metadata.getId() + "" : null;
-            uuid = uuid == null ? currentUuid : uuid;
-
-
-            // add original metadata to result
-            Element result = new Element("root");
-
-            Element env = setUpEnvironment(context, md, result,schema, id, uuid,
-                parentUuid, metadataId, updateDatestamp);
-            if (metadata!=null) {
-                env = addGroupToEnv(env, metadata);
-            }
-            result.addContent(env);
-            // apply update-fixed-info.xsl
-            Path styleSheet = metadataSchemaUtils.getSchemaDir(schema)
-                .resolve(metadata != null && metadata.getDataInfo().getType() == MetadataType.SUB_TEMPLATE
-                    ? Geonet.File.UPDATE_FIXED_INFO_SUBTEMPLATE
-                    : Geonet.File.UPDATE_FIXED_INFO);
-            result = Xml.transform(result, styleSheet);
-            return result;
-        } else {
-            LOGGER_DATA_MANAGER.debug("Autofixing is disabled, not applying update-fixed-info");
-            return md;
-        }
-    }
-
-    private Element setUpEnvironment(ServiceContext context, Element md,
-                                     Element result, String schema, String id, String uuid,
-                                     String parentUuid, Optional<Integer> metadataId,
-                                     UpdateDatestamp updateDatestamp) throws JDOMException, SQLException, IOException {
-        // --- setup environment
-        Element env = new Element("env");
-        env.addContent(new Element("id").setText(id));
-        env.addContent(new Element("uuid").setText(uuid));
-
-        env.addContent(thesaurusManager.buildResultfromThTable(context));
-
-        Element schemaLoc = new Element("schemaLocation");
-        schemaLoc.setAttribute(schemaManager.getSchemaLocation(schema, context));
-        env.addContent(schemaLoc);
-
-        if (updateDatestamp == UpdateDatestamp.YES) {
-            env.addContent(new Element("changeDate").setText(new ISODate().toString()));
-        }
-        if (parentUuid != null) {
-            env.addContent(new Element("parentUuid").setText(parentUuid));
-        }
-        if (metadataId.isPresent()) {
-            final Path resourceDir = Lib.resource.getDir(Params.Access.PRIVATE, metadataId.get());
-            env.addContent(new Element("datadir").setText(resourceDir.toString()));
+        newRecordGroupOwner.set(newMetadata.getSourceInfo().getGroupOwner());
+        try {
+            metadataXml = updateFixedInfo(schema, Optional.<Integer>absent(), oldUuid, metadataXml, null,
+                updateDatestamp, context);
+        } finally {
+            newRecordGroupOwner.remove();
         }
 
-        // add user information to env if user is authenticated (should be)
-        Element elUser = new Element("user");
-        UserSession usrSess = context.getUserSession();
-        if (usrSess.isAuthenticated()) {
-            String myUserId = usrSess.getUserId();
-            User user = getApplicationContext().getBean(UserRepository.class).findOne(myUserId);
-            if (user != null) {
-                Element elUserDetails = new Element("details");
-                elUserDetails.addContent(new Element("surname").setText(user.getSurname()));
-                elUserDetails.addContent(new Element("firstname").setText(user.getName()));
-                elUserDetails.addContent(new Element("organisation").setText(user.getOrganisation()));
-                elUserDetails.addContent(new Element("username").setText(user.getUsername()));
-                elUser.addContent(elUserDetails);
-                env.addContent(elUser);
+        // RNDT UFI may change the UUID by adding the IPA code
+        String newUuid = metadataUtils.extractUUID(schema, metadataXml);
+        if (!oldUuid.equals(newUuid)) {
+            LOGGER_DATA_MANAGER.warn("Changing metadata UUID from " + oldUuid + " --> " + newUuid);
+            newMetadata.setUuid(newUuid);
+
+            // check if the old UUID has to be replaced elsewhere (maybe the graphicOverview, even if it will point to a not existing resource
+            Path styleSheet = metadataSchemaUtils.getSchemaDir(schema).resolve("rndt_replace.xsl");
+            if (Files.exists(styleSheet)) {
+                HashMap<String, Object> params = new HashMap<>();
+                params.put("src", oldUuid);
+                params.put("trg", newUuid);
+                metadataXml = Xml.transform(metadataXml, styleSheet, params);
             }
         }
-
-        // Remove the 'geonet' namespace to avoid adding it to the
-        // processed elements in updated-fixed-info
-        md.removeNamespaceDeclaration(Geonet.Namespaces.GEONET);
-        result.addContent(md);
-        // add 'environment' to result
-        env.addContent(new Element("siteURL").setText(settingManager.getSiteURL(context)));
-        env.addContent(new Element("nodeURL").setText(settingManager.getNodeURL()));
-        env.addContent(new Element("node").setText(context.getNodeId()));
-
-        // Settings were defined as an XML starting with root named config
-        // Only second level elements are defined (under system).
-        List<?> config = settingManager.getAllAsXML(true).cloneContent();
-        for (Object c : config) {
-            Element settings = (Element) c;
-            env.addContent(settings);
-        }
-    return env;
-    }
-
-    private AbstractMetadata getMetadataIfPresent(Optional<Integer> metadataId){
-        if (metadataId.isPresent()) {
-            return metadataUtils.findOne(metadataId.get());
-        }
-        return null;
-    }
-
-
-    private Group getGroup(Integer groupOwner){
-        // Records may have no owner group (e.g. imported or harvested): findById does not accept null
-        return groupOwner == null ? null : groupRepository.findById(groupOwner).orElse(null);
-    }
-
-    private Element addGroupToEnv(Element env, AbstractMetadata metadata){
-        return addGroupToEnv(env, metadata.getSourceInfo().getGroupOwner());
-    }
-
-    private Element addGroupToEnv(Element env, Integer groupOwner){
-            Group group=getGroup(groupOwner);
-            Element groupEl = new Element ("group");
-            // No group, or a group without description: no iPA code (update-fixed-info.xsl keeps the identifier)
-            String description = group == null || group.getDescription() == null ? "" : group.getDescription();
-            groupEl.addContent(new Element("description").setText(description));
-            env.addContent(groupEl);
-            return env;
-    }
-
-    private ApplicationContext getApplicationContext() {
-        final ConfigurableApplicationContext applicationContext = ApplicationContextHolder.get();
-        return applicationContext == null ? _applicationContext : applicationContext;
+        return metadataXml;
     }
 
     /**
-     * @param md
-     * @throws Exception
+     * Adds to the environment of update-fixed-info.xsl the group owning the record, which the core does not provide
+     * (GeoNetwork issue #9619).
      */
-    private void setNamespacePrefixUsingSchemas(String schema, Element md) throws Exception {
-        // --- if the metadata has no namespace or already has a namespace prefix
-        // --- then we must skip this phase
-        Namespace ns = md.getNamespace();
-        if (ns == Namespace.NO_NAMESPACE)
-            return;
+    @Override
+    protected Element buildUpdateFixedInfoEnv(String schema, Optional<Integer> metadataId, String uuid,
+                                              String parentUuid, UpdateDatestamp updateDatestamp,
+                                              AbstractMetadata metadata, ServiceContext context) throws Exception {
+        Element env = super.buildUpdateFixedInfoEnv(schema, metadataId, uuid, parentUuid, updateDatestamp, metadata,
+            context);
 
-        MetadataSchema mds = schemaManager.getSchema(schema);
-
-        // --- get the namespaces and add prefixes to any that are
-        // --- default (ie. prefix is '') if namespace match one of the schema
-        ArrayList<Namespace> nsList = new ArrayList<Namespace>();
-        nsList.add(ns);
-        @SuppressWarnings("unchecked")
-        List<Namespace> additionalNamespaces = md.getAdditionalNamespaces();
-        nsList.addAll(additionalNamespaces);
-        for (Object aNsList : nsList) {
-            Namespace aNs = (Namespace) aNsList;
-            if (aNs.getPrefix().equals("")) { // found default namespace
-                String prefix = mds.getPrefix(aNs.getURI());
-                if (prefix == null) {
-                    LOGGER_DATA_MANAGER.warn(
-                        "Metadata record contains a default namespace {} (with no prefix) which does not match any {} schema's namespaces.",
-                        aNs.getURI(), schema);
-                }
-                ns = Namespace.getNamespace(prefix, aNs.getURI());
-                metadataValidator.setNamespacePrefix(md, ns);
-                if (!md.getNamespace().equals(ns)) {
-                    md.removeNamespaceDeclaration(aNs);
-                    md.addNamespaceDeclaration(ns);
-                }
-            }
+        // gmd:dateStamp is taken from env/changeDate and has to be the date of this change, while the core puts
+        // there the change date recorded on the record
+        Element changeDate = env.getChild("changeDate");
+        if (changeDate != null) {
+            changeDate.setText(new ISODate().toString());
         }
+
+        return addGroupToEnv(env, metadata != null
+            ? metadata.getSourceInfo().getGroupOwner()
+            : newRecordGroupOwner.get());
     }
 
-    public XmlSerializer getXmlSerializer() {
-        return xmlSerializer;
+    private Element addGroupToEnv(Element env, Integer groupOwner) {
+        // Records may have no owner group (e.g. imported or harvested): findById does not accept null
+        Group group = groupOwner == null ? null : groupRepository.findById(groupOwner).orElse(null);
+
+        Element groupEl = new Element("group");
+        // No group, or a group without description: no iPA code (update-fixed-info.xsl keeps the identifier)
+        String description = group == null || group.getDescription() == null ? "" : group.getDescription();
+        groupEl.addContent(new Element("description").setText(description));
+        env.addContent(groupEl);
+        return env;
     }
 }
