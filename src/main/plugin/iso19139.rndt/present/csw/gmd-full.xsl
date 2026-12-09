@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   CSW output (gmd, full) of RNDT records: the iso19139 one of the GeoNetwork
-  core, plus the RNDT rules of the GeoNetwork 3 version of this plugin.
+  core, plus the RNDT rules of the GeoNetwork 3 version of this plugin, and
+  without the individual name of the contacts.
 -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:gco="http://www.isotc211.org/2005/gco"
@@ -11,6 +12,7 @@
                 version="2.0">
 
   <xsl:import href="../../../iso19139/present/csw/gmd-full.xsl"/>
+  <xsl:import href="hide-individual-name.xsl"/>
 
   <!-- The RNDT harvester does not recognise gmx:MimeFileType. -->
   <xsl:template match="gmx:MimeFileType">
