@@ -653,7 +653,6 @@
             -->
             <action type="add"
                     btnLabel="bnt_test"
-                    name="gmd:descriptiveKeywords"
                     or="descriptiveKeywords"
                     in="/gmd:MD_Metadata/gmd:identificationInfo/*"
 
@@ -1217,7 +1216,7 @@
           <field
             xpath="/gmd:MD_Metadata/gmd:identificationInfo/*/gmd:citation/gmd:CI_Citation/gmd:otherCitationDetails"/>
 
-          <action name="gmd:otherCitationsDetails" type="add" btnLabel="otherCitationDetails"
+          <action type="add" btnLabel="otherCitationDetails"
                   or="otherCitationDetails"
                   in="/gmd:MD_Metadata/gmd:identificationInfo/*/gmd:citation/gmd:CI_Citation"
                   if="count(gmd:MD_Metadata/gmd:identificationInfo/*/gmd:citation/gmd:CI_Citation/gmd:otherCitationDetails)=0">
@@ -2797,7 +2796,7 @@
 
           </field>
 
-          <action type="add" name="gmd:distributionFormat" or="distributionFormat" btnLabel="distributionFormat"
+          <action type="add" or="distributionFormat" btnLabel="distributionFormat"
                   in="/gmd:MD_Metadata/gmd:distributionInfo/gmd:MD_Distribution"
           >
             <template>
@@ -3214,7 +3213,6 @@
 
           <action type="add"
                   btnLabel="containsOperations"
-                  name="srv:containsOperations"
                   or="containsOperations"
                   in="/gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification"
                   if="count(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification) > 0">
@@ -3540,7 +3538,7 @@
             </template>
           </field>
 
-          <action type="add" name="serviceSpecification" or="report"
+          <action type="add" or="report"
                   btnLabel="conformitySpecifications"
                   in="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality"
                   if="count(gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/
@@ -4390,7 +4388,7 @@
 
         <section name="spatialRepresentation">
           <field xpath ="/gmd:MD_Metadata/gmd:spatialRepresentationInfo/*/gmd:numberOfDimensions"/>
-          <action type="add" name="gmd:numberOfDimensions"
+          <action type="add"
                   btnLabel="numberOfDimensions"
                   or ="numberOfDimensions"
                   in = "/gmd:MD_Metadata/gmd:spatialRepresentationInfo/*"
@@ -4409,7 +4407,6 @@
 
           <action type="add"
                   btnLabel="axisDimensionProperties"
-                  name="axisDimensionProperty"
                   or ="axisDimensionProperties"
                   in = "/gmd:MD_Metadata/gmd:spatialRepresentationInfo/*"
           >
@@ -4471,7 +4468,7 @@
                 </template>
               </field>
 
-              <action type="add" btnLabel="cornerPoints" name="gmd:cornerPoints" or="cornerPoints" 
+              <action type="add" btnLabel="cornerPoints" or="cornerPoints" 
                       in ="/gmd:MD_Metadata/gmd:spatialRepresentationInfo/gmd:MD_Georectified">
                 <template>
                   <snippet>
@@ -4503,7 +4500,7 @@
 
             <field xpath="/gmd:MD_Metadata/gmd:spatialRepresentationInfo/gmd:MD_Georeferenceable/gmd:georeferencedParameters"/>
 
-            <action type="add" name="georeferencedParameters" or="georeferencedParameters" in ="/gmd:MD_Metadata/gmd:spatialRepresentationInfo/gmd:MD_Georeferenceable">
+            <action type="add" or="georeferencedParameters" in ="/gmd:MD_Metadata/gmd:spatialRepresentationInfo/gmd:MD_Georeferenceable">
               <template>
                 <snippet>
                   <gmd:georeferencedParameters>
@@ -4744,7 +4741,7 @@
             </template>
           </action>
 
-          <action type="add" name="serviceSpecification" or="report"
+          <action type="add" or="report"
                   btnLabel="conformitySpecifications"
                   in="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality"
                   if="(count(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification) > 0 and

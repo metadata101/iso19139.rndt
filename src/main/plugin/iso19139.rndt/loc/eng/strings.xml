@@ -24,4 +24,12 @@
   <datasetAndSeries>Dataset e serie</datasetAndSeries>
   <services>Servizi</services>
   <raster>Dati raster</raster>
+  <responsible>Responsible party</responsible>
+  <issueIdentification>Parent identifier</issueIdentification>
+  <language>Language</language>
+  <distributorContact>Distributor</distributorContact>
+  <onlineResource>Online resource</onlineResource>
+  <serviceCategory>Category</serviceCategory>
+  <bitsPerValue>Radiometric resolution</bitsPerValue>
+  <hierarchyLevelName>Hierarchy level name</hierarchyLevelName>
 </strings>
