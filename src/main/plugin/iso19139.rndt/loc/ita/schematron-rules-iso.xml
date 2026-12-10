@@ -25,7 +25,7 @@
 <strings>
   <schematron.title>Regole di validazione ISO19115</schematron.title>
   <M6>Il testo deve avere un contenuto oppure il suo genitore deve avere un attributo nilReason valido.</M6>
-  <M7>CRS attributes constraints</M7>
+  <M7>Vincoli sugli attributi del CRS</M7>
   <M8>[ISOFTDS19139:2005-TableA1-Row24] - E' richiesto un nome per il contatto</M8>
   <M9>[ISOFTDS19139:2005-TableA1-Row07] - Altri vincoli legali sono neccesari se altri vincoli giuridici</M9>
   <M10>[ISOFTDS19139:2005-TableA1-Row16] - E' richiesta l'unità di misura</M10>
@@ -45,14 +45,14 @@
   <M24>[ISOFTDS19139:2005-TableA1-Row01] - Indicatore di lingua</M24>
   <M25>[ISOFTDS19139:2005-TableA1-Row02] - Indicatore del set di caratteri</M25>
   <M26>[ISOFTDS19139:2005-TableA1-Row19] - E' richiesto il dettaglio a meno di un termine semplice</M26>
-  <M27>[ISOFTDS19139:2005-TableA1-Row20] - Condition</M27>
+  <M27>[ISOFTDS19139:2005-TableA1-Row20] - Condizione</M27>
   <M28>[ISOFTDS19139:2005-TableA1-Row21] - Domain code</M28>
   <M29>[ISOFTDS19139:2005-TableA1-Row22] - Nome breve</M29>
   <M30>[ISOFTDS19139:2005-TableA1-Row15] - Verificare se possibile il punto della descrizione richiesto</M30>
   <M61>[ISOFTDS19139:2005-TableA1] - Il nome del livello gerarchico deve essere documentato se il livello gerarchico non contiene "dataset"</M61>
 
   <alert.M6>
-    <div>Topic category is mandatory if MD_Metadata.hierarchyLevel equal 'dataset' or 'series' or doesn't exist.</div>
+    <div>La categoria tematica è obbligatoria se MD_Metadata.hierarchyLevel è 'dataset' o 'series' oppure non è presente.</div>
   </alert.M6>
   <report.M6>Il tema principale è:</report.M6>
   <alert.M6.characterString>
@@ -134,7 +134,7 @@
       </span>
     </div>
   </alert.M14>
-  <report.M14>Source required if no statement or processStep.</report.M14>
+  <report.M14>La fonte (source) è obbligatoria se non sono presenti statement o processStep.</report.M14>
   <alert.M15>
     <div>La 'fase del processo' il ruolo è obbligatorio se Genealogia.dichiarazione e la 'fonte'
       sono ruoli non documentati.
@@ -225,26 +225,26 @@
   </alert.M30>
   <report.M30>La descrizione del Check point è documentata.</report.M30>
   <alert.M61>
-    <div>hierarchyLevelName must be documented if hierarchyLevel does not contain 'dataset'</div>
+    <div>Il nome del livello gerarchico (hierarchyLevelName) è obbligatorio se il livello gerarchico (hierarchyLevel) non contiene 'dataset'.</div>
   </alert.M61>
   <report.M61>Il livello gerarchico è:</report.M61>
 
-  <alert.requiredAbstract>Data Identification Abstract is a required element</alert.requiredAbstract>
-  <report.requiredAbstract>Data Identification Abstract found</report.requiredAbstract>
-  <alert.requiredTitle>Data Identification Citation Title is a required element</alert.requiredTitle>
-  <report.requiredTitle>Data Identification Citation Title found</report.requiredTitle>
-  <alert.requiredDate>Data Identification Citation Date is a required element</alert.requiredDate>
-  <report.requiredDate>Data Identification Citation Date found</report.requiredDate>
-  <alert.requiredDateType>Data Identification Citation DateType is a required element</alert.requiredDateType>
-  <report.requiredDateType>Data Identification Citation DateType is found</report.requiredDateType>
-  <alert.requiredContact>Contact is a required Element</alert.requiredContact>
-  <report.requiredContact>Contact found</report.requiredContact>
-  <alert.requiredLanguage>Language is a required element</alert.requiredLanguage>
-  <report.requiredLanguage>Language found</report.requiredLanguage>
-  <alert.requiredCitation>Data Identification Citation is a required element</alert.requiredCitation>
-  <report.requiredCitation>Data Identification Citation found</report.requiredCitation>
-  <requiredElements>Required Elements</requiredElements>
-  <requireCitation>Citation</requireCitation>
+  <alert.requiredAbstract>La descrizione della risorsa è un elemento obbligatorio</alert.requiredAbstract>
+  <report.requiredAbstract>Descrizione della risorsa presente</report.requiredAbstract>
+  <alert.requiredTitle>Il titolo della risorsa è un elemento obbligatorio</alert.requiredTitle>
+  <report.requiredTitle>Titolo della risorsa presente</report.requiredTitle>
+  <alert.requiredDate>La data di riferimento della risorsa è un elemento obbligatorio</alert.requiredDate>
+  <report.requiredDate>Data di riferimento della risorsa presente</report.requiredDate>
+  <alert.requiredDateType>Il tipo di data di riferimento della risorsa è un elemento obbligatorio</alert.requiredDateType>
+  <report.requiredDateType>Tipo di data di riferimento della risorsa presente</report.requiredDateType>
+  <alert.requiredContact>Il responsabile dei metadati è un elemento obbligatorio</alert.requiredContact>
+  <report.requiredContact>Responsabile dei metadati presente</report.requiredContact>
+  <alert.requiredLanguage>La lingua è un elemento obbligatorio</alert.requiredLanguage>
+  <report.requiredLanguage>Lingua presente</report.requiredLanguage>
+  <alert.requiredCitation>La citazione della risorsa è un elemento obbligatorio</alert.requiredCitation>
+  <report.requiredCitation>Citazione della risorsa presente</report.requiredCitation>
+  <requiredElements>Elementi obbligatori</requiredElements>
+  <requireCitation>Citazione</requireCitation>
 
 </strings>
 
