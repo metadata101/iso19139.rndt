@@ -2764,7 +2764,7 @@
         </section>
 
         <section name="dataDistribution" displayIfRecord="count(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification) = 0">
-          <field name="gmd:distributionFormat" templateModeOnly="true" notDisplayedIfMissing="true"
+          <field name="distributionFormat" templateModeOnly="true" notDisplayedIfMissing="true"
                  xpath="/gmd:MD_Metadata/gmd:distributionInfo/gmd:MD_Distribution/gmd:distributionFormat"
                  del=".">
             <template>

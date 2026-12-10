@@ -120,6 +120,7 @@
   <beginPosition>Data inizio</beginPosition>
   <endPosition>Data fine</endPosition>
   <verticalSection>Estensione verticale</verticalSection>
+  <verticalExtension>Elemento verticale</verticalExtension>
   <spatialSection>Estensione spaziale</spatialSection>
   <minimumValue>Quota minima</minimumValue>
   <maximumValue>Quota massima</maximumValue>

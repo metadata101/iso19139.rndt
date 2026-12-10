@@ -32,4 +32,14 @@
   <serviceCategory>Category</serviceCategory>
   <bitsPerValue>Radiometric resolution</bitsPerValue>
   <hierarchyLevelName>Hierarchy level name</hierarchyLevelName>
+  <verticalExtension>Vertical element</verticalExtension>
+  <distributionFormat>Distribution format</distributionFormat>
+  <topologicalConsistency>Topological consistency</topologicalConsistency>
+  <rsFieldAnchor>RS anchor</rsFieldAnchor>
+  <rsFieldCCS>RS code+codespace</rsFieldCCS>
+  <rsFieldCode>RS code</rsFieldCode>
+  <serviceType>Service type</serviceType>
+  <couplingType>Coupling type</couplingType>
+  <conformitySpecifications>Conformity: specifications</conformitySpecifications>
+  <cornerPoints>Corner points</cornerPoints>
 </strings>
