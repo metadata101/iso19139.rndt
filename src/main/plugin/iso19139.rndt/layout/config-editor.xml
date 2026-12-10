@@ -329,7 +329,7 @@
 
     <!-- View RNDT tab for conformity class -->
 
-    <view name="rndt-view" upAndDownControlHidden="true">
+    <view name="rndt-view" default="true" upAndDownControlHidden="true">
 
       <sidePanel>
         <directive data-gn-validation-report=""/>
