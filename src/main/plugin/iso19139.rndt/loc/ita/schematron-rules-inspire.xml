@@ -134,7 +134,7 @@
     </div>
   </alert.M40>
   <report.M40>
-    <div>Tema/i INSPIRE trovato/i.</div>
+    <div> Tema/i INSPIRE trovato/i.</div>
   </report.M40>
   <alert.M41>
     <div>
@@ -310,6 +310,12 @@
       </h2>
     </div>
   </alert.M45.rc>
+  <alert.M45.ca>
+    <div>There shall be at least one instance of 'accessConstraints'</div>
+  </alert.M45.ca>
+  <report.M45.ca>
+    <div> instance(s) of 'accessConstraints' found.</div>
+  </report.M45.ca>
   <report.M45.ac>
     <div>Limitation on public access (accessConstraints) found:</div>
   </report.M45.ac>
@@ -568,7 +574,7 @@
     </div>
   </alert.M58>
   <report.M58>
-    <div>service taxonomy classification defined.</div>
+    <div> service taxonomy classification defined.</div>
   </report.M58>
   <alert.M59>
     <div>

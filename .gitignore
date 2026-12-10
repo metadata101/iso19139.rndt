@@ -4,3 +4,8 @@ target/
 # macOS
 .DS_Store
 /.idea/
+
+# Compiled by GeoNetwork from the .sch at every schema load
+src/main/plugin/iso19139.rndt/schematron/*.xsl
+# No .sch: imports the iso19139 rules
+!src/main/plugin/iso19139.rndt/schematron/schematron-rules-geonetwork.xsl
