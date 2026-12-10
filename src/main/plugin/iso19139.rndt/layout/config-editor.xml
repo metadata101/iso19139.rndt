@@ -56,7 +56,7 @@
         data-popup-action="true"
         data-template-type="contact"
         data-insert-modes=""
-        data-filter='{"_root": "gmd:CI_ResponsibleParty"}'
+        data-filter='{"root": "gmd:CI_ResponsibleParty"}'
         data-variables="gmd:role/gmd:CI_RoleCode/@codeListValue~{role}"/>
     </for>
     <for name="gmd:pointOfContact" addDirective="data-gn-directory-entry-selector">
@@ -841,7 +841,7 @@
                 data-popup-action="true"
                 data-template-type="contact"
                 data-insert-modes=""
-                data-filter='{"_root": "gmd:CI_ResponsibleParty"}'
+                data-filter='{"root": "gmd:CI_ResponsibleParty"}'
                 data-variables="gmd:role/gmd:CI_RoleCode/@codeListValue~{role}"/>
             </action>
 
@@ -2892,7 +2892,7 @@
               data-popup-action="true"
               data-template-type="contact"
               data-insert-modes=""
-              data-filter='{"_root": "gmd:CI_ResponsibleParty"}'
+              data-filter='{"root": "gmd:CI_ResponsibleParty"}'
               data-variables="gmd:role/gmd:CI_RoleCode/@codeListValue~{role}"/>
           </action>
 
