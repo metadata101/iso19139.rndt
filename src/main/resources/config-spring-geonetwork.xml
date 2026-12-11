@@ -14,7 +14,9 @@
     <!-- Working copies removed also from the search index (GeoNetwork 4.4.13 removes them by UUID) -->
     <bean name="rndtDraftUtilities" primary="true" class="org.fao.geonet.schema.iso19139_rndt.RNDTDraftUtilities"/>
 
-    <!-- Working copies of RNDT records (readwriteUuid): same states that create a working copy as in the core -->
+    <!-- Working copies of RNDT records (readwriteUuid). listOfStatusCreatingDraft is a copy of the core value
+         (DraftMetadataUtils in the core config-spring-geonetwork.xml): this bean replaces the core one, so a
+         change made there, e.g. in a config override, must be repeated here. -->
     <bean name="rndtMetadataUtils" primary="true" class="org.fao.geonet.schema.iso19139_rndt.RNDTMetadataUtils">
       <property name="listOfStatusCreatingDraft">
         <util:set>

@@ -90,6 +90,7 @@ public class RNDTMetadataManager extends DraftMetadataManager {
      * working copy has the UUID of its approved record but its own document, "&lt;uuid&gt;-draft": after "cancel the
      * working copy" the draft stayed in the search results and in the editor board, although it was no longer in the
      * database. GeoNetwork 4.4.12 removed the document by id, as done here.
+     * Core bug: https://github.com/geonetwork/core-geonetwork/issues/9652 (remove this override once it is fixed).
      */
     @Override
     public void deleteMetadata(ServiceContext context, String metadataId, IDeletionSubmitter submitter) throws Exception {
