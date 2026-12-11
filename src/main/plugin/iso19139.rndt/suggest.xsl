@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:geonet="http://www.fao.org/geonetwork"
   xmlns:saxon="http://saxon.sf.net/"
   extension-element-prefixes="saxon"
   version="2.0">
@@ -22,6 +24,7 @@
     <p>scale-denominator-formatter</p>
     <p>add-extent-from-geokeywords</p>
     <p>add-info-from-wms</p>
+    <p>add-service-info-from-wxs</p>
     <p>linked-data-checker</p>
     <p>related-metadata-checker</p>
     
@@ -30,6 +33,15 @@
     <p>inspire-themes-and-topiccategory</p>
   </xsl:variable>
   
+  <!-- Suggestion names: iso19139 falls back to xml:lang 'en', but the messages are 'eng',
+       so a process with no Italian message had an empty name in the Italian UI. -->
+  <xsl:function name="geonet:i18n" as="xs:string">
+    <xsl:param name="loc"/>
+    <xsl:param name="id"/>
+    <xsl:param name="lang"/>
+    <xsl:value-of select="($loc/msg[@id = $id and @xml:lang = $lang], $loc/msg[@id = $id and @xml:lang = 'eng'])[1]"/>
+  </xsl:function>
+
   <xsl:param name="action" select="'list'"/>
   <xsl:param name="process" select="''"/>
   
