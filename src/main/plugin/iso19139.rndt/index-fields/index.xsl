@@ -44,6 +44,23 @@
   <xsl:include href="../rndt-utils.xsl"/>
 
   <!--
+    Index the record without gmd:parentIdentifier. In RNDT it is not the parent
+    resource but the previous transmission of the file (RC.2), often the record
+    itself: iso19139 would index it as parentUuid and as a parent recordLink.
+    The parent comes from CI_Series/issueIdentification (see below).
+  -->
+  <xsl:template match="/">
+    <xsl:variable name="record">
+      <xsl:for-each select="*">
+        <xsl:copy>
+          <xsl:copy-of select="@*, node() except gmd:parentIdentifier"/>
+        </xsl:copy>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:apply-templates mode="index" select="$record/*"/>
+  </xsl:template>
+
+  <!--
     RNDT-specific fields, added to the iso19139 document:
 
     - ipa:      iPA code of the administration, taken from the fileIdentifier
