@@ -334,8 +334,7 @@
       <sidePanel>
         <directive data-gn-validation-report=""/>
         <directive data-gn-overview-manager=""/>
-        <directive data-gn-onlinesrc-list=""
-                   data-types="thumbnail|parent|dataset|service|fcats"/>
+        <directive data-gn-associated-resources-panel="gnCurrentEdit.metadata"/>
         <directive data-gn-suggestion-list=""/>
         <directive data-gn-need-help="user-guide/describing-information/creating-metadata.html"/>
       </sidePanel>
@@ -4530,7 +4529,8 @@
     <view name="advanced">
     <sidePanel>
       <directive data-gn-validation-report=""/>
-      <directive data-gn-onlinesrc-list=""/>
+      <directive data-gn-overview-manager=""/>
+      <directive data-gn-associated-resources-panel="gnCurrentEdit.metadata"/>
       <directive gn-geo-publisher=""
                  data-ng-if="gnCurrentEdit.geoPublisherConfig"
                  data-config="{{gnCurrentEdit.geoPublisherConfig}}"
@@ -5111,7 +5111,8 @@
     <view name="xml">
       <sidePanel>
         <directive data-gn-validation-report=""/>
-        <directive data-gn-onlinesrc-list=""/>
+        <directive data-gn-overview-manager=""/>
+        <directive data-gn-associated-resources-panel="gnCurrentEdit.metadata"/>
         <directive gn-geo-publisher=""
                    data-ng-if="gnCurrentEdit.geoPublisherConfig"
                    data-config="{{gnCurrentEdit.geoPublisherConfig}}"
