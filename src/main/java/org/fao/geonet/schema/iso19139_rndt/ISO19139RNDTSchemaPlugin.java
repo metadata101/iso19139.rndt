@@ -9,6 +9,8 @@ import org.jdom.Element;
 import org.jdom.filter.ElementFilter;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static org.fao.geonet.schema.iso19139.ISO19139Namespaces.*;
@@ -21,6 +23,10 @@ public class ISO19139RNDTSchemaPlugin extends ISO19139SchemaPlugin {
     public static final String IDENTIFIER = "iso19139.rndt";
 
     public static ImmutableSet<Namespace> rndtNamespaces;
+
+    // Value of the "id" parameter of a URL, up to the next parameter or fragment.
+    // Core's pattern stops at ':', which every RNDT identifier contains.
+    private static final Pattern RECORD_ID_PATTERN = Pattern.compile(".*[iI][dD]=([^&#]*).*");
         
     static {
         rndtNamespaces = ImmutableSet.<Namespace>builder()
@@ -70,6 +76,35 @@ public class ISO19139RNDTSchemaPlugin extends ISO19139SchemaPlugin {
             .stream()
             .map(AssociatedResource::getUuid)
             .collect(Collectors.toSet());
+    }
+
+    /**
+     * As in iso19139, the dataset id is the "id" parameter of operatesOn/@xlink:href, else @uuidref.
+     * Core cuts that parameter at the first ':' (c_d612:... becomes c_d612), so services never listed
+     * their datasets. Same rule as the index-operatesOn override in index.xsl.
+     */
+    @Override
+    public Set<AssociatedResource> getAssociatedDatasets(Element metadata) {
+        Set<AssociatedResource> datasets = new HashSet<>();
+        try {
+            for (Object o : Xml.selectNodes(metadata, "*//srv:operatesOn", rndtNamespaces.asList())) {
+                Element ref = (Element) o;
+                String url = ref.getAttributeValue("href", XLINK, "");
+                String title = ref.getAttributeValue("title", XLINK, "");
+                String uuid = ref.getAttributeValue("uuidref", "");
+                if (uuid.isEmpty()) {
+                    uuid = ref.getTextNormalize();
+                }
+                Matcher matcher = RECORD_ID_PATTERN.matcher(url);
+                if (matcher.matches() && !matcher.group(1).isEmpty()) {
+                    uuid = matcher.group(1).replaceAll("%3[aA]", ":");
+                }
+                datasets.add(new AssociatedResource(uuid, "", "", url, title));
+            }
+        } catch (JDOMException ex) {
+            Log.error(Log.JEEVES, "Error getting the datasets of a service", ex);
+        }
+        return datasets;
     }
 
     protected String getResourceId(Element metadata) {

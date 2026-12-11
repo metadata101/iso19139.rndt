@@ -33,6 +33,8 @@
                 xmlns:gmi="http://www.isotc211.org/2005/gmi"
                 xmlns:gco="http://www.isotc211.org/2005/gco"
                 xmlns:gmx="http://www.isotc211.org/2005/gmx"
+                xmlns:srv="http://www.isotc211.org/2005/srv"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
                 xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
                 xmlns:skos="http://www.w3.org/2004/02/skos/core#"
                 xmlns:util="java:org.fao.geonet.util.XslUtil"
@@ -58,6 +60,32 @@
       </xsl:for-each>
     </xsl:variable>
     <xsl:apply-templates mode="index" select="$record/*"/>
+  </xsl:template>
+
+  <!--
+    Core reads the dataset id from operatesOn/@xlink:href with a regex that
+    stops at '_' and ':', so RNDT ids (c_d612:...) were indexed truncated and
+    the panel never showed service/dataset links. Same logic, wider match.
+    Core's remote-document branch is left out: core keeps it disabled.
+  -->
+  <xsl:template name="index-operatesOn">
+    <xsl:for-each select="gmd:identificationInfo/srv:SV_ServiceIdentification/srv:operatesOn">
+      <xsl:variable name="getRecordByIdId">
+        <xsl:if test="@xlink:href != ''">
+          <xsl:analyze-string select="@xlink:href" regex=".*[iI][dD]=([^&amp;#]*).*">
+            <xsl:matching-substring>
+              <xsl:value-of select="replace(regex-group(1), '%3[aA]', ':')"/>
+            </xsl:matching-substring>
+          </xsl:analyze-string>
+        </xsl:if>
+      </xsl:variable>
+      <xsl:variable name="datasetId"
+                    select="if ($getRecordByIdId != '') then string($getRecordByIdId) else string(@uuidref)"/>
+      <xsl:if test="$datasetId != ''">
+        <recordOperateOn><xsl:value-of select="$datasetId"/></recordOperateOn>
+        <xsl:copy-of select="gn-fn-index:build-record-link($datasetId, @xlink:href, @xlink:title, 'datasets')"/>
+      </xsl:if>
+    </xsl:for-each>
   </xsl:template>
 
   <!--
