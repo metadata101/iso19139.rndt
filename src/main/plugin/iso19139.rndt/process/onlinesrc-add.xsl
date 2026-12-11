@@ -49,6 +49,8 @@ Insert is made in first transferOptions found.
 
   <!-- Add an optional uuidref attribute to the onLine element created. -->
   <xsl:param name="uuidref"/>
+  <!-- The 4.4 panel sends "undefined" when the linked service has no OGC link. -->
+  <xsl:variable name="onlineUuidref" select="if ($uuidref = 'undefined') then '' else $uuidref"/>
 
   <!-- In this case an external metadata is available under the
   extra element and all online resource from this records are added
@@ -224,8 +226,8 @@ Insert is made in first transferOptions found.
           <xsl:for-each select="tokenize($name, ',')">
             <xsl:variable name="pos" select="position()"/>
             <gmd:onLine>
-              <xsl:if test="$uuidref">
-                <xsl:attribute name="uuidref" select="$uuidref"/>
+              <xsl:if test="$onlineUuidref != ''">
+                <xsl:attribute name="uuidref" select="$onlineUuidref"/>
               </xsl:if>
               <gmd:CI_OnlineResource>
                 <gmd:linkage>
@@ -304,8 +306,8 @@ Insert is made in first transferOptions found.
           <!-- ... the name is simply added in the newly
           created online element. -->
           <gmd:onLine>
-            <xsl:if test="$uuidref">
-              <xsl:attribute name="uuidref" select="$uuidref"/>
+            <xsl:if test="$onlineUuidref != ''">
+              <xsl:attribute name="uuidref" select="$onlineUuidref"/>
             </xsl:if>
             <gmd:CI_OnlineResource>
               <gmd:linkage>
