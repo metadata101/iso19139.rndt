@@ -25,32 +25,65 @@
 <!--
 Stylesheet used to remove a reference to a online resource.
 -->
-<xsl:stylesheet xmlns:geonet="http://www.fao.org/geonetwork" 
+<xsl:stylesheet xmlns:geonet="http://www.fao.org/geonetwork"
                 xmlns:gmd="http://www.isotc211.org/2005/gmd"
-                xmlns:gmx="http://www.isotc211.org/2005/gmx"
                 xmlns:gco="http://www.isotc211.org/2005/gco"
-                xmlns:xlink="http://www.w3.org/1999/xlink"                
+                xmlns:gmx="http://www.isotc211.org/2005/gmx"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                xmlns:digestUtils="java:org.apache.commons.codec.digest.DigestUtils"
+                exclude-result-prefixes="#all"
                 version="2.0">
 
-  <xsl:param name="url"/>
-  <xsl:param name="name"/>
+  <!--
+      The iso19139 4.4 process, with two RNDT changes:
+      - names and protocols may be gmx:Anchor (gmd:name/*, gmd:protocol/*);
+      - the url/name fallback works (iso19139 tests $url != null, always false).
 
-  <!-- Do a copy of every nodes and attributes -->
+      resourceHash (md5 of the onLine, as in extract-relations.xsl) and resourceIdx
+      (its position) identify the link the panel removes; without them, url and name do.
+
+      example:
+        onlinesrc-remove?url=http://geonetwork.org/resource.txt&name=test
+    -->
+
+  <xsl:param name="resourceHash" select="''"/>
+  <xsl:param name="resourceIdx" select="''"/>
+  <xsl:param name="url" select="''"/>
+  <xsl:param name="name" select="''"/>
+
+  <xsl:template match="//gmd:MD_DigitalTransferOptions/gmd:onLine" priority="2">
+    <!-- Same position as in extract-relations.xsl -->
+    <xsl:variable name="position" select="count(//gmd:MD_DigitalTransferOptions/gmd:onLine[current() >> .]) + 1"/>
+    <xsl:variable name="online" select="gmd:CI_OnlineResource"/>
+
+    <xsl:variable name="matchesUrlAndName"
+                  select="$url != ''
+                          and normalize-space($online/gmd:linkage/gmd:URL) = $url
+                          and ($online/gmd:name/(gco:CharacterString|gmx:Anchor)/normalize-space() = normalize-space($name)
+                               or $online/gmd:name//gmd:LocalisedCharacterString = $name
+                               or $online/gmd:protocol/*/normalize-space() = 'WWW:DOWNLOAD-1.0-http--download')"/>
+
+    <xsl:if test="not(
+                      $online[gmd:linkage/gmd:URL != ''] and
+                      ($resourceIdx = '' or $position = xs:integer($resourceIdx)) and
+                      ($resourceHash != '' or $matchesUrlAndName) and
+                      ($resourceHash = '' or digestUtils:md5Hex(normalize-space(.)) = $resourceHash)
+                   )">
+      <xsl:copy>
+        <xsl:apply-templates select="@*|node()"/>
+      </xsl:copy>
+    </xsl:if>
+  </xsl:template>
+
+  <!-- Do a copy of every node and attribute -->
   <xsl:template match="@*|node()">
     <xsl:copy>
       <xsl:apply-templates select="@*|node()"/>
     </xsl:copy>
   </xsl:template>
 
-  <!-- Remove geonet:* elements. -->
-  <xsl:template
-    match="geonet:*|gmd:onLine[normalize-space(gmd:CI_OnlineResource/gmd:linkage/gmd:URL) = $url and normalize-space(gmd:CI_OnlineResource/gmd:name/gco:CharacterString) = $name]"
-    priority="2"/>
-  <xsl:template
-    match="geonet:*|gmd:onLine[normalize-space(gmd:CI_OnlineResource/gmd:linkage/gmd:URL) = $url and count(gmd:CI_OnlineResource/gmd:name/gmd:PT_FreeText/gmd:textGroup[gmd:LocalisedCharacterString = $name]) > 0]"
-    priority="2"/>
-  <xsl:template
-    match="geonet:*|gmd:onLine[normalize-space(gmd:CI_OnlineResource/gmd:linkage/gmd:URL) = $url and normalize-space(gmd:CI_OnlineResource/gmd:protocol/gmx:Anchor/@xlink:href)='download']"
-    priority="2"/>
+  <!-- Always remove geonet:* elements. -->
+  <xsl:template match="geonet:*" priority="2"/>
+
 </xsl:stylesheet>
