@@ -26,7 +26,8 @@
   RNDT records are ISO 19139: same "eu-dcat-ap-hvd" formatter as the iso19139 schema of
   the GeoNetwork core (same version as this plugin), keeping the whole
   "codiceIPA:uuid" identifier (see ../rndt-dcat-identifier.xsl), with the format of the
-  distributions and the owner (../rndt-dcat-agents-format.xsl).
+  distributions and the owner (../rndt-dcat-agents-format.xsl), and a URI for the
+  related records of the catalogue (../rndt-dcat-related-record.xsl).
 -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 version="2.0">
@@ -35,5 +36,6 @@
 
   <xsl:include href="../rndt-dcat-identifier.xsl"/>
   <xsl:include href="../rndt-dcat-agents-format.xsl"/>
+  <xsl:include href="../rndt-dcat-related-record.xsl"/>
 
 </xsl:stylesheet>
