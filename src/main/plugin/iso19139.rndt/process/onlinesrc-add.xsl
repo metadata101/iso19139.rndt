@@ -49,10 +49,9 @@ Insert is made in first transferOptions found.
   <xsl:param name="function"/>
   <xsl:param name="applicationProfile"/>
 
-  <!-- Add an optional uuidref attribute to the onLine element created. -->
+  <!-- Set (to the service uuid, or "undefined" when the service has no OGC link) only by
+  the "add the following link in the dataset" option of the panel link to a dataset. -->
   <xsl:param name="uuidref"/>
-  <!-- The 4.4 panel sends "undefined" when the linked service has no OGC link. -->
-  <xsl:variable name="onlineUuidref" select="if ($uuidref = 'undefined') then '' else $uuidref"/>
 
   <!-- In this case an external metadata is available under the
   extra element and all online resource from this records are added
@@ -116,6 +115,17 @@ Insert is made in first transferOptions found.
     <xsl:value-of
       select="(gmd:MD_Metadata|*[@gco:isoType='gmd:MD_Metadata'])/gmd:language/gmd:LanguageCode/@codeListValue"/>
   </xsl:variable>
+
+  <!-- A call with uuidref leaves the record unchanged: the panel has no fields for the
+  protocol, applicationProfile and description Anchors that RNDT requires (R1.10), so
+  links are added with the form editor only (see dataset-add.xsl). -->
+  <xsl:template match="gmd:MD_Metadata[$uuidref != '']|*[@gco:isoType='gmd:MD_Metadata' and $uuidref != '']"
+                priority="100">
+    <xsl:message select="concat('iso19139.rndt onlinesrc-add: link to service ', $uuidref,
+                         ' not added to dataset ', gmd:fileIdentifier/*,
+                         ' (RNDT links are added with the form editor)')"/>
+    <xsl:copy-of select="."/>
+  </xsl:template>
 
   <!-- Insertion and update as in iso19139 4.4: the record is changed in place (the 3.x
   version rebuilt distributionInfo); only createOnlineSrc is RNDT's. -->
@@ -281,9 +291,6 @@ Insert is made in first transferOptions found.
           <xsl:for-each select="tokenize($name, ',')">
             <xsl:variable name="pos" select="position()"/>
             <gmd:onLine>
-              <xsl:if test="$onlineUuidref != ''">
-                <xsl:attribute name="uuidref" select="$onlineUuidref"/>
-              </xsl:if>
               <gmd:CI_OnlineResource>
                 <gmd:linkage>
                   <gmd:URL>
@@ -361,9 +368,6 @@ Insert is made in first transferOptions found.
           <!-- ... the name is simply added in the newly
           created online element. -->
           <gmd:onLine>
-            <xsl:if test="$onlineUuidref != ''">
-              <xsl:attribute name="uuidref" select="$onlineUuidref"/>
-            </xsl:if>
             <gmd:CI_OnlineResource>
               <gmd:linkage>
                 <gmd:URL>
