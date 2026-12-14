@@ -1388,10 +1388,6 @@
     <label>Nome</label>
     <description>Nome ruolo</description>
   </element>
-  <element name="gmd:name">
-    <label>Nome</label>
-    <description/>
-  </element>
   <element name="gmd:obligation" id="311.0">
     <label>Obbligatorietà</label>
     <description>Obbligatorietà dell’elemento esteso</description>
