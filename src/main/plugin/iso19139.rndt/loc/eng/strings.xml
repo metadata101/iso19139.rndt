@@ -3,10 +3,6 @@
 
     <rules name="schematron-rules-rndt">RNDT rules</rules>
 
-    <rndt2rndt>Export this metadata as RNDT file</rndt2rndt>
-    <rndt2iso19139>Export this metadata as ISO19139 XML file</rndt2iso19139>
-    <rndt2dc>Export this metadata as Dublin Core file</rndt2dc>
-
     <rndtTab>RNDT view</rndtTab>
 
     <rndt>
