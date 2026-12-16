@@ -58,5 +58,18 @@
     </elements>
   </autodetect>
 
+  <!--
+    Core's withheld filter: elements marked gco:nilReason="withheld" are hidden
+    from users who cannot edit the record. Core's download and WMS filters are
+    left out: they match protocol strings, RNDT records use Anchor labels.
+  -->
+  <filters xmlns:gco="http://www.isotc211.org/2005/gco">
+    <filter xpath=".//*[@gco:nilReason='withheld']"
+            jsonpath="$.*[?(@.nilReason == 'withheld')]"
+            ifNotOperation="editing">
+      <keepMarkedElement gco:nilReason="withheld"/>
+    </filter>
+  </filters>
+
   <readwriteUuid>true</readwriteUuid>
 </schema>
