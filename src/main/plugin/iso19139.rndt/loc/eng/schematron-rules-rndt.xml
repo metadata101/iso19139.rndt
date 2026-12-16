@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <strings>
+  <schematron.title>RNDT validation rules</schematron.title>
 	<!--FILE IDENTIFIER-->
 	<M1>File Identifier</M1>
 	<alert.M1><div> fileIdentifier element is missing or has a wrong value</div></alert.M1>

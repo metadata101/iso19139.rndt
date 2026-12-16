@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Admin console title only: the messages are read from iso19139/loc by the core XSL this rule imports. -->
+<strings>
+  <schematron.title>GeoNetwork validation rules</schematron.title>
+</strings>
