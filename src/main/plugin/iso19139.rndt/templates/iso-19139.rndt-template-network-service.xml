@@ -295,8 +295,7 @@
                   <gmd:date>
                     <gmd:CI_Date>
                       <gmd:date>
-                        <gco:Date>2009-10-
-                          19</gco:Date>
+                        <gco:Date>2009-10-19</gco:Date>
                       </gmd:date>
                       <gmd:dateType>
                         <gmd:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">pubblicazione</gmd:CI_DateTypeCode>
@@ -308,6 +307,7 @@
               <gmd:explanation>
                 <gco:CharacterString>Fare riferimento alle specifiche indicate</gco:CharacterString>
               </gmd:explanation>
+              <gmd:pass gco:nilReason="unknown"/>
             </gmd:DQ_ConformanceResult>
           </gmd:result>
         </gmd:DQ_DomainConsistency>
