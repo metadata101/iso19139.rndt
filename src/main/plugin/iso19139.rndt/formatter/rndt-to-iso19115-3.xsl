@@ -23,15 +23,22 @@
   -->
 
 <!--
-  Used by the DCAT formatters of this plugin (dcat, eu-dcat-ap, eu-dcat-ap-hvd,
-  eu-geodcat-ap), which convert the record to ISO 19115-3 first.
+  Fixes for the iso19139 to ISO 19115-3 conversion of the GeoNetwork core,
+  used by the formatters of this plugin that run it: iso19115-3.2018 and
+  jsonld.
 
-  The iso19139 to ISO 19115-3 conversion of the GeoNetwork core splits a
-  fileIdentifier "prefix:code" into codeSpace "prefix" and code "code". RNDT
-  identifiers are always "codiceIPA:uuid" (the whole string is the record
-  UUID), and the DCAT formatters look the record up by code only: the record is
-  not found and the formatter fails (NullPointerException in
-  MetadataUtils.getAssociated). Keep the whole fileIdentifier as code.
+  1. The conversion splits a fileIdentifier "prefix:code" into codeSpace
+     "prefix" and code "code". RNDT identifiers are always "codiceIPA:uuid"
+     (the whole string is the record UUID): split, the JSON-LD @id points to
+     ".../records/codiceIPA%2Fuuid", which GeoNetwork rejects, and related
+     records are looked up by a UUID that does not exist. Keep the whole
+     fileIdentifier as code.
+
+  2. The conversion reads the record language from "*/gmd:language", which
+     is empty in a formatter, where the record comes inside a root element.
+     JSON-LD then says "@language": "en", and the ISO 19115-3 output writes
+     the language as mdb:otherLocale instead of mdb:defaultLocale, which is
+     invalid. Read it from the record itself.
 -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:gmd="http://www.isotc211.org/2005/gmd"
@@ -41,6 +48,9 @@
                 xmlns:gcx="http://standards.iso.org/iso/19115/-3/gcx/1.0"
                 version="2.0"
                 exclude-result-prefixes="#all">
+
+  <xsl:variable name="mainLanguage"
+                select="(//gmd:MD_Metadata)[1]/gmd:language/*/@codeListValue"/>
 
   <xsl:template match="gmd:fileIdentifier" priority="5" mode="from19139to19115-3.2018">
     <xsl:element name="mdb:metadataIdentifier">
