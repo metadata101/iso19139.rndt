@@ -34,6 +34,7 @@
 -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                xmlns:gmd="http://www.isotc211.org/2005/gmd"
                 xmlns:saxon="http://saxon.sf.net/"
                 xmlns:gn-fn-metadata="http://geonetwork-opensource.org/xsl/functions/metadata"
                 xmlns:gn-fn-render="http://geonetwork-opensource.org/xsl/functions/render"
@@ -106,6 +107,15 @@
         <xsl:with-param name="fieldName" select="$fieldName"/>
       </xsl:apply-templates>
     </xsl:for-each>
+  </xsl:template>
+
+  <!-- The pointInPixel field selects the code element (the editor needs it
+       that way), which the view has no template for, so the value was not
+       shown. Render gmd:pointInPixel instead, as the core view does. -->
+  <xsl:template mode="render-view" match="field[@name = 'pointInPixel']" priority="6">
+    <xsl:apply-templates mode="render-field"
+                         select="$metadata/gmd:spatialRepresentationInfo/
+                                   gmd:MD_Georectified/gmd:pointInPixel"/>
   </xsl:template>
 
   <!-- Same filter for the list of tabs (copy of the core template) -->
