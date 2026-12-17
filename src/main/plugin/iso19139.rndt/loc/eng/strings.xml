@@ -4,6 +4,11 @@
     <rules name="schematron-rules-rndt">RNDT rules</rules>
 
     <rndtTab>RNDT view</rndtTab>
+    <!--rndtTabDesc>Description</rndtTabDesc>
+    <rndtTabTech>Technical info.</rndtTabTech>
+    <rndtTabQua>Quality</rndtTabQua>
+    <rndtTabAcc>Access constraints</rndtTabAcc>
+    <rndtTabMd>Metadata</rndtTabMd-->
 
     <rndt>
        <org>
@@ -12,30 +17,297 @@
            <askselect>Select an organization</askselect>
        </org>
     </rndt>
-<!--  <rndtTabDesc>Description</rndtTabDesc>
-  <rndtTabTech>Technical info.</rndtTabTech>
-  <rndtTabQua>Quality</rndtTabQua>
-  <rndtTabAcc>Access constraints</rndtTabAcc>
-  <rndtTabMd>Metadata</rndtTabMd>-->
-  <datasetAndSeries>Dataset e serie</datasetAndSeries>
-  <services>Servizi</services>
-  <raster>Dati raster</raster>
-  <responsible>Responsible party</responsible>
-  <issueIdentification>Parent identifier</issueIdentification>
-  <language>Language</language>
-  <distributorContact>Distributor</distributorContact>
-  <onlineResource>Online resource</onlineResource>
-  <serviceCategory>Category</serviceCategory>
-  <bitsPerValue>Radiometric resolution</bitsPerValue>
-  <hierarchyLevelName>Hierarchy level name</hierarchyLevelName>
-  <verticalExtension>Vertical element</verticalExtension>
-  <distributionFormat>Distribution format</distributionFormat>
-  <topologicalConsistency>Topological consistency</topologicalConsistency>
-  <rsFieldAnchor>RS anchor</rsFieldAnchor>
-  <rsFieldCCS>RS code+codespace</rsFieldCCS>
-  <rsFieldCode>RS code</rsFieldCode>
+
+    <identification>
+        <title>Identification</title>
+    </identification>
+    <keywords>
+        <title>Keywords &amp; INSPIRE themes</title>
+    </keywords>
+   <freeTextKeywords>Other keywords</freeTextKeywords>
+   <thesaurus>Thesaurus</thesaurus>
+   <territorial>Spatial scope</territorial>
+   <priority>Priority dataset</priority>
+   <gemet>GEMET INSPIRE</gemet>
+  <resourceMaintenace>Resource maintenance</resourceMaintenace>
+  <operatesOn>Coupled resource</operatesOn>
+
+  <accessConstraints>Access constraints</accessConstraints>
+  <accessConstraint>Access constraint</accessConstraint>
+  <useConstraints>Use constraints</useConstraints>
+  <useConstraint>Use constraint</useConstraint>
+  <securityConstraints>Security constraints</securityConstraints>
+  <metadataConstraints>Metadata constraints</metadataConstraints>
+  <resourceConstraints>Resource constraints</resourceConstraints>
+  <rndtDataConstraints>Data constraints</rndtDataConstraints>
+
+  <noConditionApply>No conditions apply</noConditionApply>
+  <unknownCondition>Conditions unknown</unknownCondition>
+  <freeText>Free text</freeText>
+
+  <!-- New strings added for the AngularJS editor -->
+  <!-- View and tabs -->
+  <advanced>Full</advanced>
+  <default>Common metadata</default>
+  <rndt-view>RNDT</rndt-view>
+  <simple>Simple</simple>
+  <inspire>Keywords &amp; INSPIRE themes</inspire>
+  <resource>Resource</resource>
+  <xml>XML</xml>
+  <metadata>Metadata</metadata>
+  <metadataInfo>Metadata information</metadataInfo>
+  <identificationInfo>Data identification</identificationInfo>
+  <serviceIdentification>Service identification</serviceIdentification>
   <serviceType>Service type</serviceType>
+  <descriptiveKeywords>Keywords</descriptiveKeywords>
+  <keyword>Keyword</keyword>
+  <distributionInfo>Distribution</distributionInfo>
+  <distributorContact>Distributor</distributorContact>
+  <presentationForm>Presentation form</presentationForm>
+  <qualityInfo>Quality information</qualityInfo>
+  <servicesQualityInfo>Service quality</servicesQualityInfo>
+  <dataQualityInfo>Data quality</dataQualityInfo>
+  <dataQuality>Quality information</dataQuality>
+  <dataQualityLevel>Quality level</dataQualityLevel>
+  <axisDimensionProperties>Dimension properties</axisDimensionProperties>
+  <referenceSystemInfo>Reference system</referenceSystemInfo>
+  <contentInfo>Content information</contentInfo>
+  <portrayalCatalogueInfo>Portrayal</portrayalCatalogueInfo>
+  <topicCategory>Topic category</topicCategory>
+  <metadataMaintenance>Metadata maintenance</metadataMaintenance>
+  <applicationSchemaInfo>Schema info</applicationSchemaInfo>
+  <!-- XSD error translation -->
+  <invalidElement>Invalid element. Invalid content was found starting with element: </invalidElement>
+  <onElementOf>One of the following elements </onElementOf>
+  <isExpected> is expected.</isExpected>
+  <isNotComplete> is not complete.</isNotComplete>
+  <elementLocated>Parent element is </elementLocated>
+  <missingElement>Missing element. The content of element: </missingElement>
+  <invalidValue>Invalid or missing value.</invalidValue>
+  <notValidFor> is not a valid value for </notValidFor>
+  <xsdErrorIs>XSD error is: </xsdErrorIs>
+  <inElement> in element </inElement>
+  <enum1>Value </enum1>
+  <enum2> is not valid for the field </enum2>
+  <enum3>List of values is :</enum3>
+  <specification>Specification</specification>
   <couplingType>Coupling type</couplingType>
-  <conformitySpecifications>Conformity: specifications</conformitySpecifications>
+  <network_services>Network services</network_services>
+  <invocable_services>Invocable services</invocable_services>
+  <interoperable_services>Interoperable services</interoperable_services>
+  <armonized_services>Harmonised services</armonized_services>
+  <cellGeometry>Cell geometry</cellGeometry>
+
+  <!-- INSPIRE view labels and help -->
+  <url>URL</url>
+  <identifier>Resource identifier</identifier>
+  <rsIdentifier>Projection</rsIdentifier>
+  <referenceDate>Temporal information</referenceDate>
+  <responsibleParty>Metadata point of contact</responsibleParty>
+  <responsible>Responsible party</responsible>
+  <creationDate>Creation date</creationDate>
+  <hierarchyLevel>Hierarchy level</hierarchyLevel>
+  <hierarchyLevelName>Hierarchy level name</hierarchyLevelName>
+  <publicationDate>Publication date</publicationDate>
+  <revisionDate>Revision date</revisionDate>
+  <temporalSection>Temporal extent</temporalSection>
+  <indeterminatePosition>Indeterminate date</indeterminatePosition>
+  <beginPosition>Start date</beginPosition>
+  <endPosition>End date</endPosition>
+  <verticalSection>Vertical extent</verticalSection>
+  <verticalExtension>Vertical element</verticalExtension>
+  <spatialSection>Spatial extent</spatialSection>
+  <minimumValue>Minimum elevation</minimumValue>
+  <maximumValue>Maximum elevation</maximumValue>
+  <verticalCRS>Vertical CRS</verticalCRS>
+
+  <rsFieldAnchor>RS anchor</rsFieldAnchor>
+  <rsFieldCode>RS code</rsFieldCode>
+  <rsFieldCCS>RS code+codespace</rsFieldCCS>
+
+  <rsCode>RS code</rsCode>
+  <rsCodeSpace>RS codespace</rsCodeSpace>
+  <rsLink>RS URL</rsLink>
+
+  <addRsRNDT>RNDT reference system</addRsRNDT>
+  <addRsAnchor>Anchor</addRsAnchor>
+  <addRsCode>Code</addRsCode>
+  <addRsCCS>Code+CodeSpace</addRsCCS>
+
+  <conformity>Conformity</conformity>
+  <conformity_title>Title</conformity_title>
+  <conformity_date>Date</conformity_date>
+  <conformity_desc>Title</conformity_desc>
+  <conformity_linkage>Link to the technical specifications</conformity_linkage>
+  <pass>Degree of conformity</pass>
+  <title>Title</title>
+  <explanation>Explanation</explanation>
+  <characterSet>Character set</characterSet>
+  <pointOfContact>Point of contact</pointOfContact>
+  <metadataPointOfContact>Contact for the metadata</metadataPointOfContact>
+  <organisationName>Organisation name</organisationName>
+  <electronicMailAddress>Email</electronicMailAddress>
+  <numberOfDimensions>Number of dimensions</numberOfDimensions>
+  <pointInPixel>Point in pixel</pointInPixel>
+  <triangulationIndicator>Aerial triangulation</triangulationIndicator>
+  <language>Language</language>
+  <role>Role</role>
+  <phone>Phone</phone>
+  <inspireTheme>INSPIRE theme</inspireTheme>
+  <priorityDataset>Priority dataset</priorityDataset>
+  <spatialScope>Spatial scope</spatialScope>
+  <extent>Data extent</extent>
+  <referenceSystemIdentifier>Reference system</referenceSystemIdentifier>
+  <connectPoint>Access URL</connectPoint>
+  <DCP>DCP</DCP>
+ <qualityLevel>Quality level</qualityLevel>
+  <format>Format</format>
+  <format_version>Version</format_version>
+  <spatialResolution>Spatial resolution</spatialResolution>
+  <bitsPerValue>Radiometric resolution</bitsPerValue>
+  <spatialResolutionScale>Spatial resolution (scale)</spatialResolutionScale>
+  <spatialResolutionDistance>Spatial resolution (distance)</spatialResolutionDistance>
+  <containsOperations>Operations</containsOperations>
+  <useLimitation>Use limitation</useLimitation>
+  <otherConstraints>Other constraints</otherConstraints>
+  <otherCitationDetails>Other details</otherCitationDetails>
   <cornerPoints>Corner points</cornerPoints>
+  <coordinates>Coordinates</coordinates>
+  <datasetcode>Identifier</datasetcode>
+  <notEvaluated>Not evaluated</notEvaluated>
+  <uomRecord>Positional accuracy of the data</uomRecord>
+  <conformitySpecifications>Conformity: specifications</conformitySpecifications>
+  <spatialReferenceSystem>Spatial reference system</spatialReferenceSystem>
+  <georectifiedRaster>Georectified raster</georectifiedRaster>
+  <georeferenceableRaster>Georeferenceable raster</georeferenceableRaster>
+  <spatialRepresentation>Spatial representation</spatialRepresentation>
+  <temporalReferenceSystem>Temporal reference system</temporalReferenceSystem>
+  <referenceSystems>Reference systems</referenceSystems>
+  <referenceSystem>Reference system</referenceSystem>
+  <dataDistribution>Data distribution</dataDistribution>
+  <distributionFormat>Distribution format</distributionFormat>
+  <resourceMaintenance>Resource maintenance</resourceMaintenance>
+  <addDate>Add date</addDate>
+  <addPointOfContact>Add point of contact</addPointOfContact>
+  <addTopic>Add topic</addTopic>
+  <transferOption>Online resource</transferOption>
+  <lineage>Lineage</lineage>
+  <topologicalConsistency>Topological consistency</topologicalConsistency>
+  <positionalAccuracy>Positional accuracy</positionalAccuracy>
+  <callbackMetadata>Callback metadata</callbackMetadata>
+  <sds-category>Category</sds-category>
+  <serviceCategory>Category</serviceCategory>
+  <add-resource-id>Compute resource identifier</add-resource-id>
+  <add-resource-idHelp>Compose the resource identifier using the catalog URL and the metadata identifier (eg. http://www.organization.org/catalogue/5391bf69-44bc-4ea0-8cc0-6cf6c3bc81ae).</add-resource-idHelp>
+  <add-extent-from-geokeywords>Compute extent from keyword</add-extent-from-geokeywords>
+  <add-extent-from-geokeywordsHelp>Analyze each keyword of type place and add matching extent.</add-extent-from-geokeywordsHelp>
+  <addFromThesaurus>Add keyword from thesaurus</addFromThesaurus>
+  <sds-add-qualityofservice>Service quality</sds-add-qualityofservice>
+  <datasetAndSeries>Datasets and series</datasetAndSeries>
+  <date>Date</date>
+  <dateTime>Date and time</dateTime>
+  <services>Services</services>
+  <raster>Raster data</raster>
+  <text>Text</text>
+  <anchor>Anchor</anchor>
+  <serviceClassification>Spatial data service classification</serviceClassification>
+  <protocol>Protocol</protocol>
+  <applicationProfile>Application profile</applicationProfile>
+  <protocolURL>Protocol (URL)</protocolURL>
+  <applicationProfileURL>Application profile (URL)</applicationProfileURL>
+  <description>Description</description>
+  <descriptionURL>Description (URL)</descriptionURL>
+  <function>Online function code</function>
+  <onlineResource>Online resource</onlineResource>
+  <name>Name</name>
+  <URL>URL</URL>
+  <dimensionName>Name</dimensionName>
+  <dimensionSize>Dimension size</dimensionSize>
+
+  <nameOfMeasure>Name of measure</nameOfMeasure>
+  <evaluationMethodType>Evaluation method</evaluationMethodType>
+  <evaluationMethodDescr>Evaluation method description</evaluationMethodDescr>
+  <valueUnit>Unit of measure</valueUnit>
+  <topologicalRecord>Value</topologicalRecord>
+
+  <openData>Open data</openData>
+  <keyword_inspire_theme>INSPIRE themes</keyword_inspire_theme>
+  <keyword_dataset_prioritari>Priority datasets</keyword_dataset_prioritari>
+  <keyword_interesse_generale>Data of general interest</keyword_interesse_generale>
+  <keyword_ambito_territoriale>Spatial scope</keyword_ambito_territoriale>
+  <keyword_opendata>Open data</keyword_opendata>
+  <keyword_opendata_label>Open data keyword</keyword_opendata_label>
+  <keyword_opendata_found>The dataset or series is open data.</keyword_opendata_found>
+
+  <keyword_add_inspire_theme>Add INSPIRE theme</keyword_add_inspire_theme>
+  <keyword_add_dataset_prioritari>Add priority dataset</keyword_add_dataset_prioritari>
+  <keyword_add_ambito_territoriale>Add spatial scope</keyword_add_ambito_territoriale>
+
+  <keyword_con_thesaurus>Controlled keyword</keyword_con_thesaurus>
+  <keyword_libera>Free keyword</keyword_libera>
+  <supplementalInformation>Supplemental information</supplementalInformation>
+  <spatialRepresentationType>Spatial representation type</spatialRepresentationType>
+  <parentIdentifier>Parent identifier</parentIdentifier>
+
+   <EPSG4936>RNDT: ETRS89-XYZ</EPSG4936>
+   <EPSG4937>RNDT: ETRS89-GRS80</EPSG4937>
+   <EPSG4258>RNDT: ETRS89-GRS80</EPSG4258>
+   <EPSG3035>RNDT: ETRS89-LAEA</EPSG3035>
+   <EPSG3034>RNDT: ETRS89-LCC</EPSG3034>
+   <EPSG25832>RNDT: ETRS89-UTM32N</EPSG25832>
+   <EPSG25833>RNDT: ETRS89-UTM33N</EPSG25833>
+   <EPSG25834>RNDT: ETRS89-UTM34N</EPSG25834>
+   <EPSG6704>RNDT: RDN2008-6704</EPSG6704>
+   <EPSG6705>RNDT: RDN2008-6705</EPSG6705>
+   <EPSG6706>RNDT: RDN2008-6706</EPSG6706>
+   <EPSG6707>RNDT: RDN2008-TM32NE</EPSG6707>
+   <EPSG7791>RNDT: RDN2008-TM32EN</EPSG7791>
+   <EPSG6708>RNDT: RDN2008-TM33NE</EPSG6708>
+   <EPSG7792>RNDT: RDN2008-TM33EN</EPSG7792>
+   <EPSG6709>RNDT: RDN2008-TM34NE</EPSG6709>
+   <EPSG7793>RNDT: RDN2008-TM34EN</EPSG7793>
+   <EPSG6875>RNDT: RDN2008-ItalyNE</EPSG6875>
+   <EPSG7794>RNDT: RDN2008-ItalyEN</EPSG7794>
+   <EPSG6876>RNDT: RDN2008-12NE</EPSG6876>
+   <EPSG7795>RNDT: RDN2008-12EN</EPSG7795>
+   <EPSG4230>RNDT: ED50</EPSG4230>
+   <EPSG23032>RNDT: ED50-UTM32N</EPSG23032>
+   <EPSG23033>RNDT: ED50-UTM33N</EPSG23033>
+   <EPSG23034>RNDT: ED50-UTM34N</EPSG23034>
+   <EPSG4806>RNDT: Monte-Mario-Rome</EPSG4806>
+   <EPSG4265>RNDT: Monte-Mario</EPSG4265>
+   <EPSG3003>RNDT: Monte-Mario-Italy1</EPSG3003>
+   <EPSG3004>RNDT: Monte-Mario-Italy2</EPSG3004>
+
+  <updateFrequency>Update frequency</updateFrequency>
+  <issueIdentification>Parent identifier</issueIdentification>
+
+  <opendata-keyword-add>Add the OPENDATA keyword</opendata-keyword-add>
+  <opendata-keyword-remove>Remove the OPENDATA keyword</opendata-keyword-remove>
+
+  <!-- Read by the record view (formatter xsl-view) of the GeoNetwork core:
+       formatters only load the strings of this schema, not the iso19139 ones -->
+  <associatedResources>Associated resources</associatedResources>
+  <citationProposal>Citation proposal</citationProposal>
+  <citationProposal-help>This proposal was automatically generated, check if the metadata authors did not specify custom citation requirements.</citationProposal-help>
+  <east>east</east>
+  <falseValue>No</falseValue>
+  <linkToPortal>Access to the catalogue</linkToPortal>
+  <linkToPortal-help>Read here the full details and access to the data.</linkToPortal-help>
+  <logo>logo</logo>
+  <metadataInXML>XML</metadataInXML>
+  <nilValue>Undefined</nilValue>
+  <north>north</north>
+  <noThesaurusName>Keywords</noThesaurusName>
+  <overview>overview</overview>
+  <overviews>Overviews</overviews>
+  <providedBy>Provided by</providedBy>
+  <shareOnSocialSite>Share on social sites</shareOnSocialSite>
+  <south>south</south>
+  <spatialExtent>Spatial extent</spatialExtent>
+  <thumbnail>thumbnail</thumbnail>
+  <trueValue>Yes</trueValue>
+  <viewMode>Views</viewMode>
+  <west>west</west>
+
 </strings>
