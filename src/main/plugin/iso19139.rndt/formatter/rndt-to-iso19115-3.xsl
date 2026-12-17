@@ -24,8 +24,8 @@
 
 <!--
   Fixes for the iso19139 to ISO 19115-3 conversion of the GeoNetwork core,
-  used by the formatters of this plugin that run it: iso19115-3.2018 and
-  jsonld.
+  used by the formatters of this plugin that run it: iso19115-3.2018, jsonld,
+  and xsl-view, which embeds the JSON-LD of the record in the page.
 
   1. The conversion splits a fileIdentifier "prefix:code" into codeSpace
      "prefix" and code "code". RNDT identifiers are always "codiceIPA:uuid"

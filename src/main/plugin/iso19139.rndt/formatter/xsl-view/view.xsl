@@ -46,6 +46,9 @@
 
   <xsl:include href="../../layout/evaluate.xsl"/>
   <xsl:include href="../../layout/utility-tpl-multilingual.xsl"/>
+  <!-- The view embeds the JSON-LD of the record: same RNDT fixes as the
+       jsonld formatter -->
+  <xsl:include href="../rndt-to-iso19115-3.xsl"/>
 
   <xsl:param name="view" select="'rndt-view'"/>
 
