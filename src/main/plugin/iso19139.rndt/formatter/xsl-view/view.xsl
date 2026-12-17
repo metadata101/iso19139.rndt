@@ -38,6 +38,7 @@
                 xmlns:saxon="http://saxon.sf.net/"
                 xmlns:gn-fn-metadata="http://geonetwork-opensource.org/xsl/functions/metadata"
                 xmlns:gn-fn-render="http://geonetwork-opensource.org/xsl/functions/render"
+                xmlns:gn-fn-rndt="http://geonetwork-opensource.org/xsl/functions/profiles/iso19139.rndt"
                 extension-element-prefixes="saxon"
                 version="2.0"
                 exclude-result-prefixes="#all">
@@ -120,6 +121,53 @@
                          select="$metadata/gmd:spatialRepresentationInfo/
                                    gmd:MD_Georectified/gmd:pointInPixel"/>
   </xsl:template>
+
+  <!-- Many RNDT sections hold one element with the same label as the
+       section, so the view printed it twice ("Vincoli di accesso" over
+       "Vincoli di accesso", "Estensione verticale" over "Estensione
+       verticale"). Render the section as the core does, then remove the
+       repeated label. The editor is not affected. -->
+  <xsl:template mode="render-view" match="section[not(@xpath)][@name]" priority="5">
+    <xsl:variable name="rendered">
+      <xsl:next-match/>
+    </xsl:variable>
+    <xsl:apply-templates mode="rndt-repeated-label" select="$rendered/node()"/>
+  </xsl:template>
+
+  <xsl:function name="gn-fn-rndt:label-key" as="xs:string">
+    <xsl:param name="node" as="node()?"/>
+    <xsl:sequence select="lower-case(replace(normalize-space(string($node)), '\s*:$', ''))"/>
+  </xsl:function>
+
+  <xsl:template mode="rndt-repeated-label" match="@*|node()">
+    <xsl:copy>
+      <xsl:apply-templates mode="rndt-repeated-label" select="@*|node()"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <!-- First field label right below a section heading with the same text:
+       keep the heading, leave the label empty -->
+  <xsl:template mode="rndt-repeated-label"
+                match="*[local-name() = 'dt']
+                        [parent::*[local-name() = 'dl']/preceding-sibling::*[1]
+                                  [matches(local-name(), '^h[1-7]$')]
+                                  [gn-fn-rndt:label-key(.) =
+                                   gn-fn-rndt:label-key(current())]]
+                        [not(preceding-sibling::*[local-name() = 'dt'])]">
+    <xsl:copy>
+      <xsl:apply-templates mode="rndt-repeated-label" select="@*"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <!-- Heading of a block right below a section heading that says the same,
+       or more ("Conformità: specifiche" over "Conformità"): drop it -->
+  <xsl:template mode="rndt-repeated-label"
+                match="*[matches(local-name(), '^h[1-7]$')]
+                        [not(preceding-sibling::*)]
+                        [parent::*[local-name() = 'div' and contains(@class, 'entry')]
+                                  /preceding-sibling::*[1][matches(local-name(), '^h[1-7]$')]
+                                  [starts-with(gn-fn-rndt:label-key(.),
+                                               gn-fn-rndt:label-key(current()))]]"/>
 
   <!-- Same filter for the list of tabs (copy of the core template) -->
   <xsl:template mode="render-toc" match="view" priority="10">
