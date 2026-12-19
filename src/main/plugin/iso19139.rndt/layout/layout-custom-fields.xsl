@@ -221,7 +221,11 @@
                 <option value="{@rdf:about}|{skos:prefLabel[@xml:lang=$lang]/text()}"><xsl:value-of select="skos:prefLabel[@xml:lang=$lang]/text()"/></option>
               </xsl:when>
               <xsl:otherwise>
-                <option value="{@rdf:about}|{skos:prefLabel[1]/text()}"><xsl:value-of select="skos:prefLabel[1]/text()"/></option>
+                <!-- The INSPIRE registry has no Italian for this concept: offer
+                     the official English label, and say so in the list only.
+                     The record gets the official label without the note. -->
+                <xsl:variable name="label" select="(skos:prefLabel[@xml:lang = 'en'], skos:prefLabel)[1]/text()"/>
+                <option value="{@rdf:about}|{$label}"><xsl:value-of select="concat($label, ' (traduzione non disponibile)')"/></option>
               </xsl:otherwise>
             </xsl:choose>
           </xsl:for-each>
