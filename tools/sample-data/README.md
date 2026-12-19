@@ -34,13 +34,6 @@ part 2 v3.1 of 03/10/2025) as follows.
 
 4. MEF rebuilt with the original `info.xml`.
 
-5. Migration to the 4.4.14 plugin with the batch process
-   [`rndt-migrate-3.x-4.4.14.xsl`](../../src/main/plugin/iso19139.rndt/process/rndt-migrate-3.x-4.4.14.xsl)
-   (XSLT 2.0, run with Saxon): the only change is the official INSPIRE label of
-   `LimitationsOnPublicAccess/noLimitations` ("no limitations to public access" instead of "Nessuna limitazione al
-   pubblico accesso"). Applied as a text replacement of that `gmx:Anchor`, canonically identical to the process
-   output, and MEF rebuilt with the original `info.xml`.
-
 Validation in GeoNetwork 4.4 (XSD, ISO, INSPIRE, RNDT schematron): the service and the two rasters are valid; the
 Molise record lacks an online resource (`gmd:transferOptions`), as the original did, and was not made up. Only the
 URL checks fail, on links of 2011-2012 that no longer answer.

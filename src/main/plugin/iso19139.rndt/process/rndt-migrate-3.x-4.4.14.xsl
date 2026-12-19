@@ -15,12 +15,15 @@
   2. INSPIRE code lists. The 3.x thesauri of LimitationsOnPublicAccess,
      ConditionsApplyingToAccessAndUse and PriorityDataset carried unofficial
      Italian labels (English copies, " [ITA]" markers, own translations), and
-     the editor wrote them into the records. 4.4 loads these code lists from the
-     INSPIRE registry, so a record keeps matching its thesaurus only if it uses
-     the official label: Italian where the registry has it, English otherwise.
-     The Anchors of these concepts (matched by URI) get the official label, and
-     the superseded PriorityDataset concept NationallyDesignatedAreasCDDA is
-     replaced by its successor. The labels below come from the registry.
+     the editor wrote them into the records. A record keeps matching its 4.4
+     thesaurus only if it uses that thesaurus' label. The Anchors of these
+     concepts (matched by URI) get it, and the superseded PriorityDataset concept
+     NationallyDesignatedAreasCDDA is replaced by its successor. The labels are
+     those of the INSPIRE registry (Italian where it has it, English otherwise),
+     except where AgID's RNDT converter writes its own Italian text, which
+     converted records already carry: "Nessuna limitazione al pubblico accesso",
+     "Nessuna condizione applicabile", "Condizioni sconosciute" (thesauri/ of the
+     plugin).
 -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:geonet="http://www.fao.org/geonetwork"
@@ -61,10 +64,10 @@
       <concept uri="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/INSPIRE_Directive_Article13_1f" label="public access limited according to Article 13(1)(f) of the INSPIRE Directive"/>
       <concept uri="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/INSPIRE_Directive_Article13_1g" label="public access limited according to Article 13(1)(g) of the INSPIRE Directive"/>
       <concept uri="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/INSPIRE_Directive_Article13_1h" label="public access limited according to Article 13(1)(h) of the INSPIRE Directive"/>
-      <concept uri="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitations" label="no limitations to public access"/>
+      <concept uri="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitations" label="Nessuna limitazione al pubblico accesso"/>
       <!-- ConditionsApplyingToAccessAndUse -->
-      <concept uri="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/conditionsUnknown" label="Condizioni per l'accesso e l'uso sconosciute"/>
-      <concept uri="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply" label="Nessuna condizione per l'accesso e l'uso"/>
+      <concept uri="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/conditionsUnknown" label="Condizioni sconosciute"/>
+      <concept uri="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply" label="Nessuna condizione applicabile"/>
       <!-- PriorityDataset: the concepts that 3.12 labelled in Italian -->
       <concept uri="http://inspire.ec.europa.eu/metadata-codelist/PriorityDataset/DrinkingWaterProtectionAreas-dir-2000-60" label="Drinking water protection areas (Water Framework Directive)"/>
       <concept uri="http://inspire.ec.europa.eu/metadata-codelist/PriorityDataset/FloodRiskZones-dir-2007-60" label="Flood risk zones (Floods Directive)"/>
