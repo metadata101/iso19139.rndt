@@ -336,7 +336,7 @@
         <directive data-gn-overview-manager=""/>
         <directive data-gn-associated-resources-panel="gnCurrentEdit.metadata"/>
         <directive data-gn-suggestion-list=""/>
-        <directive data-gn-need-help="user-guide/describing-information/creating-metadata.html"/>
+        <directive data-gn-need-help="creating-metadata"/>
       </sidePanel>
 
         <thesaurusList>
@@ -687,8 +687,7 @@
                            '-external.theme.httpinspireeceuropaeumetadatacodelistLimitationsOnPublicAccess-LimitationsOnPublicAccess',
                            '-external.theme.httpinspireeceuropaeumetadatacodelistOnLineDescriptionCode-OnLineDescriptionCode',
                            '-external.theme.httpinspireeceuropaeumetadatacodelistSpatialDataServiceType-SpatialDataServiceType',
-                           gmd:MD_Metadata/gmd:identificationInfo
-                                          //gmd:thesaurusName/*/gmd:identifier/*/
+                           *//gmd:thesaurusName/*/gmd:identifier/*/
                                             gmd:code/gmx:Anchor/
                                              concat('-', substring-after(text()[. != ''], 'geonetwork.thesaurus.'))), ',')"/>
             </action>
@@ -3872,7 +3871,7 @@
                        xpath="gmd:RS_Identifier/gmd:code/gmx:Anchor"
                        tooltip="gmd:referenceSystemInfo"/>
                   <key label="xlink"
-                       xpath="gmd:RS_Identifier/gmd:code/gmx:Anchor/xlink:href"/>
+                       xpath="gmd:RS_Identifier/gmd:code/gmx:Anchor/@xlink:href"/>
                 </values>
                 <snippet>
                   <gmd:referenceSystemIdentifier>
@@ -4536,7 +4535,7 @@
                  data-config="{{gnCurrentEdit.geoPublisherConfig}}"
                  data-lang="lang"/>
       <directive data-gn-suggestion-list=""/>
-      <directive data-gn-need-help="user-guide/describing-information/creating-metadata.html"/>
+      <directive data-gn-need-help="creating-metadata"/>
     </sidePanel>
 
       <tab id="metadata" default="true">
@@ -5113,7 +5112,7 @@
                    data-config="{{gnCurrentEdit.geoPublisherConfig}}"
                    data-lang="lang"/>
         <directive data-gn-suggestion-list=""/>
-        <directive data-gn-need-help="user-guide/describing-information/creating-metadata.html"/>
+        <directive data-gn-need-help="creating-metadata"/>
       </sidePanel>
       <tab id="xml" default="true"/>
     </view>
