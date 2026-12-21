@@ -163,6 +163,7 @@
  <qualityLevel>Livello di qualità</qualityLevel>
   <format>Formato</format>
   <format_version>Versione</format_version>
+  <format_link>Link al formato (registro INSPIRE dei media type)</format_link>
   <spatialResolution>Risoluzione spaziale</spatialResolution>
   <bitsPerValue>Risoluzione radiometrica</bitsPerValue>
   <spatialResolutionScale>Risoluzione spaziale (scala)</spatialResolutionScale>
@@ -284,6 +285,7 @@
 
   <opendata-keyword-add>Aggiungi keyword OPENDATA</opendata-keyword-add>
   <opendata-keyword-remove>Rimuove keyword OPENDATA</opendata-keyword-remove>
+  <standardName>Nome dello Standard</standardName>
 
   <!-- Letti dalla vista del record (formatter xsl-view) del core GeoNetwork:
        i formatter caricano solo le stringhe di questo schema, non quelle di iso19139 -->

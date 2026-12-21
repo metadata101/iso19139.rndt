@@ -718,10 +718,8 @@
                             and not(./gco:CharacterString='open data') 
                             and not(./gco:CharacterString='opendata')
                             and count(../gmd:keyword)=1]"
-                     name="keyword_libera" 
+                     name="keyword_libera"
                      del="../.."
-                     if="count(gmd:MD_Metadata/gmd:identificationInfo/*/gmd:descriptiveKeywords/gmd:MD_Keywords/
-                       gmd:keyword[not(boolean(../gmd:thesaurusName))])=1"
               />
 
               <!-- Aggiunge tutto l'elemento gmd:descriptiveKeywords se non esiste già -->
@@ -993,7 +991,7 @@
                 xpath="/gmd:MD_Metadata/gmd:identificationInfo/*/gmd:extent/gmd:EX_Extent/gmd:geographicElement/gmd:EX_GeographicBoundingBox"
                 del="."/>
 
-              <action type="add" or="extent" btnLabel="spatialSection"
+              <action type="add" name="extent" or="extent" btnLabel="spatialSection"
                       in="/gmd:MD_Metadata/gmd:identificationInfo/*"
                       if ="boolean(gmd:MD_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification[not(gmd:extent/gmd:EX_Extent/gmd:geographicElement)])">
                 <template>
@@ -1022,7 +1020,7 @@
                 </template>
               </action>
 
-              <action type="add" or="extent" btnLabel="spatialSection"
+              <action type="add" name="extent" or="extent" btnLabel="spatialSection"
                       in="/gmd:MD_Metadata/gmd:identificationInfo/*"
                       if ="boolean(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification[not(srv:extent/gmd:EX_Extent/gmd:geographicElement)])">
                 <template>
@@ -1539,15 +1537,15 @@
             if="count(gmd:MD_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification) > 0"/>
           <action type="add"
                   or="status"
-                  in="/gmd:MD_Metadata/gmd:identificationInfo/gmd:DataIdentification"
+                  in="/gmd:MD_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification"
                   if="count(gmd:MD_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:status) = 0">
             <template>
               <snippet>
                 <gmd:status>
-                  <gmd:ProgressCode
-                    codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgresCode"
+                  <gmd:MD_ProgressCode
+                    codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode"
                     codeListValue="underDevelopment">
-                  </gmd:ProgressCode>
+                  </gmd:MD_ProgressCode>
                 </gmd:status>
               </snippet>
             </template>
@@ -1873,7 +1871,7 @@
 
           <action type="add" or="scope"
                   in="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality"
-                  if="count(/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:scope)=0">
+                  if="count(gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:scope)=0">
             <template>
             <snippet label="dataset">
               <gmd:scope>
@@ -2073,12 +2071,13 @@
 
           <section name="conformitySpecifications">
 
-            <field templateModeOnly="true"
+            <!-- Conformity reports whose specification title is a gmx:Anchor.
+                 The next field handles the gco:CharacterString titles: each report
+                 must match exactly one of the two, or a save rebuilds it with the
+                 wrong title encoding. -->
+            <field templateModeOnly="true" notDisplayedIfMissing="true"
                    xpath="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/
-                    gmd:report/gmd:DQ_DomainConsistency/gmd:result"
-                   if="count(gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/
-                      gmd:report/gmd:DQ_DomainConsistency/gmd:result/gmd:DQ_ConformanceResult/gmd:specification/
-                      gmd:CI_Citation/gmd:title/gmx:Anchor) > 0"
+                    gmd:report/gmd:DQ_DomainConsistency/gmd:result[gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gmx:Anchor]"
                    del="../..">
               <template>
                 <values>
@@ -2135,11 +2134,11 @@
               </template>
             </field>
 
-            <field templateModeOnly="true"
+            <!-- Conformity reports whose specification title is a gco:CharacterString.
+                 The previous field handles the gmx:Anchor titles. -->
+            <field templateModeOnly="true" notDisplayedIfMissing="true"
                    xpath="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/
-                    gmd:report/gmd:DQ_DomainConsistency/gmd:result"
-                   if="count(gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/gmd:DQ_DomainConsistency/
-                   gmd:result/gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gco:CharacterString) > 0"
+                    gmd:report/gmd:DQ_DomainConsistency/gmd:result[gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gco:CharacterString]"
                    del="../..">
               <template>
                 <values>
@@ -2762,8 +2761,40 @@
         </section>
 
         <section name="dataDistribution" displayIfRecord="count(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification) = 0">
+          <!-- Formats named with a gmx:Anchor (INSPIRE media types, what the add action below creates) -->
           <field name="distributionFormat" templateModeOnly="true" notDisplayedIfMissing="true"
-                 xpath="/gmd:MD_Metadata/gmd:distributionInfo/gmd:MD_Distribution/gmd:distributionFormat"
+                 xpath="/gmd:MD_Metadata/gmd:distributionInfo/gmd:MD_Distribution/gmd:distributionFormat[gmd:MD_Format/gmd:name/gmx:Anchor]"
+                 del=".">
+            <template>
+              <values>
+                <key label="format"
+                     xpath="gmd:MD_Format/gmd:name/gmx:Anchor"/>
+                <key label="format_link"
+                     xpath="gmd:MD_Format/gmd:name/gmx:Anchor/@xlink:href"/>
+                <key label="format_version" xpath="gmd:MD_Format/gmd:version/gco:CharacterString"/>
+              </values>
+              <snippet>
+                <gmd:distributionFormat>
+                  <gmd:MD_Format>
+                    <gmd:name>
+                      <gmx:Anchor xlink:href="{{format_link}}">{{format}}</gmx:Anchor>
+                    </gmd:name>
+                    <gmd:version>
+                      <gco:CharacterString>{{format_version}}</gco:CharacterString>
+                    </gmd:version>
+                    <gn:copy select="gmd:amendmentNumber"/>
+                    <gn:copy select="gmd:specification"/>
+                    <gn:copy select="gmd:fileDecompressionTechnique"/>
+                    <gn:copy select="gmd:formatDistributor"/>
+                  </gmd:MD_Format>
+                </gmd:distributionFormat>
+              </snippet>
+            </template>
+          </field>
+
+          <!-- Every other format (plain-text name) -->
+          <field name="distributionFormat" templateModeOnly="true" notDisplayedIfMissing="true"
+                 xpath="/gmd:MD_Metadata/gmd:distributionInfo/gmd:MD_Distribution/gmd:distributionFormat[not(gmd:MD_Format/gmd:name/gmx:Anchor)]"
                  del=".">
             <template>
               <values>
@@ -2780,7 +2811,7 @@
                       <gco:CharacterString>{{format}}</gco:CharacterString>
                       <gn:copy select="gmd:PT_FreeText"/>
                     </gmd:name>
-                    <gmd:version gco:nilReason="">
+                    <gmd:version>
                       <gco:CharacterString>{{format_version}}</gco:CharacterString>
                     </gmd:version>
                     <gn:copy select="gmd:amendmentNumber"/>
@@ -3042,12 +3073,12 @@
           <action type="add" btnLabel="hierarchyLevelName"
                   or="hierarchyLevelName"
                   in="/gmd:MD_Metadata"
-                  if="not(gmd:MD_Metadata/hierarchyLevelName)"
+                  if="not(gmd:MD_Metadata/gmd:hierarchyLevelName)"
           >
             <template>
               <snippet>
                 <gmd:hierarchyLevelName>
-                  <gmd:CharacterString>servizio</gmd:CharacterString>
+                  <gco:CharacterString>servizio</gco:CharacterString>
                 </gmd:hierarchyLevelName>
               </snippet>
             </template>
@@ -3385,7 +3416,7 @@
 
             <action type="add" or="scope" btnLabel="qualityLevel"
                     in="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality"
-                    if="count(/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:scope)=0">
+                    if="count(gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:scope)=0">
               <template>
                 <snippet>
                   <gmd:scope>
@@ -3421,11 +3452,15 @@
                        count(gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality[gmd:scope/gmd:DQ_Scope/gmd:level/gmd:MD_ScopeCode/@codeListValue='service']/gmd:report/gmd:DQ_ConceptualConsistency/gmd:nameOfMeasure/gmx:Anchor[@xlink:href='http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteria/capacity'])=0 )"/>
 
 
+          <!-- Conformity reports whose specification title is a gmx:Anchor, except
+               the service category ones (invocable/armonized/interoperable), which
+               the serviceCategory field below shows. The next field handles the
+               gco:CharacterString titles: each report must match exactly one of
+               these fields, or a save rebuilds it with the wrong title encoding. -->
           <field name="conformitySpecifications" templateModeOnly="true" notDisplayedIfMissing="true"
                  xpath="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/gmd:DQ_DomainConsistency/gmd:result[gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gmx:Anchor/text()!='invocable'
                   and gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gmx:Anchor/text()!='armonized'
                   and gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gmx:Anchor/text()!='interoperable']"
-                 if="count(gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/gmd:DQ_DomainConsistency/gmd:result/gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gmx:Anchor) > 0"
                  del="../..">
             <template>
               <values>
@@ -3480,11 +3515,11 @@
             </template>
           </field>
 
+          <!-- Conformity reports whose specification title is a gco:CharacterString.
+               The previous field handles the gmx:Anchor titles; the service
+               category reports always have one, so no exclusion is needed here. -->
           <field name="conformitySpecifications" templateModeOnly="true" notDisplayedIfMissing="true"
-                 xpath="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/gmd:DQ_DomainConsistency/gmd:result[gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gmx:Anchor/text()!='invocable'
-                  and gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gmx:Anchor/text()!='armonized'
-                  and gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gmx:Anchor/text()!='interoperable']"
-                 if="count(gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/gmd:DQ_DomainConsistency/gmd:result/gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gco:CharacterString) > 0"
+                 xpath="/gmd:MD_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/gmd:DQ_DomainConsistency/gmd:result[gmd:DQ_ConformanceResult/gmd:specification/gmd:CI_Citation/gmd:title/gco:CharacterString]"
                  del="../..">
             <template>
               <values>
@@ -3860,7 +3895,7 @@
         <section name="referenceSystems">
           <section name="spatialReferenceSystem" displayIfRecord="(count(gmd:MD_Metadata/gmd:referenceSystemInfo/gmd:MD_ReferenceSystem/gmd:referenceSystemIdentifier/gmd:RS_Identifier[boolean(./gmd:code/gmx:Anchor) or boolean(./gmd:codeSpace/gco:CharacterString)])>0
           or count(gmd:MD_Metadata/gmd:referenceSystemInfo/gmd:MD_ReferenceSystem/gmd:referenceSystemIdentifier/gmd:RS_Identifier/gmd:code[contains(.,'RDN') or starts-with(.,'ED50')
-          or contains(.,'MonteMario') or contains(.,'ETRS') or contains(.,'ITRS') or contains(.,'WGS') or contains(.,'EPSG')])>0)">
+          or contains(.,'Monte-Mario') or contains(.,'ETRS') or contains(.,'ITRS') or contains(.,'WGS') or contains(.,'EPSG')])>0)">
 
             <field
               xpath="/gmd:MD_Metadata/gmd:referenceSystemInfo/gmd:MD_ReferenceSystem/gmd:referenceSystemIdentifier[boolean(gmd:RS_Identifier/gmd:code/gmx:Anchor)]"
@@ -3889,7 +3924,7 @@
               xpath="/gmd:MD_Metadata/gmd:referenceSystemInfo/gmd:MD_ReferenceSystem/gmd:referenceSystemIdentifier[
             starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'WGS') or starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'EPSG') or starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'RND')
             or starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'ETRS') or starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'ITRS')
-            or starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'MonteMario') or starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'ED50')
+            or starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'Monte-Mario') or starts-with(./gmd:RS_Identifier/gmd:code/gco:CharacterString,'ED50')
             or boolean(./gmd:RS_Identifier/gmd:codeSpace/gco:CharacterString)]"
               del="../..">
               <template>
@@ -3923,7 +3958,7 @@
                   in="/gmd:MD_Metadata"
                   if="(count(gmd:MD_Metadata/gmd:referenceSystemInfo/gmd:MD_ReferenceSystem/gmd:referenceSystemIdentifier/gmd:RS_Identifier[boolean(./gmd:code/gmx:Anchor) or boolean(./gmd:codeSpace/gco:CharacterString)])=0
                   and count(gmd:MD_Metadata/gmd:referenceSystemInfo/gmd:MD_ReferenceSystem/gmd:referenceSystemIdentifier/gmd:RS_Identifier/gmd:code[contains(.,'RDN') or starts-with(.,'ED50')
-                  or contains(.,'MonteMario') or contains(.,'ETRS') or contains(.,'ITRS') or contains(.,'WGS') or contains(.,'EPSG')])=0)"
+                  or contains(.,'Monte-Mario') or contains(.,'ETRS') or contains(.,'ITRS') or contains(.,'WGS') or contains(.,'EPSG')])=0)"
           >
             <template>
               <snippet label="anchor">
@@ -4390,7 +4425,7 @@
                   btnLabel="numberOfDimensions"
                   or ="numberOfDimensions"
                   in = "/gmd:MD_Metadata/gmd:spatialRepresentationInfo/*"
-                  if="count(gmd:MD_Metadata/gmd:spatialRepresentationInfo/*/gmdNumberOfDimension)=0">
+                  if="count(gmd:MD_Metadata/gmd:spatialRepresentationInfo/*/gmd:numberOfDimensions)=0">
             <template>
               <snippet>
                 <gmd:numberOfDimensions>
@@ -4577,7 +4612,7 @@
 
           <action type="add" btnLabel="hierarchyLevel"
                   name="hierarchyLevel" or="hierarchyLevel"
-                  if="count(gmd:MD_Metadata/hierarchyLevel) = 0"
+                  if="count(gmd:MD_Metadata/gmd:hierarchyLevel) = 0"
                   in="/gmd:MD_Metadata">
             <template>
               <snippet>
@@ -4598,12 +4633,12 @@
                   btnLabel="hierarchyLevelName"
                   or="hierarchyLevelName"
                   in="/gmd:MD_Metadata"
-                  if="count(gmd:MD_Metadata/hierarchyLevelName) = 0"
+                  if="count(gmd:MD_Metadata/gmd:hierarchyLevelName) = 0"
           >
             <template>
               <snippet>
                 <gmd:hierarchyLevelName>
-                  <gmd:CharacterString>servizio</gmd:CharacterString>
+                  <gco:CharacterString>servizio</gco:CharacterString>
                 </gmd:hierarchyLevelName>
               </snippet>
             </template>

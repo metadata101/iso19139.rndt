@@ -163,6 +163,7 @@
  <qualityLevel>Quality level</qualityLevel>
   <format>Format</format>
   <format_version>Version</format_version>
+  <format_link>Format link (INSPIRE media types register)</format_link>
   <spatialResolution>Spatial resolution</spatialResolution>
   <bitsPerValue>Radiometric resolution</bitsPerValue>
   <spatialResolutionScale>Spatial resolution (scale)</spatialResolutionScale>
@@ -284,6 +285,7 @@
 
   <opendata-keyword-add>Add the OPENDATA keyword</opendata-keyword-add>
   <opendata-keyword-remove>Remove the OPENDATA keyword</opendata-keyword-remove>
+  <standardName>Metadata standard name</standardName>
 
   <!-- Read by the record view (formatter xsl-view) of the GeoNetwork core:
        formatters only load the strings of this schema, not the iso19139 ones -->
