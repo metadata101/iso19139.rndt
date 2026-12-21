@@ -35,6 +35,7 @@
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="overrideLabel" select="''" required="no"/>
     <xsl:param name="refToDelete" required="no"/>
+    <xsl:param name="config" required="no"/>
     <xsl:choose>
       <xsl:when test="$schema = 'iso19139.rndt'">
         <xsl:next-match>
@@ -43,6 +44,7 @@
           <xsl:with-param name="codelists" select="$iso19139RNDTeditorCodelists/codelists"/>
           <xsl:with-param name="overrideLabel" select="$overrideLabel"/>
           <xsl:with-param name="refToDelete" select="$refToDelete"/>
+          <xsl:with-param name="config" select="$config"/>
         </xsl:next-match>
       </xsl:when>
       <xsl:otherwise>
@@ -51,19 +53,9 @@
           <xsl:with-param name="labels" select="$labels"/>
           <xsl:with-param name="overrideLabel" select="$overrideLabel"/>
           <xsl:with-param name="refToDelete" select="$refToDelete"/>
+          <xsl:with-param name="config" select="$config"/>
         </xsl:next-match>
       </xsl:otherwise>
     </xsl:choose>
-  </xsl:template>
-
-  <!-- Visit all XML tree recursively -->
-  <xsl:template mode="mode-iso19139.rndt" match="*|@*">
-    <xsl:param name="schema" select="$schema" required="no"/>
-    <xsl:param name="labels" select="$labels" required="no"/>
-
-    <xsl:apply-templates mode="mode-iso19139" select=".">
-      <xsl:with-param name="schema" select="$schema"/>
-      <xsl:with-param name="labels" select="$labels"/>
-    </xsl:apply-templates>
   </xsl:template>
 </xsl:stylesheet>
