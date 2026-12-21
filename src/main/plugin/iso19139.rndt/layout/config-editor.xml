@@ -1129,7 +1129,7 @@
       </tab>
 
 
-      <tab id="datasetAndSeries" displayIfRecord="count(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification) = 0" mode="flat">
+      <tab id="datasetAndSeries" hideIfNotDisplayed="true" displayIfRecord="count(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification) = 0" mode="flat">
 
         <section name="metadataInfo">
 
@@ -3045,7 +3045,7 @@
         </section>
       </tab>
 
-      <tab id="services" displayIfRecord="count(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification) > 0" mode="flat">
+      <tab id="services" hideIfNotDisplayed="true" displayIfRecord="count(gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification) > 0" mode="flat">
 
         <section name="metadataInfo">
 
@@ -4372,7 +4372,7 @@
         </section>
       </tab>
 
-      <tab id="raster" mode="flat" displayIfRecord="count(gmd:MD_Metadata/gmd:contentInfo/gmd:MD_ImageDescription)>0">
+      <tab id="raster" hideIfNotDisplayed="true" mode="flat" displayIfRecord="count(gmd:MD_Metadata/gmd:contentInfo/gmd:MD_ImageDescription)>0">
 
         <section name ="contentInfo">
 
