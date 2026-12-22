@@ -33,10 +33,17 @@
                             '[&#13;&#10;]+', ' ')"/>
   </xsl:function>
 
-  <!-- Readonly element -->
-  <xsl:template mode="mode-iso19139" priority="2000" match="
-  gmd:metadataStandardName|gmd:metadataStandardVersion|gmd:hierarchyLevelName|
-  gmd:hierarchyLevel[boolean(../gmd:identificationInfo/srv:SV_ServiceIdentification)]">
+  <!-- The editor stylesheet holds the layouts of every schema, and the RNDT
+       templates below are in the iso19139 mode, so each match checks the
+       global $schema: they must not apply to plain iso19139 records. -->
+
+  <!-- Readonly element. Priority 2001: above the codelist template of
+       layout.xsl (2000), which would otherwise tie for the service hierarchyLevel. -->
+  <xsl:template mode="mode-iso19139" priority="2001" match="
+  gmd:metadataStandardName[$schema = 'iso19139.rndt']|
+  gmd:metadataStandardVersion[$schema = 'iso19139.rndt']|
+  gmd:hierarchyLevelName[$schema = 'iso19139.rndt']|
+  gmd:hierarchyLevel[$schema = 'iso19139.rndt' and boolean(../gmd:identificationInfo/srv:SV_ServiceIdentification)]">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="overrideLabel" select="''" required="no"/>
@@ -82,7 +89,8 @@
        (rule M35). The iso19139 layout of GeoNetwork 4 renders gmd:value
        using the text of gco:Record, which here is only whitespace, and the
        editor fails ("more than one item ... normalize-space()"). Render the
-       typed value inside gco:Record instead, with the label of gmd:value. -->
+       typed value inside gco:Record instead, with the label of gmd:value.
+       Not limited to RNDT records: plain iso19139 records have the same problem. -->
   <xsl:template mode="mode-iso19139" priority="2000"
                 match="gmd:value[gco:Record/(gco:Real|gco:Integer|gco:Decimal)]">
     <xsl:param name="schema" select="$schema" required="no"/>
@@ -98,7 +106,7 @@
     </xsl:apply-templates>
   </xsl:template>
 
-  <xsl:template mode="mode-iso19139" match="gmd:resourceConstraints[not(gmd:MD_Constraints) and boolean(gmd:MD_LegalConstraints/*/gmx:Anchor)]">
+  <xsl:template mode="mode-iso19139" match="gmd:resourceConstraints[$schema = 'iso19139.rndt' and not(gmd:MD_Constraints) and boolean(gmd:MD_LegalConstraints/*/gmx:Anchor)]">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="refToDelete" required="no"/>
@@ -131,7 +139,7 @@
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template mode="mode-iso19139" match="gmd:transferOptions/gmd:MD_DigitalTransferOptions/gmd:onLine/gmd:CI_OnlineResource">
+  <xsl:template mode="mode-iso19139" match="gmd:transferOptions/gmd:MD_DigitalTransferOptions/gmd:onLine/gmd:CI_OnlineResource[$schema = 'iso19139.rndt']">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="refToDelete" required="no"/>
@@ -289,7 +297,7 @@
   <!-- ===================================================================== -->
 
   <xsl:template mode="mode-iso19139"
-                match="gml:beginPosition|gml:endPosition"
+                match="gml:beginPosition[$schema = 'iso19139.rndt']|gml:endPosition[$schema = 'iso19139.rndt']"
                 priority="2000">
 
 
@@ -337,7 +345,7 @@
   </xsl:template>
 
   <xsl:template mode="mode-iso19139"
-                match="gmd:LanguageCode"
+                match="gmd:LanguageCode[$schema = 'iso19139.rndt']"
                 priority="2000">
 
     <xsl:param name="schema" select="$schema" required="no"/>
@@ -394,7 +402,8 @@
   </xsl:template>
 
   <xsl:template mode="mode-iso19139" priority="2002"
-                match="gmd:DQ_Scope[boolean(../../../../gmd:identificationInfo/srv:SV_ServiceIdentification)]/gmd:level|gmd:DQ_Scope/gmd:levelDescription">
+                match="gmd:DQ_Scope[$schema = 'iso19139.rndt' and boolean(../../../../gmd:identificationInfo/srv:SV_ServiceIdentification)]/gmd:level|
+                       gmd:DQ_Scope[$schema = 'iso19139.rndt']/gmd:levelDescription">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="overrideLabel" select="''" required="no"/>
