@@ -1137,6 +1137,7 @@
 
         <section name="metadataInfo">
 
+          <!-- Read only on the records, see layout-custom-fields.xsl -->
           <field name="hierarchyLevel" xpath="/gmd:MD_Metadata/gmd:hierarchyLevel"/>
 
           <action type="add" btnLabel="hierarchyLevel"

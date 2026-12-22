@@ -44,12 +44,15 @@
        global $schema: they must not apply to plain iso19139 records. -->
 
   <!-- Readonly element. Priority 2001: above the codelist template of
-       layout.xsl (2000), which would otherwise tie for the service hierarchyLevel. -->
+       layout.xsl (2000), which would otherwise tie for hierarchyLevel.
+       The hierarchy level decides the RNDT rules of a record and comes from its template:
+       for datasets and series only the templates can change it. -->
   <xsl:template mode="mode-iso19139" priority="2001" match="
   gmd:metadataStandardName[$schema = 'iso19139.rndt']|
   gmd:metadataStandardVersion[$schema = 'iso19139.rndt']|
   gmd:hierarchyLevelName[$schema = 'iso19139.rndt']|
-  gmd:hierarchyLevel[$schema = 'iso19139.rndt' and boolean(../gmd:identificationInfo/srv:SV_ServiceIdentification)]">
+  gmd:hierarchyLevel[$schema = 'iso19139.rndt' and
+                     ($isTemplate = 'n' or boolean(../gmd:identificationInfo/srv:SV_ServiceIdentification))]">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="overrideLabel" select="''" required="no"/>
@@ -72,13 +75,17 @@
       </xsl:choose>
     </xsl:variable>
 
+    <xsl:variable name="code" select="*/@codeListValue"/>
+    <xsl:variable name="codeLabel"
+                  select="$iso19139RNDTcodelists/codelist[@name = 'gmd:MD_ScopeCode']/entry[code = $code]/label/text()"/>
+
     <xsl:call-template name="render-element">
       <xsl:with-param name="label"
                       select="$labelConfig/*"/>
       <!-- Skip the gn:element nodes added by the editor (GeoNetwork 4 passes
-           a single value); for code lists (hierarchyLevel) use the code. -->
+           a single value); for hierarchyLevel use the label of the code. -->
       <xsl:with-param name="value"
-                      select="if (*/@codeListValue) then */@codeListValue
+                      select="if ($code) then ($codeLabel, $code)[1]
                               else *[namespace-uri(.) != 'http://www.fao.org/geonetwork']"/>
       <xsl:with-param name="cls" select="local-name()"/>
       <xsl:with-param name="xpath" select="$xpath"/>

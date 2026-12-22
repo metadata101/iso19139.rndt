@@ -92,6 +92,8 @@ public class UpdateFixedInfoChainTest {
 
     /** The uuids that GeoNetwork gives to a new record, to a copy of it and to a new series. */
     private static final String LEVEL = "gmd:hierarchyLevel/gmd:MD_ScopeCode";
+    private static final String SCOPE_LEVEL =
+        "gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:scope/gmd:DQ_Scope/gmd:level/gmd:MD_ScopeCode";
     private static final String LEVEL_NAME = "gmd:hierarchyLevelName/gco:CharacterString";
     private static final String RECORD = "11111111-2222-3333-4444-555555555555";
     private static final String COPY = "22222222-3333-4444-5555-666666666666";
@@ -121,7 +123,7 @@ public class UpdateFixedInfoChainTest {
     public void newRecordTakesTheIpaOfItsGroup() throws Exception {
         File[] templates = PLUGIN.resolve("templates").toFile()
             .listFiles((dir, name) -> name.startsWith("iso-19139.rndt-template-"));
-        assertEquals("record templates", 8, templates.length);
+        assertEquals("record templates", 9, templates.length);
         for (File file : templates) {
             Element md = create(template(file.getName()), RECORD, "c_aaa");
             assertChain(file.getName(), md, "c_aaa:" + RECORD, "c_aaa:" + RECORD, "c_aaa:" + RECORD);
@@ -260,6 +262,28 @@ public class UpdateFixedInfoChainTest {
     }
 
     // ------------------------------------------------------------------ hierarchy level
+
+    @Test
+    public void seriesTemplateIsASeries() throws Exception {
+        Element series = create(template("iso-19139.rndt-template-series.xml"), SERIES, "c_aaa");
+        assertEquals("series", select(series, LEVEL).getAttributeValue("codeListValue"));
+        assertEquals("series", select(series, SCOPE_LEVEL).getAttributeValue("codeListValue"));
+        assertEquals("Serie", text(series, LEVEL_NAME));
+    }
+
+    /** A child is a copy of its series, but it is a dataset. */
+    @Test
+    public void childOfASeriesIsADataset() throws Exception {
+        Element series = create(template("iso-19139.rndt-template-series.xml"), SERIES, "c_aaa");
+        Element child = createChild(series, "c_aaa");
+        assertChain(child, "c_aaa:" + RECORD, "c_aaa:" + RECORD, "c_aaa:" + SERIES);
+        assertParent("c_aaa:" + SERIES, child);
+        assertEquals("dataset", select(child, LEVEL).getAttributeValue("codeListValue"));
+        assertEquals("dataset", select(child, SCOPE_LEVEL).getAttributeValue("codeListValue"));
+        assertNull(text(child, LEVEL_NAME));
+        // a copy of the series is a series
+        assertEquals("series", select(create(series, COPY, "c_aaa"), LEVEL).getAttributeValue("codeListValue"));
+    }
 
     /** The names the plugin sets for a level do not stay when the level is another one. */
     @Test

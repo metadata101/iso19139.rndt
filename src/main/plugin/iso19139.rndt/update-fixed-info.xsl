@@ -601,12 +601,19 @@
   <!-- hierarchyLevelName: "servizio" for the services (RNDT); for datasets and series the name is kept when it has a
        value (ISO 19115 wants it when the level is not dataset: rule M61 of the ISO schematron), and a series without
        it gets "Serie" (template gmd:hierarchyLevel below). The names set by the plugin for the other levels are
-       dropped: "Serie" and "servizio" on a dataset, "servizio" on a series. -->
+       dropped: "Serie" and "servizio" on a dataset, "servizio" on a series.
+
+       A child is created as a copy of its series, and the editor does not change the level of a record: the child
+       becomes a dataset here. /root/env/parentUuid is only set when a child is created. -->
+  <xsl:variable name="isNewChildOfSeries" as="xs:boolean"
+                select="normalize-space(/root/env/parentUuid) != ''
+                        and /root/*/gmd:hierarchyLevel/gmd:MD_ScopeCode/@codeListValue = 'series'"/>
+
   <xsl:function name="geonet:rndt-is-foreign-level-name" as="xs:boolean">
     <xsl:param name="name" as="element()"/>
     <xsl:variable name="value" select="lower-case(normalize-space($name))"/>
     <xsl:variable name="level" select="$name/../gmd:hierarchyLevel/gmd:MD_ScopeCode/@codeListValue"/>
-    <xsl:sequence select="$value = 'servizio' or ($value = 'serie' and $level = 'dataset' and not($level = 'series'))"/>
+    <xsl:sequence select="$isNewChildOfSeries or $value = 'servizio' or ($value = 'serie' and $level = 'dataset' and not($level = 'series'))"/>
   </xsl:function>
 
   <xsl:template match="gmd:hierarchyLevelName" priority="10">
@@ -632,7 +639,7 @@
         </gmd:hierarchyLevel>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:variable name="value" select="gmd:MD_ScopeCode/@codeListValue"/>
+        <xsl:variable name="value" select="if ($isNewChildOfSeries) then 'dataset' else gmd:MD_ScopeCode/@codeListValue"/>
         <gmd:hierarchyLevel>
           <gmd:MD_ScopeCode
             codeList="{gmd:MD_ScopeCode/@codeList}"
@@ -648,6 +655,10 @@
         </xsl:if>
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+
+  <xsl:template match="gmd:DQ_Scope/gmd:level/gmd:MD_ScopeCode[$isNewChildOfSeries and @codeListValue = 'series']" priority="10">
+    <gmd:MD_ScopeCode codeList="{@codeList}" codeListValue="dataset">dataset</gmd:MD_ScopeCode>
   </xsl:template>
 
   <!-- ================================================================= -->
