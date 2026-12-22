@@ -630,6 +630,7 @@
                      and not(contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(), 'INSPIRE priority data set'))
                      and not(contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(), 'Spatial scope'))
                      and not(contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(), 'Registro dei dati di interesse generale per il RNDT'))
+                     and not(contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(), 'Register of the reference data sets for RNDT'))
                      and not(contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(), 'REGOLAMENTO (CE) N. 1205/2008'))
                      and not(contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(), 'Conditions Applying To Access and Use'))
                      and not(contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(), 'Continents, countries, sea regions of the world'))
@@ -1136,33 +1137,25 @@
 
         <section name="metadataInfo">
 
-          <field name="hierarchyLevel" xpath="/gmd:MD_Metadata/gmd:hierarchyLevel" or ="hierarchyLevel" in ="/gmd:MD_Metadata" templateModeOnly="true">
-            <template>
-              <values>
-                <key label="hierarchyLevel" xpath="gmd:MD_ScopeCode/@codeListValue">
-                  <codelist name="gmd:MD_ScopeCode"/>
-                </key>
-              </values>
-              <snippet>
-                <gmd:hierarchyLevel>
-                  <gmd:MD_ScopeCode
-                    codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode"
-                    codeListValue="{{hierarchyLevel}}"/>
-                </gmd:hierarchyLevel>
-              </snippet>
-            </template>
-          </field>
-
+          <field name="hierarchyLevel" xpath="/gmd:MD_Metadata/gmd:hierarchyLevel"/>
 
           <action type="add" btnLabel="hierarchyLevel"
                   name="hierarchyLevel" or="hierarchyLevel"
-                  in="/gmd:MD_Metadata">
+                  in="/gmd:MD_Metadata"
+                  if="count(gmd:MD_Metadata/gmd:hierarchyLevel) = 0">
             <template>
-              <snippet>
+              <snippet label="dataset">
                 <gmd:hierarchyLevel>
                   <gmd:MD_ScopeCode
                     codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode"
-                    codeListValue="dataset"/>
+                    codeListValue="dataset">dataset</gmd:MD_ScopeCode>
+                </gmd:hierarchyLevel>
+              </snippet>
+              <snippet label="series">
+                <gmd:hierarchyLevel>
+                  <gmd:MD_ScopeCode
+                    codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode"
+                    codeListValue="series">series</gmd:MD_ScopeCode>
                 </gmd:hierarchyLevel>
               </snippet>
             </template>
@@ -1425,9 +1418,11 @@
 
             <section name="keyword_interesse_generale" >
 
-                <field xpath="/gmd:MD_Metadata/gmd:identificationInfo/*/gmd:descriptiveKeywords[contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(),'Registro dei dati di interesse generale per il RNDT')]"
+                <field xpath="/gmd:MD_Metadata/gmd:identificationInfo/*/gmd:descriptiveKeywords[contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(),'Registro dei dati di interesse generale per il RNDT')
+                         or contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(),'Register of the reference data sets for RNDT')]"
                        del="."
-                       if ="count(gmd:MD_Metadata/gmd:identificationInfo/*/gmd:descriptiveKeywords[contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(),'Registro dei dati di interesse generale per il RNDT')])>0"
+                       if ="count(gmd:MD_Metadata/gmd:identificationInfo/*/gmd:descriptiveKeywords[contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(),'Registro dei dati di interesse generale per il RNDT')
+                         or contains(gmd:MD_Keywords/gmd:thesaurusName/gmd:CI_Citation/gmd:title/*/text(),'Register of the reference data sets for RNDT')])>0"
                 />
 
             <action type="add"
@@ -1435,7 +1430,8 @@
                     or="descriptiveKeywords"
                     in="/gmd:MD_Metadata/gmd:identificationInfo/*"
                     if="count(gmd:MD_Metadata/gmd:identificationInfo/*/gmd:descriptiveKeywords/
-                       gmd:MD_Keywords/gmd:thesaurusName[gmd:CI_Citation/gmd:title/*/text() = 'Registro dei dati di interesse generale per il RNDT'])=0">
+                       gmd:MD_Keywords/gmd:thesaurusName[gmd:CI_Citation/gmd:title/*/text() = ('Registro dei dati di interesse generale per il RNDT',
+                       'Register of the reference data sets for RNDT')])=0">
 
               <template>
                 <snippet>
@@ -4615,7 +4611,29 @@
 
           <action type="add" btnLabel="hierarchyLevel"
                   name="hierarchyLevel" or="hierarchyLevel"
-                  if="count(gmd:MD_Metadata/gmd:hierarchyLevel) = 0"
+                  if="count(gmd:MD_Metadata[not(gmd:hierarchyLevel) and not(gmd:identificationInfo/srv:SV_ServiceIdentification)]) = 1"
+                  in="/gmd:MD_Metadata">
+            <template>
+              <snippet label="dataset">
+                <gmd:hierarchyLevel>
+                  <gmd:MD_ScopeCode
+                    codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode"
+                    codeListValue="dataset">dataset</gmd:MD_ScopeCode>
+                </gmd:hierarchyLevel>
+              </snippet>
+              <snippet label="series">
+                <gmd:hierarchyLevel>
+                  <gmd:MD_ScopeCode
+                    codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode"
+                    codeListValue="series">series</gmd:MD_ScopeCode>
+                </gmd:hierarchyLevel>
+              </snippet>
+            </template>
+          </action>
+
+          <action type="add" btnLabel="hierarchyLevel"
+                  name="hierarchyLevel" or="hierarchyLevel"
+                  if="count(gmd:MD_Metadata[not(gmd:hierarchyLevel) and gmd:identificationInfo/srv:SV_ServiceIdentification]) = 1"
                   in="/gmd:MD_Metadata">
             <template>
               <snippet>
@@ -4636,7 +4654,7 @@
                   btnLabel="hierarchyLevelName"
                   or="hierarchyLevelName"
                   in="/gmd:MD_Metadata"
-                  if="count(gmd:MD_Metadata/gmd:hierarchyLevelName) = 0"
+                  if="count(gmd:MD_Metadata[not(gmd:hierarchyLevelName) and gmd:identificationInfo/srv:SV_ServiceIdentification]) = 1"
           >
             <template>
               <snippet>

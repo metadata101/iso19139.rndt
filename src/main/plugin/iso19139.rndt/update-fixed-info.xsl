@@ -9,6 +9,7 @@
                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                 xmlns:xlink="http://www.w3.org/1999/xlink"
                 xmlns:gn-fn-iso19139="http://geonetwork-opensource.org/xsl/functions/profiles/iso19139"
+                xmlns:xs="http://www.w3.org/2001/XMLSchema"
                 xmlns:geonet="http://www.fao.org/geonetwork"
                 xmlns:java="java:org.fao.geonet.util.XslUtil"
                 version="2.0" exclude-result-prefixes="#all">
@@ -599,7 +600,15 @@
 
   <!-- hierarchyLevelName: "servizio" for the services (RNDT); for datasets and series the name is kept when it has a
        value (ISO 19115 wants it when the level is not dataset: rule M61 of the ISO schematron), and a series without
-       it gets "Serie" (template gmd:hierarchyLevel below). -->
+       it gets "Serie" (template gmd:hierarchyLevel below). The names set by the plugin for the other levels are
+       dropped: "Serie" and "servizio" on a dataset, "servizio" on a series. -->
+  <xsl:function name="geonet:rndt-is-foreign-level-name" as="xs:boolean">
+    <xsl:param name="name" as="element()"/>
+    <xsl:variable name="value" select="lower-case(normalize-space($name))"/>
+    <xsl:variable name="level" select="$name/../gmd:hierarchyLevel/gmd:MD_ScopeCode/@codeListValue"/>
+    <xsl:sequence select="$value = 'servizio' or ($value = 'serie' and $level = 'dataset' and not($level = 'series'))"/>
+  </xsl:function>
+
   <xsl:template match="gmd:hierarchyLevelName" priority="10">
     <xsl:choose>
       <xsl:when test="exists(../gmd:identificationInfo/srv:SV_ServiceIdentification)">
@@ -607,7 +616,7 @@
           <gco:CharacterString>servizio</gco:CharacterString>
         </xsl:copy>
       </xsl:when>
-      <xsl:when test="normalize-space(.) != ''">
+      <xsl:when test="normalize-space(.) != '' and not(geonet:rndt-is-foreign-level-name(.))">
         <xsl:copy-of select="."/>
       </xsl:when>
     </xsl:choose>
@@ -632,7 +641,7 @@
           </gmd:MD_ScopeCode>
         </gmd:hierarchyLevel>
         <xsl:if test="$value = 'series' and not(following-sibling::gmd:hierarchyLevel)
-                      and not(../gmd:hierarchyLevelName[normalize-space(.) != ''])">
+                      and not(../gmd:hierarchyLevelName[normalize-space(.) != '' and not(geonet:rndt-is-foreign-level-name(.))])">
           <gmd:hierarchyLevelName>
             <gco:CharacterString>Serie</gco:CharacterString>
           </gmd:hierarchyLevelName>

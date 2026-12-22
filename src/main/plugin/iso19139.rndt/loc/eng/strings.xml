@@ -108,6 +108,8 @@
   <creationDate>Creation date</creationDate>
   <hierarchyLevel>Hierarchy level</hierarchyLevel>
   <hierarchyLevelName>Hierarchy level name</hierarchyLevelName>
+  <dataset>Dataset</dataset>
+  <series>Series</series>
   <publicationDate>Publication date</publicationDate>
   <revisionDate>Revision date</revisionDate>
   <temporalSection>Temporal extent</temporalSection>

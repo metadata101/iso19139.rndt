@@ -50,6 +50,7 @@ import java.util.Collections;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 /**
  * The RNDT identifier chain written by update-fixed-info.xsl (RC.3, RC.11, R1.1): iPA of the owner group,
@@ -90,6 +91,8 @@ public class UpdateFixedInfoChainTest {
         CITATION + "/gmd:series/gmd:CI_Series/gmd:issueIdentification/gco:CharacterString";
 
     /** The uuids that GeoNetwork gives to a new record, to a copy of it and to a new series. */
+    private static final String LEVEL = "gmd:hierarchyLevel/gmd:MD_ScopeCode";
+    private static final String LEVEL_NAME = "gmd:hierarchyLevelName/gco:CharacterString";
     private static final String RECORD = "11111111-2222-3333-4444-555555555555";
     private static final String COPY = "22222222-3333-4444-5555-666666666666";
     private static final String SERIES = "99999999-8888-7777-6666-555555555555";
@@ -254,6 +257,39 @@ public class UpdateFixedInfoChainTest {
         Element child = linkToSeries(create(vectorTemplate, RECORD, "c_bbb"), "c_aaa:" + SERIES, "c_bbb");
         assertChain(child, "c_bbb:" + RECORD, "c_bbb:" + RECORD, "c_bbb:" + RECORD);
         assertParent(null, child);
+    }
+
+    // ------------------------------------------------------------------ hierarchy level
+
+    /** The names the plugin sets for a level do not stay when the level is another one. */
+    @Test
+    public void levelNameFollowsTheLevel() throws Exception {
+        assertEquals("Serie", levelName("series", null));
+        assertEquals("Serie", levelName("series", "servizio"));
+        assertNull(levelName("dataset", null));
+        assertNull(levelName("dataset", "Serie"));
+        assertNull(levelName("dataset", "servizio"));
+    }
+
+    @Test
+    public void ownLevelNameIsKept() throws Exception {
+        assertEquals("Serie storica", levelName("series", "Serie storica"));
+        assertEquals("Mosaico", levelName("dataset", "Mosaico"));
+    }
+
+    /** The level name after a save, null when there is none. */
+    private static String levelName(String level, String name) throws Exception {
+        Element md = create(vectorTemplate, RECORD, "c_aaa");
+        Element code = select(md, LEVEL);
+        code.setAttribute("codeListValue", level).setText(level);
+        if (name != null) {
+            Element levelName = new Element("hierarchyLevelName", GMD)
+                .addContent(new Element("CharacterString", GCO).setText(name));
+            md.addContent(md.indexOf(code.getParentElement()) + 1, levelName);
+        }
+        Element saved = save(md, "c_aaa");
+        assertTrue("one level name at most", saved.getChildren("hierarchyLevelName", GMD).size() < 2);
+        return text(saved, LEVEL_NAME);
     }
 
     // ------------------------------------------------------------------ what GeoNetwork does

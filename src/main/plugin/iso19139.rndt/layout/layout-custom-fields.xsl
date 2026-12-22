@@ -23,14 +23,20 @@
 
   <xsl:variable name="thesaurusDir" select="java:getThesaurusDir()"/>
 
-  <!-- Value for a single-quoted JavaScript string: labels such as
-       "Nessuna condizione per l'accesso e l'uso" would otherwise end the
-       string and break the script. -->
-  <xsl:function name="gn-fn-rndt:js-string" as="xs:string">
-    <xsl:param name="value"/>
-    <xsl:value-of select="replace(replace(replace(string-join($value, ''),
-                            '\\', '\\\\'), &quot;'&quot;, &quot;\\'&quot;),
-                            '[&#13;&#10;]+', ' ')"/>
+  <!-- INSPIRE codelist URIs are found with and without the hyphen in
+       "metadata-codelist": same value. -->
+  <xsl:function name="gn-fn-rndt:codelist-uri" as="xs:string">
+    <xsl:param name="uri"/>
+    <xsl:sequence select="replace(normalize-space($uri), '/metadatacodelist/', '/metadata-codelist/')"/>
+  </xsl:function>
+
+  <!-- Label of a concept in the given language, otherwise the English one, otherwise any. -->
+  <xsl:function name="gn-fn-rndt:concept-label" as="xs:string">
+    <xsl:param name="concept" as="element()?"/>
+    <xsl:param name="lang"/>
+    <xsl:sequence select="normalize-space(($concept/skos:prefLabel[@xml:lang = $lang],
+                                           $concept/skos:prefLabel[@xml:lang = 'en'],
+                                           $concept/skos:prefLabel)[1])"/>
   </xsl:function>
 
   <!-- The editor stylesheet holds the layouts of every schema, and the RNDT
@@ -214,72 +220,59 @@
     <xsl:variable name="thesaurusFile" select="concat($thesaurusDir, '/external/thesauri/theme/',$thesaurusId)"/>
     <xsl:variable name="thesaurus" select="document($thesaurusFile)"/>
     <xsl:variable name="concepts" select="$thesaurus/rdf:RDF/skos:Concept"/>
-    <div class="form-group gn-field {if ($isRequired) then 'gn-required' else ''}" id="gn-el-{if ($refToDelete) then $refToDelete/@ref else $currElement/gmx:Anchor/geonet:element/@ref}">
+
+    <xsl:variable name="ref" select="$currElement/gmx:Anchor/geonet:element/@ref"/>
+    <xsl:variable name="currentLabel" select="normalize-space(string-join($currElement/gmx:Anchor/text(), ''))"/>
+    <xsl:variable name="currentUri" select="normalize-space($currElement/gmx:Anchor/@xlink:href)"/>
+    <xsl:variable name="listed"
+                  select="$concepts[gn-fn-rndt:codelist-uri(@rdf:about) = gn-fn-rndt:codelist-uri($currentUri)][1]"/>
+    <!-- Still to be filled in: no label, and no URI or the one of the codelist itself (templates and add buttons).
+         The first concept is proposed. -->
+    <xsl:variable name="isEmpty"
+                  select="empty($listed) and $currentLabel = ''
+                          and ($currentUri = '' or
+                               (some $c in $concepts satisfies
+                                starts-with(gn-fn-rndt:codelist-uri($c/@rdf:about),
+                                            gn-fn-rndt:codelist-uri(concat($currentUri, '/')))))"/>
+    <!-- Any other value, e.g. a licence, is not in the list: it must be shown and saved as it is. -->
+    <xsl:variable name="isUnlisted" select="empty($listed) and not($isEmpty)"/>
+    <xsl:variable name="selected" select="if ($isEmpty) then $concepts[1] else $listed"/>
+    <div class="form-group gn-field {if ($isRequired) then 'gn-required' else ''}" id="gn-el-{if ($refToDelete) then $refToDelete/@ref else $ref}">
     <label class="col-sm-2 control-label">
           <xsl:value-of select="$fieldLabelConfig/label"/>
     </label>
       <div class="col-sm-9 col-xs-11 gn-value nopadding-in-table">
-       <select name="select-{$currElement/gmx:Anchor/geonet:element/@ref}"  size="1">
+       <select name="select-{$ref}"  size="1">
+          <xsl:if test="$isUnlisted">
+            <option value="{$currentUri}|{$currentLabel}" selected="selected">
+              <xsl:value-of select="concat(if ($currentLabel != '') then $currentLabel else $currentUri, ' (valore non in elenco)')"/>
+            </option>
+          </xsl:if>
           <xsl:for-each select="$concepts">
-            <!-- check if records exists for selected language otherwise use 'en' -->
-            <xsl:choose>
-              <xsl:when test="boolean(skos:prefLabel[@xml:lang=$lang])">
-                <option value="{@rdf:about}|{skos:prefLabel[@xml:lang=$lang]/text()}"><xsl:value-of select="skos:prefLabel[@xml:lang=$lang]/text()"/></option>
-              </xsl:when>
-              <xsl:otherwise>
-                <!-- The INSPIRE registry has no Italian for this concept: offer
-                     the official English label, and say so in the list only.
-                     The record gets the official label without the note. -->
-                <xsl:variable name="label" select="(skos:prefLabel[@xml:lang = 'en'], skos:prefLabel)[1]/text()"/>
-                <option value="{@rdf:about}|{$label}"><xsl:value-of select="concat($label, ' (traduzione non disponibile)')"/></option>
-              </xsl:otherwise>
-            </xsl:choose>
+            <xsl:variable name="label" select="gn-fn-rndt:concept-label(., $lang)"/>
+            <option value="{@rdf:about}|{$label}">
+              <xsl:if test=". is $selected">
+                <xsl:attribute name="selected">selected</xsl:attribute>
+              </xsl:if>
+              <!-- The INSPIRE registry has no Italian for some concepts: say so in the list only,
+                   the record gets the official label without the note. -->
+              <xsl:value-of select="if (skos:prefLabel[@xml:lang = $lang]) then $label
+                                    else concat($label, ' (traduzione non disponibile)')"/>
+            </option>
           </xsl:for-each>
        </select>
       </div>
-      <input type="hidden" name="_{$currElement/gmx:Anchor/geonet:element/@ref}" id="_{$currElement/gmx:Anchor/geonet:element/@ref}">
-      </input>
-      <input type="hidden">
-        <xsl:attribute name="name" select="concat('_',$currElement/gmx:Anchor/geonet:element/@ref,'_xlinkCOLONhref')"/>
-        <xsl:attribute name="id" select="concat('_',$currElement/gmx:Anchor/geonet:element/@ref,'_xlinkCOLONhref')"/>
-      </input>
+      <input type="hidden" name="_{$ref}" id="_{$ref}"
+             value="{if ($isUnlisted) then $currentLabel else gn-fn-rndt:concept-label($selected, $lang)}"/>
+      <input type="hidden" name="_{$ref}_xlinkCOLONhref" id="_{$ref}_xlinkCOLONhref"
+             value="{if ($isUnlisted) then $currentUri else $selected/@rdf:about}"/>
       <script type="text/javascript">
         $(document).ready(function(){
-        var id = <xsl:value-of select="$currElement/gmx:Anchor/geonet:element/@ref"/>;
-        var currAnchorVal='<xsl:value-of select="gn-fn-rndt:js-string($currElement/gmx:Anchor/text())"/>';
-        var currXlinkVal='<xsl:value-of select="gn-fn-rndt:js-string($currElement/gmx:Anchor/@xlink:href)"/>';
-        var gnHidden = "_" + id + "_xlinkCOLONhref";
-        var selectName="select-"+id;
-        var gnAnchor = "_" + id;
-        var selectEl=$("select[name="+selectName+"]");
-        var hiddenAnchorEl=$('#'+gnAnchor);
-        var hiddenXlink=$('#'+gnHidden);
-        if (currAnchorVal==='' || typeof currAnchorVal === 'undefined'){
-          if (selectEl.val()!==null){
-              var selectSplitted=selectEl.val().split('|');
-              hiddenAnchorEl.val(selectSplitted[1]);
-              hiddenXlink.val(selectSplitted[0]);
-           }
-        } else {
-           var opts =$("select[name="+selectName+"] option");
-           Array.prototype.forEach.call(opts, function(opt){
-               var optVal=opt.value;
-               if (optVal.startsWith(currXlinkVal+'|')){
-                    var optSplitted=optVal.split('|');
-                    selectEl.val(currXlinkVal + '|' + optSplitted[1]);
-                    hiddenAnchorEl.val(optSplitted[1]);
-                    hiddenXlink.val(optSplitted[0]);
-                }
-              }
-           );
-
-        }
-        selectEl.on('change',function() {
-          var selectVal=this.value;
-          var splittedVal = selectVal.split('|');
-          hiddenAnchorEl.val(splittedVal[1]);
-          hiddenXlink.val(splittedVal[0]);
-        });
+          $("select[name=select-<xsl:value-of select="$ref"/>]").on('change', function() {
+            var separator = this.value.indexOf('|');
+            $('#_<xsl:value-of select="$ref"/>').val(this.value.substring(separator + 1));
+            $('#_<xsl:value-of select="$ref"/>_xlinkCOLONhref').val(this.value.substring(0, separator));
+          });
         });
       </script>
       <xsl:if test="$refToDelete">

@@ -28,6 +28,16 @@
     </codelists>
   </xsl:variable>
 
+  <!-- Same, without "service" as hierarchy level: for datasets and series. -->
+  <xsl:variable name="iso19139RNDTdataCodelists">
+    <codelists>
+      <xsl:copy-of select="$iso19139RNDTeditorCodelists/codelists/codelist[@name != 'gmd:MD_ScopeCode']"/>
+      <codelist name="gmd:MD_ScopeCode">
+        <xsl:copy-of select="$iso19139RNDTeditorCodelists/codelists/codelist[@name = 'gmd:MD_ScopeCode']/entry[code != 'service']"/>
+      </codelist>
+    </codelists>
+  </xsl:variable>
+
   <!-- The fields with a codelist are built by the iso19139 layout, which reads the codelists of iso19139 unless it
        gets others: for the RNDT records it gets the ones above. -->
   <xsl:template mode="mode-iso19139" priority="2000" match="*[*/@codeList]|*[gn:element/gn:text]">
@@ -41,7 +51,8 @@
         <xsl:next-match>
           <xsl:with-param name="schema" select="$schema"/>
           <xsl:with-param name="labels" select="$labels"/>
-          <xsl:with-param name="codelists" select="$iso19139RNDTeditorCodelists/codelists"/>
+          <xsl:with-param name="codelists" select="if (self::gmd:hierarchyLevel) then $iso19139RNDTdataCodelists/codelists
+                                                           else $iso19139RNDTeditorCodelists/codelists"/>
           <xsl:with-param name="overrideLabel" select="$overrideLabel"/>
           <xsl:with-param name="refToDelete" select="$refToDelete"/>
           <xsl:with-param name="config" select="$config"/>
