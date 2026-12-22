@@ -326,19 +326,12 @@
       <xsl:with-param name="cls" select="local-name()"/>
       <xsl:with-param name="xpath" select="$xpath"/>
       <xsl:with-param name="forceDisplayAttributes" select="true()"/>
-      <!--
-          Default field type is Date.
-
-          TODO : Add the capability to edit those elements as:
-           * xs:time
-           * xs:dateTime
-           * xs:anyURI
-           * xs:decimal
-           * gml:CalDate
-          See http://trac.osgeo.org/geonetwork/ticket/661
-        -->
+      <!-- RNDT wants a date (yyyy-mm-dd or yyyymmdd). The browser empties a date input whose value is not
+           yyyy-mm-dd, and the value would be lost on save: show any other value as text. The RNDT schematron
+           reports the wrong ones, and the suggestion rndt-fix-temporal-dates fixes them. -->
       <xsl:with-param name="type"
-                      select="'date'"/>
+                      select="if ($value = '' or (matches($value, '^\d{4}-\d{2}-\d{2}$') and $value castable as xs:date))
+                              then 'date' else 'text'"/>
       <xsl:with-param name="editInfo" select="gn:element"/>
       <xsl:with-param name="attributesSnippet" select="$attributes"/>
     </xsl:call-template>

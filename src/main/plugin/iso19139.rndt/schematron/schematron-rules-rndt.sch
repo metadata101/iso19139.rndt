@@ -623,4 +623,21 @@ temporalSamplingService;temporalProximityAnalysisService;metadataProcessingServi
 		</sch:rule>
 	</sch:pattern>
 
+    <!--ESTENSIONE TEMPORALE - FORMATO DELLE DATE: aaaa-mm-gg o aaaammgg. See also process/rndt-fix-temporal-dates.xsl -->
+	<sch:pattern>
+		<sch:title>$loc/strings/M203</sch:title>
+		<sch:rule context="//gmd:MD_Metadata/gmd:identificationInfo/*/*:extent/gmd:EX_Extent/gmd:temporalElement/*/gmd:extent/gml:TimePeriod//gml:beginPosition[normalize-space(.) != '']">
+			<sch:let name="value" value="normalize-space(.)"/>
+			<sch:let name="isoDate" value="replace($value, '^(\d{4})(\d{2})(\d{2})$', '$1-$2-$3')"/>
+			<sch:let name="dateGood" value="matches($isoDate, '^\d{4}-\d{2}-\d{2}$') and $isoDate castable as xs:date"/>
+			<sch:assert test="$dateGood"><sch:value-of select="$loc/strings/alert.M203"/> <sch:value-of select="$value"/></sch:assert>
+		</sch:rule>
+		<sch:rule context="//gmd:MD_Metadata/gmd:identificationInfo/*/*:extent/gmd:EX_Extent/gmd:temporalElement/*/gmd:extent/gml:TimePeriod//gml:endPosition[normalize-space(.) != '']">
+			<sch:let name="value" value="normalize-space(.)"/>
+			<sch:let name="isoDate" value="replace($value, '^(\d{4})(\d{2})(\d{2})$', '$1-$2-$3')"/>
+			<sch:let name="dateGood" value="matches($isoDate, '^\d{4}-\d{2}-\d{2}$') and $isoDate castable as xs:date"/>
+			<sch:assert test="$dateGood"><sch:value-of select="$loc/strings/alert.M204"/> <sch:value-of select="$value"/></sch:assert>
+		</sch:rule>
+	</sch:pattern>
+
 </sch:schema>

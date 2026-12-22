@@ -18,6 +18,8 @@
   <xsl:include href="process/inspire-add-conformity.xsl"/>
   <xsl:include href="process/inspire-add-dq-toporeport.xsl"/>
   <xsl:include href="process/inspire-themes-and-topiccategory.xsl"/>
+
+  <xsl:include href="process/rndt-fix-temporal-dates.xsl"/>
   
   <xsl:variable name="processes">
     <p>keywords-comma-exploder</p>
@@ -31,6 +33,8 @@
     <p>inspire-add-conformity</p>
     <p>inspire-add-dq-toporeport</p>
     <p>inspire-themes-and-topiccategory</p>
+
+    <p>rndt-fix-temporal-dates</p>
   </xsl:variable>
   
   <!-- Suggestion names: iso19139 falls back to xml:lang 'en', but the messages are 'eng',
