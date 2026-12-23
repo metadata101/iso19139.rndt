@@ -23,12 +23,15 @@
   -->
 
 <!--
-  RNDT records are ISO 19139: same "iso19115-3.2018" formatter as the iso19139 schema of
-  the GeoNetwork core (same version as this plugin).
+  RNDT records are ISO 19139: same "iso19115-3.2018" formatter as the iso19139
+  schema of the GeoNetwork core (same version as this plugin), with the RNDT
+  fixes for the conversion (../rndt-to-iso19115-3.xsl).
 -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 version="2.0">
 
   <xsl:import href="../../../iso19139/formatter/iso19115-3.2018/view.xsl"/>
+
+  <xsl:include href="../rndt-to-iso19115-3.xsl"/>
 
 </xsl:stylesheet>

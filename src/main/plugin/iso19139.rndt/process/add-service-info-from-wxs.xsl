@@ -28,6 +28,7 @@
                 xmlns:srv="http://www.isotc211.org/2005/srv"
                 xmlns:gmd="http://www.isotc211.org/2005/gmd"
                 xmlns:gmx="http://www.isotc211.org/2005/gmx"
+                xmlns:xs="http://www.w3.org/2001/XMLSchema"
                 xmlns:xlink="http://www.w3.org/1999/xlink"
                 xmlns:wfs="http://www.opengis.net/wfs"
                 xmlns:wcs="http://www.opengis.net/wcs"
@@ -54,8 +55,8 @@
     </msg>
     <msg id="a" xml:lang="dut">Er is een verwijzing gevonden naar de WMS of WFS service </msg>
     <msg id="b" xml:lang="dut">. Voer deze functie uit om operationele informatie toe te voegen of bij te werken. </msg>
-    <msg id="a" xml:lang="ita">Un servizio OGC WMS o WFS</msg>
-    <msg id="b" xml:lang="ita">è descritto nella sezione delle risorse online.
+    <msg id="a" xml:lang="ita">Un servizio OGC WMS o WFS </msg>
+    <msg id="b" xml:lang="ita"> è descritto nella sezione delle risorse online.
         Lancia questo processo per aggiungere le informazioni sulle operazioni disponibili.</msg>
   </xsl:variable>
 
@@ -70,13 +71,12 @@
   <!-- Load the capabilities document if one oneline resource contains a protocol set to WMS or WFS
     Check if containsOperation element is already defined
   -->
+  <!-- RNDT: the protocol is an INSPIRE gmx:Anchor (href .../serviceType/ogc/wms or wfs),
+       or the iso19139 gco:CharacterString (OGC:WMS, OGC:WFS). -->
   <xsl:variable name="wxsOnlineNodes"
-                select="//gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions/gmd:MD_DigitalTransferOptions/gmd:onLine//gmd:CI_OnlineResource[(contains(gmd:protocol/gco:CharacterString, 'OGC:WMS')
-    or contains(gmd:protocol/gco:CharacterString, 'OGC:WFS')) and gmd:linkage/gmd:URL = $wxsServiceUrl]"/>
-  <xsl:variable name="wxsProtocol" select="$wxsOnlineNodes/gmd:protocol/gmx:Anchor/text()"/>
-  <xsl:variable name="wxsProtocolLink" select="$wxsOnlineNodes/gmd:protocol/gmx:Anchor/@xlink:href"/>
-  <xsl:variable name="wxsDesc" select="$wxsOnlineNodes/gmd:description/gmx:Anchor/text()"/>
-  <xsl:variable name="wxsDescLink" select="$wxsOnlineNodes/gmd:description/gmx:Anchor/@xlink:href"/>
+                select="//gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions/gmd:MD_DigitalTransferOptions/gmd:onLine//gmd:CI_OnlineResource[geonet:wxs-type(gmd:protocol) != '' and gmd:linkage/gmd:URL = $wxsServiceUrl]"/>
+  <!-- Several layers may share the service URL: the first link gives the protocol and description. -->
+  <xsl:variable name="wxsType" select="geonet:wxs-type($wxsOnlineNodes[1]/gmd:protocol)"/>
 
   <xsl:variable name="alreadyContainsOp" select="count(//srv:containsOperations[
       srv:SV_OperationMetadata/srv:connectPoint/gmd:CI_OnlineResource/gmd:linkage/gmd:URL=$wxsServiceUrl])"/>
@@ -84,10 +84,10 @@
   <xsl:variable name="wxsCapabilitiesDoc">
     <xsl:if test="$wxsOnlineNodes and $alreadyContainsOp = 0">
       <xsl:choose>
-        <xsl:when test="contains($wxsProtocolLink, 'wms')">
+        <xsl:when test="$wxsType = 'WMS'">
           <xsl:copy-of select="geonet:get-wxs-capabilities($wxsServiceUrl, 'WMS', '1.3.0')"/>
         </xsl:when>
-        <xsl:when test="contains($wxsProtocol, 'wfs')">
+        <xsl:when test="$wxsType = 'WFS'">
           <xsl:copy-of select="geonet:get-wxs-capabilities($wxsServiceUrl, 'WFS', '1.1.0')"/>
         </xsl:when>
         <xsl:otherwise>
@@ -97,6 +97,16 @@
     </xsl:if>
   </xsl:variable>
 
+
+  <!-- WMS, WFS or '' for a gmd:protocol -->
+  <xsl:function name="geonet:wxs-type" as="xs:string">
+    <xsl:param name="protocol"/>
+    <xsl:variable name="href" select="lower-case(string($protocol/gmx:Anchor/@xlink:href))"/>
+    <xsl:variable name="text" select="string($protocol/gco:CharacterString)"/>
+    <xsl:sequence select="if (ends-with($href, '/wms') or contains($text, 'OGC:WMS')) then 'WMS'
+                          else if (ends-with($href, '/wfs') or contains($text, 'OGC:WFS')) then 'WFS'
+                          else ''"/>
+  </xsl:function>
 
   <xsl:template name="list-add-service-info-from-wxs">
     <suggestion process="add-service-info-from-wxs"/>
@@ -112,8 +122,7 @@
                   select="$root//*[local-name(.)='SV_ServiceIdentification' or contains(@gco:isoType, 'SV_ServiceIdentification')]"/>
 
     <xsl:variable name="onlineResources"
-                  select="$root//gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions/gmd:MD_DigitalTransferOptions/gmd:onLine/gmd:CI_OnlineResource[(contains(gmd:protocol/gmx:Anchor/@xlink:href, 'wfs')
-                                            or contains(gmd:protocol/gmx:Anchor/@xlink:href, 'wfs'))
+                  select="$root//gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions/gmd:MD_DigitalTransferOptions/gmd:onLine/gmd:CI_OnlineResource[geonet:wxs-type(gmd:protocol) != ''
                                             and normalize-space(gmd:linkage/gmd:URL)!='']"/>
 
     <xsl:if test="$srv"><!-- Only apply to service metadata-->
@@ -188,10 +197,10 @@
 
       <xsl:variable name="ows">
         <xsl:choose>
-          <xsl:when test="(local-name($wxsCapabilitiesDoc/.)='WFS_Capabilities' and namespace-uri($wxsCapabilitiesDoc/.)='http://www.opengis.net/wfs'
-            and $wxsCapabilitiesDoc/./@version='1.1.0')
-            or (local-name($wxsCapabilitiesDoc/.)='Capabilities' and namespace-uri($wxsCapabilitiesDoc/.)='http://www.opengeospatial.net/wps')
-            or (local-name($wxsCapabilitiesDoc/.)='Capabilities' and namespace-uri($wxsCapabilitiesDoc/.)='http://www.opengis.net/wps/1.0.0')">
+          <xsl:when test="(local-name($wxsCapabilitiesDoc/*)='WFS_Capabilities' and namespace-uri($wxsCapabilitiesDoc/*)='http://www.opengis.net/wfs'
+            and $wxsCapabilitiesDoc/*/@version='1.1.0')
+            or (local-name($wxsCapabilitiesDoc/*)='Capabilities' and namespace-uri($wxsCapabilitiesDoc/*)='http://www.opengeospatial.net/wps')
+            or (local-name($wxsCapabilitiesDoc/*)='Capabilities' and namespace-uri($wxsCapabilitiesDoc/*)='http://www.opengis.net/wps/1.0.0')">
             true
           </xsl:when>
           <xsl:otherwise>false</xsl:otherwise>
@@ -267,14 +276,10 @@
                     </gmd:URL>
                   </gmd:linkage>
                   <gmd:protocol>
-                    <gmx:Anchor xlink:href="{$wxsProtocolLink}">
-                      <xsl:value-of select="$wxsProtocol"/>
-                    </gmx:Anchor>
+                    <xsl:copy-of select="$wxsOnlineNodes[1]/gmd:protocol/*"/>
                   </gmd:protocol>
                   <gmd:description>
-                    <gmx:Anchor xlink:href="{$wxsDescLink}">
-                      <xsl:value-of select="$wxsDesc"/>
-                    </gmx:Anchor>
+                    <xsl:copy-of select="$wxsOnlineNodes[1]/gmd:description/*"/>
                   </gmd:description>
                   <gmd:function>
                     <gmd:CI_OnLineFunctionCode

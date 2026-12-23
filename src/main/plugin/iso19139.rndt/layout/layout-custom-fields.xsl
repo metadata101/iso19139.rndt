@@ -21,24 +21,38 @@
                 extension-element-prefixes="saxon"
                 exclude-result-prefixes="#all">
 
-  <xsl:include xmlns:svrl="http://purl.oclc.org/dsdl/svrl" href="../../../xsl/utils-fn.xsl"/>
-
   <xsl:variable name="thesaurusDir" select="java:getThesaurusDir()"/>
 
-  <!-- Value for a single-quoted JavaScript string: labels such as
-       "Nessuna condizione per l'accesso e l'uso" would otherwise end the
-       string and break the script. -->
-  <xsl:function name="gn-fn-rndt:js-string" as="xs:string">
-    <xsl:param name="value"/>
-    <xsl:value-of select="replace(replace(replace(string-join($value, ''),
-                            '\\', '\\\\'), &quot;'&quot;, &quot;\\'&quot;),
-                            '[&#13;&#10;]+', ' ')"/>
+  <!-- INSPIRE codelist URIs are found with and without the hyphen in
+       "metadata-codelist": same value. -->
+  <xsl:function name="gn-fn-rndt:codelist-uri" as="xs:string">
+    <xsl:param name="uri"/>
+    <xsl:sequence select="replace(normalize-space($uri), '/metadatacodelist/', '/metadata-codelist/')"/>
   </xsl:function>
 
-  <!-- Readonly element -->
-  <xsl:template mode="mode-iso19139" priority="2000" match="gmd:fileIdentifier|gmd:dateStamp|
-  gmd:metadataStandardName|gmd:metadataStandardVersion|gmd:hierarchyLevelName|
-  gmd:hierarchyLevel[boolean(../gmd:identificationInfo/srv:SV_ServiceIdentification)]">
+  <!-- Label of a concept in the given language, otherwise the English one, otherwise any. -->
+  <xsl:function name="gn-fn-rndt:concept-label" as="xs:string">
+    <xsl:param name="concept" as="element()?"/>
+    <xsl:param name="lang"/>
+    <xsl:sequence select="normalize-space(($concept/skos:prefLabel[@xml:lang = $lang],
+                                           $concept/skos:prefLabel[@xml:lang = 'en'],
+                                           $concept/skos:prefLabel)[1])"/>
+  </xsl:function>
+
+  <!-- The editor stylesheet holds the layouts of every schema, and the RNDT
+       templates below are in the iso19139 mode, so each match checks the
+       global $schema: they must not apply to plain iso19139 records. -->
+
+  <!-- Readonly element. Priority 2001: above the codelist template of
+       layout.xsl (2000), which would otherwise tie for hierarchyLevel.
+       The hierarchy level decides the RNDT rules of a record and comes from its template:
+       for datasets and series only the templates can change it. -->
+  <xsl:template mode="mode-iso19139" priority="2001" match="
+  gmd:metadataStandardName[$schema = 'iso19139.rndt']|
+  gmd:metadataStandardVersion[$schema = 'iso19139.rndt']|
+  gmd:hierarchyLevelName[$schema = 'iso19139.rndt']|
+  gmd:hierarchyLevel[$schema = 'iso19139.rndt' and
+                     ($isTemplate = 'n' or boolean(../gmd:identificationInfo/srv:SV_ServiceIdentification))]">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="overrideLabel" select="''" required="no"/>
@@ -61,13 +75,17 @@
       </xsl:choose>
     </xsl:variable>
 
+    <xsl:variable name="code" select="*/@codeListValue"/>
+    <xsl:variable name="codeLabel"
+                  select="$iso19139RNDTcodelists/codelist[@name = 'gmd:MD_ScopeCode']/entry[code = $code]/label/text()"/>
+
     <xsl:call-template name="render-element">
       <xsl:with-param name="label"
                       select="$labelConfig/*"/>
       <!-- Skip the gn:element nodes added by the editor (GeoNetwork 4 passes
-           a single value); for code lists (hierarchyLevel) use the code. -->
+           a single value); for hierarchyLevel use the label of the code. -->
       <xsl:with-param name="value"
-                      select="if (*/@codeListValue) then */@codeListValue
+                      select="if ($code) then ($codeLabel, $code)[1]
                               else *[namespace-uri(.) != 'http://www.fao.org/geonetwork']"/>
       <xsl:with-param name="cls" select="local-name()"/>
       <xsl:with-param name="xpath" select="$xpath"/>
@@ -84,7 +102,8 @@
        (rule M35). The iso19139 layout of GeoNetwork 4 renders gmd:value
        using the text of gco:Record, which here is only whitespace, and the
        editor fails ("more than one item ... normalize-space()"). Render the
-       typed value inside gco:Record instead, with the label of gmd:value. -->
+       typed value inside gco:Record instead, with the label of gmd:value.
+       Not limited to RNDT records: plain iso19139 records have the same problem. -->
   <xsl:template mode="mode-iso19139" priority="2000"
                 match="gmd:value[gco:Record/(gco:Real|gco:Integer|gco:Decimal)]">
     <xsl:param name="schema" select="$schema" required="no"/>
@@ -100,7 +119,7 @@
     </xsl:apply-templates>
   </xsl:template>
 
-  <xsl:template mode="mode-iso19139" match="gmd:resourceConstraints[not(gmd:MD_Constraints) and boolean(gmd:MD_LegalConstraints/*/gmx:Anchor)]">
+  <xsl:template mode="mode-iso19139" match="gmd:resourceConstraints[$schema = 'iso19139.rndt' and not(gmd:MD_Constraints) and boolean(gmd:MD_LegalConstraints/*/gmx:Anchor)]">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="refToDelete" required="no"/>
@@ -133,7 +152,7 @@
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template mode="mode-iso19139" match="gmd:transferOptions/gmd:MD_DigitalTransferOptions/gmd:onLine/gmd:CI_OnlineResource">
+  <xsl:template mode="mode-iso19139" match="gmd:transferOptions/gmd:MD_DigitalTransferOptions/gmd:onLine/gmd:CI_OnlineResource[$schema = 'iso19139.rndt']">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="refToDelete" required="no"/>
@@ -208,68 +227,59 @@
     <xsl:variable name="thesaurusFile" select="concat($thesaurusDir, '/external/thesauri/theme/',$thesaurusId)"/>
     <xsl:variable name="thesaurus" select="document($thesaurusFile)"/>
     <xsl:variable name="concepts" select="$thesaurus/rdf:RDF/skos:Concept"/>
-    <div class="form-group gn-field {if ($isRequired) then 'gn-required' else ''}" id="gn-el-{if ($refToDelete) then $refToDelete/@ref else $currElement/gmx:Anchor/geonet:element/@ref}">
+
+    <xsl:variable name="ref" select="$currElement/gmx:Anchor/geonet:element/@ref"/>
+    <xsl:variable name="currentLabel" select="normalize-space(string-join($currElement/gmx:Anchor/text(), ''))"/>
+    <xsl:variable name="currentUri" select="normalize-space($currElement/gmx:Anchor/@xlink:href)"/>
+    <xsl:variable name="listed"
+                  select="$concepts[gn-fn-rndt:codelist-uri(@rdf:about) = gn-fn-rndt:codelist-uri($currentUri)][1]"/>
+    <!-- Still to be filled in: no label, and no URI or the one of the codelist itself (templates and add buttons).
+         The first concept is proposed. -->
+    <xsl:variable name="isEmpty"
+                  select="empty($listed) and $currentLabel = ''
+                          and ($currentUri = '' or
+                               (some $c in $concepts satisfies
+                                starts-with(gn-fn-rndt:codelist-uri($c/@rdf:about),
+                                            gn-fn-rndt:codelist-uri(concat($currentUri, '/')))))"/>
+    <!-- Any other value, e.g. a licence, is not in the list: it must be shown and saved as it is. -->
+    <xsl:variable name="isUnlisted" select="empty($listed) and not($isEmpty)"/>
+    <xsl:variable name="selected" select="if ($isEmpty) then $concepts[1] else $listed"/>
+    <div class="form-group gn-field {if ($isRequired) then 'gn-required' else ''}" id="gn-el-{if ($refToDelete) then $refToDelete/@ref else $ref}">
     <label class="col-sm-2 control-label">
           <xsl:value-of select="$fieldLabelConfig/label"/>
     </label>
       <div class="col-sm-9 col-xs-11 gn-value nopadding-in-table">
-       <select name="select-{$currElement/gmx:Anchor/geonet:element/@ref}"  size="1">
+       <select name="select-{$ref}"  size="1">
+          <xsl:if test="$isUnlisted">
+            <option value="{$currentUri}|{$currentLabel}" selected="selected">
+              <xsl:value-of select="concat(if ($currentLabel != '') then $currentLabel else $currentUri, ' (valore non in elenco)')"/>
+            </option>
+          </xsl:if>
           <xsl:for-each select="$concepts">
-            <!-- check if records exists for selected language otherwise use 'en' -->
-            <xsl:choose>
-              <xsl:when test="boolean(skos:prefLabel[@xml:lang=$lang])">
-                <option value="{@rdf:about}|{skos:prefLabel[@xml:lang=$lang]/text()}"><xsl:value-of select="skos:prefLabel[@xml:lang=$lang]/text()"/></option>
-              </xsl:when>
-              <xsl:otherwise>
-                <option value="{@rdf:about}|{skos:prefLabel[1]/text()}"><xsl:value-of select="skos:prefLabel[1]/text()"/></option>
-              </xsl:otherwise>
-            </xsl:choose>
+            <xsl:variable name="label" select="gn-fn-rndt:concept-label(., $lang)"/>
+            <option value="{@rdf:about}|{$label}">
+              <xsl:if test=". is $selected">
+                <xsl:attribute name="selected">selected</xsl:attribute>
+              </xsl:if>
+              <!-- The INSPIRE registry has no Italian for some concepts: say so in the list only,
+                   the record gets the official label without the note. -->
+              <xsl:value-of select="if (skos:prefLabel[@xml:lang = $lang]) then $label
+                                    else concat($label, ' (traduzione non disponibile)')"/>
+            </option>
           </xsl:for-each>
        </select>
       </div>
-      <input type="hidden" name="_{$currElement/gmx:Anchor/geonet:element/@ref}" id="_{$currElement/gmx:Anchor/geonet:element/@ref}">
-      </input>
-      <input type="hidden">
-        <xsl:attribute name="name" select="concat('_',$currElement/gmx:Anchor/geonet:element/@ref,'_xlinkCOLONhref')"/>
-        <xsl:attribute name="id" select="concat('_',$currElement/gmx:Anchor/geonet:element/@ref,'_xlinkCOLONhref')"/>
-      </input>
+      <input type="hidden" name="_{$ref}" id="_{$ref}"
+             value="{if ($isUnlisted) then $currentLabel else gn-fn-rndt:concept-label($selected, $lang)}"/>
+      <input type="hidden" name="_{$ref}_xlinkCOLONhref" id="_{$ref}_xlinkCOLONhref"
+             value="{if ($isUnlisted) then $currentUri else $selected/@rdf:about}"/>
       <script type="text/javascript">
         $(document).ready(function(){
-        var id = <xsl:value-of select="$currElement/gmx:Anchor/geonet:element/@ref"/>;
-        var currAnchorVal='<xsl:value-of select="gn-fn-rndt:js-string($currElement/gmx:Anchor/text())"/>';
-        var currXlinkVal='<xsl:value-of select="gn-fn-rndt:js-string($currElement/gmx:Anchor/@xlink:href)"/>';
-        var gnHidden = "_" + id + "_xlinkCOLONhref";
-        var selectName="select-"+id;
-        var gnAnchor = "_" + id;
-        var selectEl=$("select[name="+selectName+"]");
-        var hiddenAnchorEl=$('#'+gnAnchor);
-        var hiddenXlink=$('#'+gnHidden);
-        if (currAnchorVal==='' || typeof currAnchorVal === 'undefined'){
-          if (selectEl.val()!==null){
-              var selectSplitted=selectEl.val().split('|');
-              hiddenAnchorEl.val(selectSplitted[1]);
-              hiddenXlink.val(selectSplitted[0]);
-           }
-        } else {
-           var opts =$("select[name="+selectName+"] option");
-           Array.prototype.forEach.call(opts, function(opt){
-               var optVal=opt.value;
-               if (optVal.startsWith(currXlinkVal+'|')){
-                    var optSplitted=optVal.split('|');
-                    selectEl.val(currXlinkVal + '|' + optSplitted[1]);
-                    hiddenAnchorEl.val(optSplitted[1]);
-                    hiddenXlink.val(optSplitted[0]);
-                }
-              }
-           );
-
-        }
-        selectEl.on('change',function() {
-          var selectVal=this.value;
-          var splittedVal = selectVal.split('|');
-          hiddenAnchorEl.val(splittedVal[1]);
-          hiddenXlink.val(splittedVal[0]);
-        });
+          $("select[name=select-<xsl:value-of select="$ref"/>]").on('change', function() {
+            var separator = this.value.indexOf('|');
+            $('#_<xsl:value-of select="$ref"/>').val(this.value.substring(separator + 1));
+            $('#_<xsl:value-of select="$ref"/>_xlinkCOLONhref').val(this.value.substring(0, separator));
+          });
         });
       </script>
       <xsl:if test="$refToDelete">
@@ -282,82 +292,12 @@
     </div>
   </xsl:template>
 
-  <!-- Measure elements, gco:Distance, gco:Angle, gco:Scale, gco:Length, ... -->
-  <xsl:template mode="mode-iso19139" priority="2000" match="*[gco:*/@uom]">
-    <xsl:param name="schema" select="$schema" required="no"/>
-    <xsl:param name="labels" select="$labels" required="no"/>
-    <xsl:param name="overrideLabel" select="''" required="no"/>
-    <xsl:param name="refToDelete" select="gn:element" required="no"/>
-
-    <xsl:variable name="xpath" select="gn-fn-metadata:getXPath(.)"/>
-    <xsl:variable name="isoType" select="if (../@gco:isoType) then ../@gco:isoType else ''"/>
-    <xsl:variable name="labelConfig"
-                  select="gn-fn-metadata:getLabel($schema, name(), $labels, name(..), $isoType, $xpath)"/>
-
-    <xsl:variable name="labelMeasureType"
-                  select="gn-fn-metadata:getLabel($schema, name(gco:*), $labels, name(), '', '')"/>
-
-    <xsl:variable name="isRequired" as="xs:boolean">
-      <xsl:choose>
-        <xsl:when
-          test="($refToDelete and $refToDelete/@min = 1 and $refToDelete/@max = 1) or
-          (not($refToDelete) and gn:element/@min = 1 and gn:element/@max = 1)">
-          <xsl:value-of select="true()"/>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:value-of select="false()"/>
-        </xsl:otherwise>
-      </xsl:choose>
-    </xsl:variable>
-
-
-    <div class="form-group gn-field gn-title {if ($isRequired) then 'gn-required' else ''} {if ($labelConfig/condition) then concat('gn-', $labelConfig/condition) else ''}"
-         id="gn-el-{*/gn:element/@ref}"
-         data-gn-field-highlight="">
-      <label class="col-sm-2 control-label">
-        <xsl:value-of select="if ($overrideLabel != '') then $overrideLabel else $labelConfig/label"/>
-        <xsl:if test="$labelMeasureType != '' and
-                      $labelMeasureType/label != $labelConfig/label">&#10;
-          (<xsl:value-of select="$labelMeasureType/label"/>)
-        </xsl:if>
-      </label>
-      <div class="col-sm-9 col-xs-11 gn-value nopadding-in-table">
-        <xsl:variable name="elementRef"
-                      select="gco:*/gn:element/@ref"/>
-        <xsl:variable name="helper"
-                      select="gn-fn-metadata:getHelper($labelConfig/helper, .)"/>
-        <div data-gn-measure="{gco:*/text()}"
-             data-uom="{gco:*/@uom}"
-             data-ref="{concat('_', $elementRef)}">
-        </div>
-
-        <textarea id="_{$elementRef}_config" class="hidden">
-          <xsl:copy-of select="java-xsl-util:xmlToJson(
-              saxon:serialize($helper, 'default-serialize-mode'))"/>
-        </textarea>
-      </div>
-      <div class="col-sm-1 col-xs-1 gn-control">
-        <xsl:call-template name="render-form-field-control-remove">
-          <xsl:with-param name="editInfo" select="*/gn:element"/>
-          <xsl:with-param name="parentEditInfo" select="$refToDelete"/>
-        </xsl:call-template>
-      </div>
-
-      <div class="col-sm-offset-2 col-sm-9">
-        <xsl:call-template name="get-errors"/>
-      </div>
-    </div>
-  </xsl:template>
-
-
-
-
   <!-- ===================================================================== -->
   <!-- use a date + display indeterminatePosition attributes -->
   <!-- ===================================================================== -->
 
   <xsl:template mode="mode-iso19139"
-                match="gml:beginPosition|gml:endPosition"
+                match="gml:beginPosition[$schema = 'iso19139.rndt']|gml:endPosition[$schema = 'iso19139.rndt']"
                 priority="2000">
 
 
@@ -386,142 +326,19 @@
       <xsl:with-param name="cls" select="local-name()"/>
       <xsl:with-param name="xpath" select="$xpath"/>
       <xsl:with-param name="forceDisplayAttributes" select="true()"/>
-      <!--
-          Default field type is Date.
-
-          TODO : Add the capability to edit those elements as:
-           * xs:time
-           * xs:dateTime
-           * xs:anyURI
-           * xs:decimal
-           * gml:CalDate
-          See http://trac.osgeo.org/geonetwork/ticket/661
-        -->
+      <!-- RNDT wants a date (yyyy-mm-dd or yyyymmdd). The browser empties a date input whose value is not
+           yyyy-mm-dd, and the value would be lost on save: show any other value as text. The RNDT schematron
+           reports the wrong ones, and the suggestion rndt-fix-temporal-dates fixes them. -->
       <xsl:with-param name="type"
-                      select="'date'"/>
+                      select="if ($value = '' or (matches($value, '^\d{4}-\d{2}-\d{2}$') and $value castable as xs:date))
+                              then 'date' else 'text'"/>
       <xsl:with-param name="editInfo" select="gn:element"/>
       <xsl:with-param name="attributesSnippet" select="$attributes"/>
     </xsl:call-template>
   </xsl:template>
 
-  <xsl:template mode="mode-iso19139" match="gmd:EX_GeographicBoundingBox" priority="2000">
-    <xsl:param name="schema" select="$schema" required="no"/>
-    <xsl:param name="labels" select="$labels" required="no"/>
-    <xsl:param name="overrideLabel" select="''" required="no"/>
-
-    <xsl:variable name="xpath" select="gn-fn-metadata:getXPath(.)"/>
-    <xsl:variable name="isoType" select="if (../@gco:isoType) then ../@gco:isoType else ''"/>
-    <xsl:variable name="labelConfig" select="gn-fn-metadata:getLabel($schema, name(), $labels, name(..), $isoType, $xpath)"/>
-
-    <xsl:variable name="labelVal">
-      <xsl:choose>
-        <xsl:when test="$overrideLabel != ''">
-          <xsl:value-of select="$overrideLabel"/>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:value-of select="$labelConfig/label"/>
-        </xsl:otherwise>
-      </xsl:choose>
-    </xsl:variable>
-
-    <xsl:variable name="requiredClass" select="if ($labelConfig/condition = 'mandatory') then 'gn-required' else ''" />
-
-    <xsl:call-template name="render-boxed-element">
-      <xsl:with-param name="label"
-                      select="$labelVal"/>
-      <xsl:with-param name="editInfo" select="../gn:element"/>
-      <xsl:with-param name="cls" select="concat(local-name(), ' ', $requiredClass)"/>
-      <xsl:with-param name="subTreeSnippet">
-
-        <xsl:variable name="identifier"
-                      select="../following-sibling::gmd:geographicElement[1]/gmd:EX_GeographicDescription/
-                                  gmd:geographicIdentifier/gmd:MD_Identifier/gmd:code/(gmx:Anchor|gco:CharacterString)"/>
-        <xsl:variable name="description"
-                      select="../preceding-sibling::gmd:description/gco:CharacterString"/>
-        <xsl:variable name="readonly" select="ancestor-or-self::node()[@xlink:href] != ''"/>
-
-        <div gn-draw-bbox=""
-             data-hleft="{gmd:westBoundLongitude/gco:Decimal}"
-             data-hright="{gmd:eastBoundLongitude/gco:Decimal}"
-             data-hbottom="{gmd:southBoundLatitude/gco:Decimal}"
-             data-htop="{gmd:northBoundLatitude/gco:Decimal}"
-             data-hleft-ref="_{gmd:westBoundLongitude/gco:Decimal/gn:element/@ref}"
-             data-hright-ref="_{gmd:eastBoundLongitude/gco:Decimal/gn:element/@ref}"
-             data-hbottom-ref="_{gmd:southBoundLatitude/gco:Decimal/gn:element/@ref}"
-             data-htop-ref="_{gmd:northBoundLatitude/gco:Decimal/gn:element/@ref}"
-             data-lang="lang"
-             data-read-only="{$readonly}">
-          <xsl:if test="$identifier and $isFlatMode">
-            <xsl:attribute name="data-identifier"
-                           select="$identifier"/>
-            <xsl:attribute name="data-identifier-ref"
-                           select="concat('_', $identifier/gn:element/@ref)"/>
-          </xsl:if>
-          <xsl:if test="$description and $isFlatMode and not($metadataIsMultilingual)">
-            <xsl:attribute name="data-description"
-                           select="$description"/>
-            <xsl:attribute name="data-description-ref"
-                           select="concat('_', $description/gn:element/@ref)"/>
-          </xsl:if>
-        </div>
-      </xsl:with-param>
-    </xsl:call-template>
-  </xsl:template>
-
-  <xsl:template mode="mode-iso19139" match="gmd:EX_BoundingPolygon" priority="2000">
-    <xsl:param name="schema" select="$schema" required="no"/>
-    <xsl:param name="labels" select="$labels" required="no"/>
-
-    <xsl:variable name="xpath" select="gn-fn-metadata:getXPath(.)"/>
-    <xsl:variable name="isoType" select="if (../@gco:isoType) then ../@gco:isoType else ''"/>
-    <xsl:variable name="labelConfig" select="gn-fn-metadata:getLabel($schema, name(), $labels, name(..), $isoType, $xpath)"/>
-
-    <xsl:call-template name="render-boxed-element">
-      <xsl:with-param name="label"
-                      select="$labelConfig/label"/>
-      <xsl:with-param name="editInfo" select="../gn:element"/>
-      <xsl:with-param name="cls" select="local-name()"/>
-      <xsl:with-param name="subTreeSnippet">
-
-        <xsl:variable name="geometry">
-          <xsl:apply-templates select="gmd:polygon/gml:MultiSurface|gmd:polygon/gml:LineString|
-                                       gmd:polygon/gml320:MultiSurface|gmd:polygon/gml320:LineString"
-                               mode="gn-element-cleaner"/>
-        </xsl:variable>
-
-        <xsl:variable name="identifier"
-                      select="concat('_X', gmd:polygon/gn:element/@ref, '_replace')"/>
-        <xsl:variable name="readonly" select="ancestor-or-self::node()[@xlink:href] != ''"/>
-
-        <br />
-        <gn-bounding-polygon polygon-xml="{saxon:serialize($geometry, 'default-serialize-mode')}"
-                             identifier="{$identifier}"
-                             read-only="{$readonly}">
-        </gn-bounding-polygon>
-      </xsl:with-param>
-    </xsl:call-template>
-  </xsl:template>
-
-  <!-- In flat mode do not display geographic identifier and description
-  because it is part of the map widget - see previous template. -->
   <xsl:template mode="mode-iso19139"
-                match="gmd:extent/*/gmd:description[$isFlatMode]|
-                       gmd:geographicElement[
-                          $isFlatMode and
-                          preceding-sibling::gmd:geographicElement/gmd:EX_GeographicBoundingBox
-                        ]/gmd:EX_GeographicDescription"
-                priority="2000"/>
-
-
-  <!-- Do not display other local declaring also the main language
-  which is added automatically by update-fixed-info. -->
-  <xsl:template mode="mode-iso19139"
-                match="gmd:locale[*/gmd:languageCode/*/@codeListValue =
-                                  ../gmd:language/*/@codeListValue]"
-                priority="2000"/>
-
-  <xsl:template mode="mode-iso19139"
-                match="gmd:LanguageCode"
+                match="gmd:LanguageCode[$schema = 'iso19139.rndt']"
                 priority="2000">
 
     <xsl:param name="schema" select="$schema" required="no"/>
@@ -578,7 +395,8 @@
   </xsl:template>
 
   <xsl:template mode="mode-iso19139" priority="2002"
-                match="gmd:DQ_Scope[boolean(../../../../gmd:identificationInfo/srv:SV_ServiceIdentification)]/gmd:level|gmd:DQ_Scope/gmd:levelDescription">
+                match="gmd:DQ_Scope[$schema = 'iso19139.rndt' and boolean(../../../../gmd:identificationInfo/srv:SV_ServiceIdentification)]/gmd:level|
+                       gmd:DQ_Scope[$schema = 'iso19139.rndt']/gmd:levelDescription">
     <xsl:param name="schema" select="$schema" required="no"/>
     <xsl:param name="labels" select="$labels" required="no"/>
     <xsl:param name="overrideLabel" select="''" required="no"/>

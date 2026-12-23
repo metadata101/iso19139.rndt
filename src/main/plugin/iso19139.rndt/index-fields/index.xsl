@@ -33,6 +33,8 @@
                 xmlns:gmi="http://www.isotc211.org/2005/gmi"
                 xmlns:gco="http://www.isotc211.org/2005/gco"
                 xmlns:gmx="http://www.isotc211.org/2005/gmx"
+                xmlns:srv="http://www.isotc211.org/2005/srv"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
                 xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
                 xmlns:skos="http://www.w3.org/2004/02/skos/core#"
                 xmlns:util="java:org.fao.geonet.util.XslUtil"
@@ -42,6 +44,49 @@
 
   <xsl:import href="../../iso19139/index-fields/index.xsl"/>
   <xsl:include href="../rndt-utils.xsl"/>
+
+  <!--
+    Index the record without gmd:parentIdentifier. In RNDT it is not the parent
+    resource but the previous transmission of the file (RC.2), often the record
+    itself: iso19139 would index it as parentUuid and as a parent recordLink.
+    The parent comes from CI_Series/issueIdentification (see below).
+  -->
+  <xsl:template match="/">
+    <xsl:variable name="record">
+      <xsl:for-each select="*">
+        <xsl:copy>
+          <xsl:copy-of select="@*, node() except gmd:parentIdentifier"/>
+        </xsl:copy>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:apply-templates mode="index" select="$record/*"/>
+  </xsl:template>
+
+  <!--
+    Core reads the dataset id from operatesOn/@xlink:href with a regex that
+    stops at '_' and ':', so RNDT ids (c_d612:...) were indexed truncated and
+    the panel never showed service/dataset links. Same logic, wider match.
+    Core's remote-document branch is left out: core keeps it disabled.
+  -->
+  <xsl:template name="index-operatesOn">
+    <xsl:for-each select="gmd:identificationInfo/srv:SV_ServiceIdentification/srv:operatesOn">
+      <xsl:variable name="getRecordByIdId">
+        <xsl:if test="@xlink:href != ''">
+          <xsl:analyze-string select="@xlink:href" regex=".*[iI][dD]=([^&amp;#]*).*">
+            <xsl:matching-substring>
+              <xsl:value-of select="replace(regex-group(1), '%3[aA]', ':')"/>
+            </xsl:matching-substring>
+          </xsl:analyze-string>
+        </xsl:if>
+      </xsl:variable>
+      <xsl:variable name="datasetId"
+                    select="if ($getRecordByIdId != '') then string($getRecordByIdId) else string(@uuidref)"/>
+      <xsl:if test="$datasetId != ''">
+        <recordOperateOn><xsl:value-of select="$datasetId"/></recordOperateOn>
+        <xsl:copy-of select="gn-fn-index:build-record-link($datasetId, @xlink:href, @xlink:title, 'datasets')"/>
+      </xsl:if>
+    </xsl:for-each>
+  </xsl:template>
 
   <!--
     RNDT-specific fields, added to the iso19139 document:
@@ -116,6 +161,82 @@
                                        /skos:prefLabel[@xml:lang = 'it'])[1])"/>
       </xsl:when>
     </xsl:choose>
+  </xsl:template>
+
+
+  <!--
+    Same as the iso19139 template, except that "individual" is always empty:
+    INSPIRE and RNDT identify a responsible party by its organisation and
+    position, never by a person. "position" is left untouched and is what
+    consumers should show. The rest is a copy of the iso19139 template, kept
+    byte-identical so that it can be diffed against it.
+
+    Covers every contact of a record: the metadata contact, the resource
+    contacts, the distributor and the lineage processors. It does not cover
+    gmd:processStep/gmd:processor, which iso19139 builds inline inside its
+    1200-line record template and cannot be overridden on its own.
+  -->
+  <xsl:template mode="index-contact" match="*[gmd:CI_ResponsibleParty]">
+    <xsl:param name="fieldSuffix" select="''" as="xs:string"/>
+    <xsl:param name="languages" as="node()?"/>
+
+    <!-- Select the first child which should be a CI_ResponsibleParty.
+    Some records contains more than one CI_ResponsibleParty which is
+    not valid and they will be ignored.
+     Same for organisationName eg. de:b86a8604-bf78-480f-a5a8-8edff5586679 -->
+    <xsl:variable name="organisationName"
+                  select="*[1]/gmd:organisationName[1]"
+                  as="node()?"/>
+    <xsl:variable name="uuid" select="@uuid"/>
+
+    <xsl:variable name="role"
+                  select="replace(*[1]/gmd:role/*/@codeListValue, ' ', '')"
+                  as="xs:string?"/>
+    <xsl:variable name="logo" select=".//gmx:FileName/@src"/>
+    <xsl:variable name="website" select=".//gmd:onlineResource/*/gmd:linkage/gmd:URL"/>
+    <xsl:variable name="email"
+                  select="*[1]/gmd:contactInfo/*/gmd:address/*/gmd:electronicMailAddress/gco:CharacterString"/>
+    <xsl:variable name="phone"
+                  select="*[1]/gmd:contactInfo/*/gmd:phone/*/gmd:voice[normalize-space(.) != '']/*/text()"/>
+    <xsl:variable name="positionName"
+                  select="*[1]/gmd:positionName/gco:CharacterString/text()"/>
+    <xsl:variable name="address" select="string-join(*[1]/gmd:contactInfo/*/gmd:address/*/(
+                                        gmd:deliveryPoint|gmd:postalCode|gmd:city|
+                                        gmd:administrativeArea|gmd:country)/gco:CharacterString/text(), ', ')"/>
+
+    <xsl:variable name="roleField"
+                  select="concat(replace($role, '[^a-zA-Z0-9-]', ''),
+                                 'Org', $fieldSuffix)"/>
+    <xsl:variable name="orgField"
+                  select="concat('Org', $fieldSuffix)"/>
+
+
+    <xsl:if test="normalize-space($organisationName) != ''">
+      <xsl:copy-of select="gn-fn-index:add-multilingual-field(
+                            $orgField, $organisationName, $languages)"/>
+      <xsl:copy-of select="gn-fn-index:add-multilingual-field(
+                            $roleField, $organisationName, $languages)"/>
+    </xsl:if>
+
+    <xsl:element name="contact{$fieldSuffix}">
+      <xsl:attribute name="type" select="'object'"/>{
+      <xsl:if test="$organisationName">
+        "organisationObject": <xsl:value-of select="gn-fn-index:add-multilingual-field(
+                              'organisation', $organisationName, $languages, true())"/>,
+      </xsl:if>
+      "role":"<xsl:value-of select="$role"/>",
+      "email":"<xsl:value-of select="util:escapeForJson($email[1])"/>",
+      "website":"<xsl:value-of select="util:escapeForJson($website)"/>",
+      "logo":"<xsl:value-of select="util:escapeForJson($logo)"/>",
+      "individual":"",
+      "position":"<xsl:value-of select="util:escapeForJson($positionName)"/>",
+      "phone":"<xsl:value-of select="util:escapeForJson($phone[1])"/>",
+      "address":"<xsl:value-of select="util:escapeForJson($address)"/>"
+      <xsl:if test="@gco:nilReason">
+        ,"nilReason": "<xsl:value-of select="@gco:nilReason"/>"
+      </xsl:if>
+      }
+    </xsl:element>
   </xsl:template>
 
 </xsl:stylesheet>

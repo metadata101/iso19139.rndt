@@ -38,6 +38,7 @@ import org.springframework.beans.factory.annotation.Autowired;
  * and merged into the approved record, removes the draft from the index by UUID. A working copy has the UUID of its
  * approved record but its own document, "&lt;uuid&gt;-draft", which stayed in the index (editor board) after the
  * approval. The document is removed here by id, as GeoNetwork 4.4.12 did.
+ * Core bug: https://github.com/geonetwork/core-geonetwork/issues/9652 (remove this class once it is fixed).
  * <p>
  * Registered in config-spring-geonetwork.xml as the primary DraftUtilities.
  */

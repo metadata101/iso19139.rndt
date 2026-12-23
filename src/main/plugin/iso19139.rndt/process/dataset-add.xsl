@@ -39,9 +39,6 @@ attached it to the metadata for data.
   <xsl:param name="uuidref"/>
   <xsl:param name="scopedName"/>
   <xsl:param name="siteUrl"/>
-  <xsl:param name="protocol" select="'OGC Web Map Service'"/>
-  <xsl:param name="url"/>
-  <xsl:param name="desc"/>
 
   <xsl:template match="/gmd:MD_Metadata|*[@gco:isoType='gmd:MD_Metadata']">
 
@@ -184,69 +181,17 @@ attached it to the metadata for data.
       <xsl:copy-of select="gmd:contentInfo"/>
 
 
-      <xsl:choose>
-        <xsl:when
-          test="gmd:identificationInfo/srv:SV_ServiceIdentification|
-                gmd:identificationInfo/*[@gco:isoType='srv:SV_ServiceIdentification']">
-          <xsl:copy-of select="gmd:distributionInfo"/>
-        </xsl:when>
-        <!-- In a dataset add a link in the distribution section -->
-        <xsl:otherwise>
-          <!-- TODO we could check if online resource already exists before adding information -->
-          <gmd:distributionInfo>
-            <gmd:MD_Distribution>
-              <xsl:copy-of
-                select="gmd:distributionInfo/gmd:MD_Distribution/gmd:distributionFormat"/>
-              <xsl:copy-of
-                select="gmd:distributionInfo/gmd:MD_Distribution/gmd:distributor"/>
-              <gmd:transferOptions>
-                <gmd:MD_DigitalTransferOptions>
-                  <xsl:copy-of
-                    select="gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions[1]/gmd:MD_DigitalTransferOptions/gmd:unitsOfDistribution"/>
-                  <xsl:copy-of
-                    select="gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions[1]/gmd:MD_DigitalTransferOptions/gmd:transferSize"/>
-                  <xsl:copy-of
-                    select="gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions[1]/gmd:MD_DigitalTransferOptions/gmd:onLine"/>
-                   <gmd:onLine>
-                      <gmd:CI_OnlineResource>
-                        <gmd:linkage>
-                          <gmd:URL>
-                            <xsl:value-of select="$url"/>
-                          </gmd:URL>
-                        </gmd:linkage>
-                        <gmd:protocol>
-                          <gmx:Anchor xlink:href="http://www.opengis.net/def/serviceType/ogc/wms">
-                            <xsl:value-of select="$protocol"/>
-                          </gmx:Anchor>
-                        </gmd:protocol>
-                        <gmd:name>
-                          <gco:CharacterString>
-                            <xsl:value-of select="if ($scopedName != '') then $scopedName else $uuidref "/>
-                          </gco:CharacterString>
-                        </gmd:name>
-                        <gmd:description>
-                          <gmx:Anchor xlink:href="">
-                          </gmx:Anchor>
-                        </gmd:description>
-                        <gmd:applicationProfile>
-                          <gmx:Anchor xlink:href="">
-                          </gmx:Anchor>
-                        </gmd:applicationProfile>
-                      </gmd:CI_OnlineResource>
-                    </gmd:onLine>
-                  <xsl:copy-of
-                    select="gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions[1]/gmd:MD_DigitalTransferOptions/gmd:offLine"
-                  />
-                </gmd:MD_DigitalTransferOptions>
-              </gmd:transferOptions>
-              <xsl:copy-of
-                select="gmd:distributionInfo/gmd:MD_Distribution/gmd:transferOptions[position() > 1]"
-              />
-            </gmd:MD_Distribution>
-
-          </gmd:distributionInfo>
-        </xsl:otherwise>
-      </xsl:choose>
+      <!-- In a dataset, iso19139 also adds the service link as a gmd:onLine ("add the
+      following link in the dataset" in the link dialog). Not in RNDT: the panel has no
+      fields for the protocol, applicationProfile and description Anchors that RNDT
+      requires (R1.10), so links are added with the form editor only. -->
+      <xsl:if test="not(gmd:identificationInfo/srv:SV_ServiceIdentification|
+                        gmd:identificationInfo/*[@gco:isoType='srv:SV_ServiceIdentification'])">
+        <xsl:message select="concat('iso19139.rndt dataset-add: link to service ', $uuidref,
+                             ' not added to dataset ', gmd:fileIdentifier/*,
+                             ' (RNDT links are added with the form editor)')"/>
+      </xsl:if>
+      <xsl:copy-of select="gmd:distributionInfo"/>
 
 
       <xsl:copy-of

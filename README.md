@@ -10,9 +10,11 @@ GeoNetwork Italian RNDT metadata pluggable schema for version 4.4.x
   http://geodati.gov.it/geoportale/regole-tecniche-rndt
   
 
-This plugin requires GeoNetwork 4.4.13 or a later 4.4.x (built and tested with 4.4.13). Since 4.4.13 the
-indexing API of GeoNetwork takes an `IIndexSubmitter` (asynchronous indexing, geonetwork/core-geonetwork#8465), so
-the Java classes no longer compile against 4.4.12 and earlier.
+This plugin requires a GeoNetwork version later than 4.4.13 that includes
+[geonetwork/core-geonetwork#9684](https://github.com/geonetwork/core-geonetwork/pull/9684).
+That change is not in GeoNetwork yet: until it is, build GeoNetwork from its `main`
+branch with the change added, as described below. The plugin does not compile against
+4.4.13 or earlier.
 
 ## Building
 
@@ -22,26 +24,28 @@ Java 11 (GeoNetwork 4.4 does not build with newer JDKs), e.g. on macOS
 `export JAVA_HOME=$(/usr/libexec/java_home -v 11)`.
 
 ```shell
-git clone --branch 4.4.13-rndt https://github.com/glascaleia/core-geonetwork.git
+git clone https://github.com/geonetwork/core-geonetwork.git
 cd core-geonetwork
-./add-schema.sh iso19139.rndt https://github.com/glascaleia/iso19139.rndt 4.4.x
+git pull --no-rebase --no-edit origin pull/9684/head pull/9613/head
+./add-schema.sh iso19139.rndt https://github.com/metadata101/iso19139.rndt 4.4.x
 mvn install -DskipTests -pl schemas/iso19139.rndt -am
 ```
 
-Branch `4.4.13-rndt` is GeoNetwork 4.4.13 plus a fix to `add-schema.sh`, which
-in 4.4.13 does not register the module in `schemas/pom.xml` (Maven then fails
-with `Could not find the selected project in the reactor`). The fix is proposed
-upstream in
-[geonetwork/core-geonetwork#9613](https://github.com/geonetwork/core-geonetwork/pull/9613);
-once it is released, clone the GeoNetwork tag instead. With the plain `4.4.13`
-tag, add the module by hand to the `<modules>` list of `schemas/pom.xml`:
+The `git pull` adds two changes that are still open in GeoNetwork:
 
-```xml
-<module>iso19139.rndt</module>
-```
+- [#9684](https://github.com/geonetwork/core-geonetwork/pull/9684): lets the plugin
+  pass the iPA code of the group when a record is saved;
+- [#9613](https://github.com/geonetwork/core-geonetwork/pull/9613): fixes
+  `add-schema.sh`, which otherwise does not register the module in `schemas/pom.xml`
+  (Maven then fails with `Could not find the selected project in the reactor`).
 
-To run the tests (parent lookup through the series, iPA rules of
-`rndt-utils.xsl`), leave out `-DskipTests`:
+Leave out each one once it is merged.
+
+The version of the parent in the `pom.xml` of the plugin must be the same as the
+version of GeoNetwork. If Maven reports `Non-resolvable parent POM`, set it to the
+version found in the `pom.xml` of GeoNetwork.
+
+To run the tests, leave out `-DskipTests`:
 
 ```shell
 mvn install -pl schemas/iso19139.rndt
@@ -60,7 +64,7 @@ clone and only updates the poms:
 
 ```shell
 ln -s /path/to/iso19139.rndt schemas/iso19139.rndt
-./add-schema.sh iso19139.rndt https://github.com/glascaleia/iso19139.rndt 4.4.x
+./add-schema.sh iso19139.rndt https://github.com/metadata101/iso19139.rndt 4.4.x
 ```
 
 Maven resolves the symlink, so the parent pom is not found through
@@ -79,7 +83,9 @@ mvn install -pl schemas/iso19139.rndt                   # tests
 *Admin console > Metadata and templates*. How they were converted from the 2011 profile:
 [tools/sample-data](tools/sample-data/README.md).
 
-## Installing in an existing GeoNetwork 4.4.13 or later
+## Installing in an existing GeoNetwork
+
+The GeoNetwork must be built from the same sources as the plugin (see [Building](#building)).
 
 1. Copy `gn-schema-iso19139.rndt-<version>.jar` to `WEB-INF/lib`.
 2. Copy the `iso19139.rndt` folder to the schema plugins directory

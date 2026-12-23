@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <strings>
+  <schematron.title>RNDT validation rules</schematron.title>
 	<!--FILE IDENTIFIER-->
 	<M1>File Identifier</M1>
 	<alert.M1><div> fileIdentifier element is missing or has a wrong value</div></alert.M1>
@@ -165,6 +166,9 @@
 	<M200>Temporal extent</M200>
 	<alert.M201>The begin date of the extent is not set</alert.M201>
 	<alert.M202>The end date of the extent is not set</alert.M202>
+	<M203>Temporal extent - Date format</M203>
+	<alert.M203>The begin date must be in the format yyyy-mm-dd or yyyymmdd. Value found: </alert.M203>
+	<alert.M204>The end date must be in the format yyyy-mm-dd or yyyymmdd. Value found: </alert.M204>
 	<alert.temporal_begin_bad_full>Error in the begin date attribute</alert.temporal_begin_bad_full>
 	<alert.temporal_end_bad_full>Error in the end date attribute</alert.temporal_end_bad_full>
 	<!--RESOURCE LOCATOR-->

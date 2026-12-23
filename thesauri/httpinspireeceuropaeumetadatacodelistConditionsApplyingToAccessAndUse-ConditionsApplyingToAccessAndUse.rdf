@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RNDT version of the INSPIRE code list: the content imported from the INSPIRE
+  registry with GeoNetwork 4.4 ("from registry", languages en and it) on 2026-12-19,
+  plus the Italian label that AgID's RNDT metadata converter (rndt-md-converter,
+  function/__Transformation.xslt) writes in the records it converts:
+    noConditionsApply: "Nessuna condizione applicabile"
+    conditionsUnknown: "Condizioni sconosciute"
+  (also the wording of the Manuale RNDT v3.1, § 2.4.3, and of the 3.x plugin),
+  instead of the registry's "Nessuna condizione per l'accesso e l'uso" and
+  "Condizioni per l'accesso e l'uso sconosciute".
+  Other concepts keep the registry labels. Keep the file name: the plugin reads the
+  file by name, and GeoNetwork derives the thesaurus key from it.
+-->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <skos:ConceptScheme xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse">
+    <dc:title xmlns:dc="http://purl.org/dc/elements/1.1/" xml:lang="en">Conditions Applying To Access and Use</dc:title>
+    <dc:title xmlns:dc="http://purl.org/dc/elements/1.1/" xml:lang="it">Condizioni applicabili all'accesso e all'uso</dc:title>
+    <dc:description xmlns:dc="http://purl.org/dc/elements/1.1/" xml:lang="it" />
+    <dcterms:issued xmlns:dcterms="http://purl.org/dc/terms/">2026-12-19T13:41:31</dcterms:issued>
+  </skos:ConceptScheme>
+  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply">
+    <skos:prefLabel xml:lang="en">no conditions to access and use</skos:prefLabel>
+    <skos:scopeNote xml:lang="en">No conditions apply to access and use.</skos:scopeNote>
+    <skos:prefLabel xml:lang="it">Nessuna condizione applicabile</skos:prefLabel>
+    <skos:scopeNote xml:lang="it" />
+    <skos:inScheme rdf:resource="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse" />
+  </skos:Concept>
+  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/conditionsUnknown">
+    <skos:prefLabel xml:lang="en">conditions to access and use unknown</skos:prefLabel>
+    <skos:scopeNote xml:lang="en">The conditions applying to access and use are unknown.</skos:scopeNote>
+    <skos:prefLabel xml:lang="it">Condizioni sconosciute</skos:prefLabel>
+    <skos:scopeNote xml:lang="it" />
+    <skos:inScheme rdf:resource="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse" />
+  </skos:Concept>
+</rdf:RDF>
+

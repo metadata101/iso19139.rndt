@@ -82,6 +82,40 @@ public class ISO19139RNDTSchemaPluginTest {
         assertTrue(new ISO19139RNDTSchemaPlugin().getAssociatedParents(input).isEmpty());
     }
 
+    /** The id in operatesOn/@xlink:href keeps its ':' (core cuts it there) and wins over @uuidref. */
+    @Test
+    public void testDatasetIdFromHrefKeepsColon() throws Exception {
+        String href = "http://localhost/srv/ita/csw?service=CSW&amp;request=GetRecordById&amp;id=c_test:ds-0001#MD_DataIdentification";
+        Element input = Xml.loadString(service("c_test:other", href), false);
+        assertEquals(Collections.singleton("c_test:ds-0001"),
+            new ISO19139RNDTSchemaPlugin().getAssociatedDatasetUUIDs(input));
+    }
+
+    @Test
+    public void testDatasetIdFromHrefUrlEncoded() throws Exception {
+        String href = "http://localhost/csw?id=c_test%3Ads-0001&amp;elementSetName=full";
+        Element input = Xml.loadString(service(null, href), false);
+        assertEquals(Collections.singleton("c_test:ds-0001"),
+            new ISO19139RNDTSchemaPlugin().getAssociatedDatasetUUIDs(input));
+    }
+
+    @Test
+    public void testDatasetIdFromUuidrefWithoutIdInHref() throws Exception {
+        Element input = Xml.loadString(service("c_test:ds-0001", "http://localhost/api/records/x"), false);
+        assertEquals(Collections.singleton("c_test:ds-0001"),
+            new ISO19139RNDTSchemaPlugin().getAssociatedDatasetUUIDs(input));
+    }
+
+    /** Minimal service record with one operatesOn. */
+    private static String service(String uuidref, String href) {
+        return "<gmd:MD_Metadata xmlns:gmd=\"http://www.isotc211.org/2005/gmd\""
+            + " xmlns:srv=\"http://www.isotc211.org/2005/srv\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">"
+            + "<gmd:identificationInfo><srv:SV_ServiceIdentification><srv:operatesOn"
+            + (uuidref == null ? "" : " uuidref=\"" + uuidref + "\"")
+            + " xlink:href=\"" + href + "\"/>"
+            + "</srv:SV_ServiceIdentification></gmd:identificationInfo></gmd:MD_Metadata>";
+    }
+
     /** Minimal RNDT record: resource identifier (MD_Identifier) and, if not null, the series identifier. */
     private static String record(String resourceId, String seriesId) {
         return "<gmd:MD_Metadata xmlns:gmd=\"http://www.isotc211.org/2005/gmd\""

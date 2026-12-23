@@ -50,15 +50,13 @@
       <xsl:apply-templates select="gmd:report"/>
 
       <xsl:if
-        test="count(gmd:report/gmd:DQ_ConceptualConsistency/gmd:nameOfMeasure/gmx:Anchor[@xlink:href='http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteriaCode/availability'])=0">
+        test="count(gmd:report/gmd:DQ_ConceptualConsistency/gmd:nameOfMeasure/gmx:Anchor[@xlink:href='http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteria/availability'])=0">
         <xsl:message>Adding missing availablility QoS</xsl:message>
         <gmd:report>
           <gmd:DQ_ConceptualConsistency>
             <gmd:nameOfMeasure>
               <gmx:Anchor
-                xlink:href="http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteriaCode/availability">
-                Disponibilità
-              </gmx:Anchor>
+                xlink:href="http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteria/availability">availability</gmx:Anchor>
             </gmd:nameOfMeasure>
             <gmd:measureDescription>
               <gco:CharacterString></gco:CharacterString>
@@ -76,22 +74,20 @@
       </xsl:if>
 
       <xsl:if
-        test="count(gmd:report/gmd:DQ_ConceptualConsistency/gmd:nameOfMeasure/gmx:Anchor[@xlink:href='http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteriaCode/performance'])=0">
+        test="count(gmd:report/gmd:DQ_ConceptualConsistency/gmd:nameOfMeasure/gmx:Anchor[@xlink:href='http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteria/performance'])=0">
         <xsl:message>Adding missing performance QoS</xsl:message>
         <gmd:report>
           <gmd:DQ_ConceptualConsistency>
             <gmd:nameOfMeasure>
               <gmx:Anchor
-                xlink:href="http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteriaCode/performance">
-                Prestazioni
-              </gmx:Anchor>
+                xlink:href="http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteria/performance">performance</gmx:Anchor>
             </gmd:nameOfMeasure>
             <gmd:measureDescription>
               <gco:CharacterString></gco:CharacterString>
             </gmd:measureDescription>
             <gmd:result>
               <gmd:DQ_QuantitativeResult>
-                <gmd:valueUnit xlink:href=" http://www.opengis.net/def/uom/SI/second"/>
+                <gmd:valueUnit xlink:href="http://www.opengis.net/def/uom/SI/second"/>
                 <gmd:value>
                   <gco:Record xsi:type="xs:double"></gco:Record>
                 </gmd:value>
@@ -102,15 +98,13 @@
       </xsl:if>
 
       <xsl:if
-        test="count(gmd:report/gmd:DQ_ConceptualConsistency/gmd:nameOfMeasure/gmx:Anchor[@xlink:href='http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteriaCode/capacity'])=0">
+        test="count(gmd:report/gmd:DQ_ConceptualConsistency/gmd:nameOfMeasure/gmx:Anchor[@xlink:href='http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteria/capacity'])=0">
         <xsl:message>Adding missing capacity QoS</xsl:message>
         <gmd:report>
           <gmd:DQ_ConceptualConsistency>
             <gmd:nameOfMeasure>
               <gmx:Anchor
-                xlink:href="http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteriaCode/capacity">
-                capacity
-              </gmx:Anchor>
+                xlink:href="http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteria/capacity">capacity</gmx:Anchor>
             </gmd:nameOfMeasure>
             <gmd:measureIdentification>
               <gmd:MD_Identifier>
@@ -121,7 +115,7 @@
             </gmd:measureIdentification>
             <gmd:result>
               <gmd:DQ_QuantitativeResult>
-                <gmd:valueUnit xlink:href=" http://www.opengis.net/def/uom/OGC/1.0/unity"/>
+                <gmd:valueUnit xlink:href="http://www.opengis.net/def/uom/OGC/1.0/unity"/>
                 <gmd:value>
                   <gco:Record xsi:type="xs:integer"></gco:Record>
                 </gmd:value>

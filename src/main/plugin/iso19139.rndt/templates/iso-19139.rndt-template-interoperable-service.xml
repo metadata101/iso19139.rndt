@@ -306,6 +306,7 @@
               <gmd:explanation>
                 <gco:CharacterString>Fare riferimento alle specifiche indicate</gco:CharacterString>
               </gmd:explanation>
+              <gmd:pass gco:nilReason="unknown"/>
             </gmd:DQ_ConformanceResult>
           </gmd:result>
         </gmd:DQ_DomainConsistency>
@@ -342,7 +343,7 @@
       <gmd:report>
         <gmd:DQ_ConceptualConsistency>
           <gmd:nameOfMeasure>
-            <gmx:Anchor xlink:href="http://inspire.ec.europa.eu/metadatacodelist/QualityOfServiceCriteriaCode/performance">prestazione</gmx:Anchor>
+            <gmx:Anchor xlink:href="http://inspire.ec.europa.eu/metadata-codelist/QualityOfServiceCriteria/performance">performance</gmx:Anchor>
           </gmd:nameOfMeasure>
           <gmd:measureDescription>
             <gco:CharacterString />

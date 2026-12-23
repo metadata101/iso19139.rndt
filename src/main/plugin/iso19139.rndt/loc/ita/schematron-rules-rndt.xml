@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <strings>
+  <schematron.title>Regole di validazione RNDT</schematron.title>
 	<!--FILE IDENTIFIER-->
 	<M1>Informazioni sui dati - Identificatore del file</M1>
 	<alert.M1><div>L'elemento fileIdentifier è mancante, incompleto o ha un valore errato</div></alert.M1>
@@ -180,6 +181,9 @@
 	<M200>Estensione temporale</M200>
 	<alert.M201>La data di inizio estensione non è impostata</alert.M201>
 	<alert.M202>La data di fine estensione non è impostata</alert.M202>
+	<M203>Estensione temporale - Formato delle date</M203>
+	<alert.M203>La data di inizio deve essere nel formato aaaa-mm-gg o aaaammgg. Valore trovato: </alert.M203>
+	<alert.M204>La data di fine deve essere nel formato aaaa-mm-gg o aaaammgg. Valore trovato: </alert.M204>
 
         <alert.temporal_begin_bad_full>Errore nell'attributo della data di inizio</alert.temporal_begin_bad_full>
         <alert.temporal_end_bad_full>Errore nell'attributo della data di fine</alert.temporal_end_bad_full>

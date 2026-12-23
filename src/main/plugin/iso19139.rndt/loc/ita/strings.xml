@@ -3,10 +3,6 @@
 
     <rules name="schematron-rules-rndt">Regole RNDT</rules>
 
-    <rndt2rndt>Esporta il metadato in formato RNDT</rndt2rndt>
-    <rndt2iso19139>Esporta il metadato in formato ISO19139 XML file</rndt2iso19139>
-    <rndt2dc>Esporta il metadato in formato Dublin Core file</rndt2dc>
-
     <rndtTab>Vista RNDT</rndtTab>
     <!--rndtTabDesc>Description</rndtTabDesc>
     <rndtTabTech>Technical info.</rndtTabTech>
@@ -56,7 +52,7 @@
   <rndt-view>RNDT</rndt-view>
   <simple>Semplice</simple>
   <inspire>Parole chiave &amp; Temi INSPIRE</inspire>
-  <resource>Resource</resource>
+  <resource>Risorsa</resource>
   <xml>XML</xml>
   <metadata>Metadati</metadata>
   <metadataInfo>Informazioni sui metadati</metadataInfo>
@@ -65,7 +61,7 @@
   <serviceType>Tipo di servizio</serviceType>
   <descriptiveKeywords>Parole chiave</descriptiveKeywords>
   <keyword>Parola chiave</keyword>
-  <distributionInfo>Distribution</distributionInfo>
+  <distributionInfo>Distribuzione</distributionInfo>
   <distributorContact>Distributore</distributorContact>
   <presentationForm>Formato di presentazione</presentationForm>
   <qualityInfo>Informazioni sulla qualità</qualityInfo>
@@ -76,24 +72,24 @@
   <axisDimensionProperties>Proprietà dimensioni</axisDimensionProperties>
   <referenceSystemInfo>Sistema di riferimento</referenceSystemInfo>
   <contentInfo>Informazioni sul contenuto</contentInfo>
-  <portrayalCatalogueInfo>Portrayal</portrayalCatalogueInfo>
+  <portrayalCatalogueInfo>Rappresentazione</portrayalCatalogueInfo>
   <topicCategory>Categoria tematica</topicCategory>
   <metadataMaintenance>Gestione del metadato</metadataMaintenance>
-  <applicationSchemaInfo>Schema info</applicationSchemaInfo>
+  <applicationSchemaInfo>Informazioni sullo schema</applicationSchemaInfo>
   <!-- XSD error translation -->
-  <invalidElement>Invalid element. Invalid content was found starting with element: </invalidElement>
-  <onElementOf>One of the following elements </onElementOf>
-  <isExpected> is expected.</isExpected>
-  <isNotComplete> is not complete.</isNotComplete>
-  <elementLocated>Parent element is </elementLocated>
-  <missingElement>Missing element. The content of element: </missingElement>
-  <invalidValue>Invalid or missing value.</invalidValue>
-  <notValidFor> is not a valid value for </notValidFor>
-  <xsdErrorIs>XSD error is: </xsdErrorIs>
-  <inElement> in element </inElement>
-  <enum1>Value </enum1>
-  <enum2> is not valid for the field </enum2>
-  <enum3>List of values is :</enum3>
+  <invalidElement>Elemento non valido. Contenuto non valido a partire dall'elemento: </invalidElement>
+  <onElementOf>Uno dei seguenti elementi </onElementOf>
+  <isExpected> è atteso.</isExpected>
+  <isNotComplete> non è completo.</isNotComplete>
+  <elementLocated>L'elemento padre è </elementLocated>
+  <missingElement>Elemento mancante. Il contenuto dell'elemento: </missingElement>
+  <invalidValue>Valore non valido o mancante.</invalidValue>
+  <notValidFor> non è un valore valido per </notValidFor>
+  <xsdErrorIs>L'errore XSD è: </xsdErrorIs>
+  <inElement> nell'elemento </inElement>
+  <enum1>Il valore </enum1>
+  <enum2> non è valido per il campo </enum2>
+  <enum3>I valori ammessi sono:</enum3>
   <specification>Specifiche</specification>
   <couplingType>Tipo di aggancio</couplingType>
   <network_services>Servizi di rete</network_services>
@@ -104,22 +100,24 @@
 
   <!-- INSPIRE view labels and help -->
   <url>URL</url>
-  <resourceConstraints>Vincoli sulla risorsa</resourceConstraints>
-  <identifier>Resource identifier</identifier>
-  <rsIdentifier>Projection</rsIdentifier>
-  <referenceDate>Temporal information</referenceDate>
+  <identifier>Identificatore della risorsa</identifier>
+  <rsIdentifier>Proiezione</rsIdentifier>
+  <referenceDate>Riferimento temporale</referenceDate>
   <responsibleParty>Responsabile dei metadati</responsibleParty>
   <responsible>Responsabile</responsible>
-  <creationDate>Creation date</creationDate>
+  <creationDate>Data di creazione</creationDate>
   <hierarchyLevel>Livello gerarchico</hierarchyLevel>
   <hierarchyLevelName>Nome del livello gerarchico</hierarchyLevelName>
-  <publicationDate>Publication date</publicationDate>
-  <revisionDate>Revision date</revisionDate>
+  <dataset>Dataset</dataset>
+  <series>Serie</series>
+  <publicationDate>Data di pubblicazione</publicationDate>
+  <revisionDate>Data di revisione</revisionDate>
   <temporalSection>Estensione temporale</temporalSection>
   <indeterminatePosition>Data indeterminata </indeterminatePosition>
   <beginPosition>Data inizio</beginPosition>
   <endPosition>Data fine</endPosition>
   <verticalSection>Estensione verticale</verticalSection>
+  <verticalExtension>Elemento verticale</verticalExtension>
   <spatialSection>Estensione spaziale</spatialSection>
   <minimumValue>Quota minima</minimumValue>
   <maximumValue>Quota massima</maximumValue>
@@ -138,7 +136,7 @@
   <addRsCode>Code</addRsCode>
   <addRsCCS>Code+CodeSpace</addRsCCS>  
   
-  <conformity>Conformity</conformity>
+  <conformity>Conformità</conformity>
   <conformity_title>Titolo</conformity_title>
   <conformity_date>Data</conformity_date>
   <conformity_desc>Titolo</conformity_desc>
@@ -147,9 +145,8 @@
   <title>Titolo</title>
   <explanation>Spiegazione</explanation>
   <characterSet>Set di caratteri</characterSet>
-  <indeterminatePosition>Indeterminate position</indeterminatePosition>
   <pointOfContact>Punto di contatto</pointOfContact>
-  <metadataPointOfContact>Contact for the metadata</metadataPointOfContact>
+  <metadataPointOfContact>Punto di contatto per i metadati</metadataPointOfContact>
   <organisationName>Nome dell'Ente</organisationName>
   <electronicMailAddress>Email</electronicMailAddress>
   <numberOfDimensions>Numero di dimensioni</numberOfDimensions>
@@ -168,6 +165,7 @@
  <qualityLevel>Livello di qualità</qualityLevel>
   <format>Formato</format>
   <format_version>Versione</format_version>
+  <format_link>Link al formato (registro INSPIRE dei media type)</format_link>
   <spatialResolution>Risoluzione spaziale</spatialResolution>
   <bitsPerValue>Risoluzione radiometrica</bitsPerValue>
   <spatialResolutionScale>Risoluzione spaziale (scala)</spatialResolutionScale>
@@ -179,7 +177,7 @@
   <cornerPoints>Coordinate dei vertici</cornerPoints>
   <coordinates>Coordinate</coordinates>
   <datasetcode>Identificatore</datasetcode>
-  <notEvaluated>Not evaluated</notEvaluated>
+  <notEvaluated>Non valutato</notEvaluated>
   <uomRecord>Accuratezza posizionale dei dati</uomRecord>
   <conformitySpecifications>Conformità: specifiche</conformitySpecifications>
   <spatialReferenceSystem>Sistema di riferimento spaziale</spatialReferenceSystem>
@@ -202,10 +200,10 @@
   <callbackMetadata>Metadati di richiamata</callbackMetadata>
   <sds-category>Categoria</sds-category>
   <serviceCategory>Categoria</serviceCategory>
-  <add-resource-id>Compute resource identifier</add-resource-id>
-  <add-resource-idHelp>Compose the resource identifier using the catalog URL and the metadata identifier (eg. http://www.organization.org/catalogue/5391bf69-44bc-4ea0-8cc0-6cf6c3bc81ae).</add-resource-idHelp>
-  <add-extent-from-geokeywords>Compute extent from keyword</add-extent-from-geokeywords>
-  <add-extent-from-geokeywordsHelp>Analyze each keyword of type place and add matching extent.</add-extent-from-geokeywordsHelp>
+  <add-resource-id>Calcola l'identificatore della risorsa</add-resource-id>
+  <add-resource-idHelp>Compone l'identificatore della risorsa con l'URL del catalogo e l'identificatore del metadato (es. http://www.organization.org/catalogue/5391bf69-44bc-4ea0-8cc0-6cf6c3bc81ae).</add-resource-idHelp>
+  <add-extent-from-geokeywords>Calcola l'estensione dalle parole chiave</add-extent-from-geokeywords>
+  <add-extent-from-geokeywordsHelp>Analizza ogni parola chiave di tipo luogo e aggiunge l'estensione corrispondente.</add-extent-from-geokeywordsHelp>
   <addFromThesaurus>Aggiungi keyword da thesaurus</addFromThesaurus>
   <sds-add-qualityofservice>Qualità dei servizi</sds-add-qualityofservice>
   <datasetAndSeries>Dataset e serie</datasetAndSeries>
@@ -289,5 +287,31 @@
 
   <opendata-keyword-add>Aggiungi keyword OPENDATA</opendata-keyword-add>
   <opendata-keyword-remove>Rimuove keyword OPENDATA</opendata-keyword-remove>
+  <standardName>Nome dello Standard</standardName>
+
+  <!-- Letti dalla vista del record (formatter xsl-view) del core GeoNetwork:
+       i formatter caricano solo le stringhe di questo schema, non quelle di iso19139 -->
+  <associatedResources>Risorse associate</associatedResources>
+  <citationProposal>Proposta di citazione</citationProposal>
+  <citationProposal-help>Proposta generata automaticamente: verificare che gli autori del metadato non abbiano indicato requisiti di citazione specifici.</citationProposal-help>
+  <east>est</east>
+  <falseValue>No</falseValue>
+  <linkToPortal>Accesso al catalogo</linkToPortal>
+  <linkToPortal-help>Qui i dettagli completi e l'accesso ai dati.</linkToPortal-help>
+  <logo>logo</logo>
+  <metadataInXML>XML</metadataInXML>
+  <nilValue>Non definito</nilValue>
+  <north>nord</north>
+  <noThesaurusName>Parole chiave</noThesaurusName>
+  <overview>anteprima</overview>
+  <overviews>Anteprime</overviews>
+  <providedBy>Fornito da</providedBy>
+  <shareOnSocialSite>Condividi sui social network</shareOnSocialSite>
+  <south>sud</south>
+  <spatialExtent>Estensione spaziale</spatialExtent>
+  <thumbnail>anteprima</thumbnail>
+  <trueValue>Sì</trueValue>
+  <viewMode>Viste</viewMode>
+  <west>ovest</west>
 
 </strings>

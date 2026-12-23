@@ -1,0 +1,3529 @@
+{
+  "search": {
+    "Auto": {
+      "en": "Auto",
+      "it": "Automatica"
+    },
+    "GUFemail": {
+      "en": "Your Email address",
+      "it": "Il tuo indirizzo email"
+    },
+    "GUFgiveYourOpinionAboutTheDataset": {
+      "en": "Share your experience with, ask a question about or state a comment about this dataset",
+      "it": "Condividi la tua esperienza, poni una domanda o lascia un commento su questo dataset"
+    },
+    "GUFgiveYourOpinionOnDifferentCategories": {
+      "en": "Share your experience related to different aspects of this dataset",
+      "it": "Condividi la tua esperienza sui diversi aspetti di questo dataset"
+    },
+    "GUFhelpUsImproveDataset": {
+      "en": "Help us improve the dataset even more...",
+      "it": "Aiutaci a migliorare ancora il dataset..."
+    },
+    "GUFname": {
+      "en": "Your Name",
+      "it": "Il tuo nome"
+    },
+    "GUForganization": {
+      "en": "Your Organization",
+      "it": "La tua organizzazione"
+    },
+    "GUFseeAllFeedbacks": {
+      "en": "See all feedback",
+      "it": "Vedi tutti i feedback"
+    },
+    "GUFyouAreLoggedInAs": {
+      "en": "You are currently logged in as <b>{{authorNameValue}}</b>",
+      "it": "Hai effettuato l'accesso come <b>{{authorNameValue}}</b>"
+    },
+    "Unable_to_connect_to_service": {
+      "en": "Unable to connect to service",
+      "it": "Impossibile connettersi al servizio"
+    },
+    "WPSDescription": {
+      "en": "Enter a WPS endpoint URL to begin using the process through a dynamic form. Recently used WPS processes are shown in the second tab.",
+      "it": "Inserisci l'URL di un endpoint WPS per iniziare a usare il processo tramite un modulo dinamico. I processi WPS usati di recente sono mostrati nella seconda scheda."
+    },
+    "addLayerPostfix": {
+      "en": "to the map",
+      "it": "alla mappa"
+    },
+    "addLayerPrefix": {
+      "en": "Add layer",
+      "it": "Aggiungi lo strato"
+    },
+    "additionalLinks": {
+      "en": "Additional Links",
+      "it": "Collegamenti aggiuntivi"
+    },
+    "allFacet": {
+      "en": "all ({{count}})",
+      "it": "tutti ({{count}})"
+    },
+    "anonymousAccessTo": {
+      "en": "Anonymous access to {{title}}",
+      "it": "Accesso anonimo a {{title}}"
+    },
+    "approve": {
+      "en": "Approve",
+      "it": "Approva"
+    },
+    "atomDatasetsInFeed": {
+      "en": "Datasets available",
+      "it": "Dataset disponibili"
+    },
+    "backTohome": {
+      "en": "Back to home",
+      "it": "Torna alla pagina iniziale"
+    },
+    "changeDateFrom": {
+      "en": "Resources changed after",
+      "it": "Risorse modificate dopo il"
+    },
+    "changeDateTo": {
+      "en": "Resources changed before",
+      "it": "Risorse modificate prima del"
+    },
+    "checkIfDataIsDownloadableFromWfs": {
+      "en": "Download service available?",
+      "it": "Servizio di download disponibile?"
+    },
+    "checkIfDataIsDownloadableFromWfsHelp": {
+      "en": "Check if this layer is available using a WFS service. If yes, then list available download formats as defined in the service capabilities.",
+      "it": "Verifica se questo strato è disponibile tramite un servizio WFS. In caso affermativo, elenca i formati di download disponibili definiti nelle capabilities del servizio."
+    },
+    "coordinateFormat": {
+      "en": "Projection & format",
+      "it": "Proiezione e formato"
+    },
+    "copiedToClip": {
+      "en": "Text copied to clipboard!",
+      "it": "Testo copiato negli appunti!"
+    },
+    "copyMousePosition": {
+      "en": "Copy mouse position to clipboard",
+      "it": "Copia la posizione del mouse negli appunti"
+    },
+    "createAnonymousAccess": {
+      "en": "Share unpublished record preview",
+      "it": "Condividi l'anteprima del record non pubblicato"
+    },
+    "createdOn": {
+      "en": "Created: ",
+      "it": "Creato:"
+    },
+    "creationDateFrom": {
+      "en": "Resources created after",
+      "it": "Risorse create dopo il"
+    },
+    "creationDateTo": {
+      "en": "Resources created before",
+      "it": "Risorse create prima del"
+    },
+    "credit": {
+      "en": "Credit",
+      "it": "Riconoscimenti"
+    },
+    "dateFrom": {
+      "en": "Records updated after",
+      "it": "Record aggiornati dopo il"
+    },
+    "dateTo": {
+      "en": "Records updated before",
+      "it": "Record aggiornati prima del"
+    },
+    "deleteAnonymousAccess": {
+      "en": "Revoke unpublished record preview",
+      "it": "Revoca l'anteprima del record non pubblicato"
+    },
+    "displayMousePosition": {
+      "en": "Display mouse position (Use 'c' shortcut to copy position to clipboard).",
+      "it": "Mostra la posizione del mouse (usa il tasto 'c' per copiare la posizione negli appunti)."
+    },
+    "esri:restLinkDetails": {
+      "en": "ESRI REST service <a href='{{url}}' target='_blank'>{{url}}</a>.",
+      "it": "Servizio ESRI REST <a href='{{url}}' target='_blank'>{{url}}</a>."
+    },
+    "esriCapabilitiesFailed": {
+      "en": "Error retrieving the ESRI Rest capabilities document.",
+      "it": "Errore durante il recupero del documento di capabilities ESRI REST."
+    },
+    "esriCapabilitiesNoValid": {
+      "en": "The response is not a valid ESRI Rest capabilities document.",
+      "it": "La risposta non è un documento di capabilities ESRI REST valido."
+    },
+    "exportMEF-excludeAttachments": {
+      "en": "Export (ZIP) without attachments",
+      "it": "Esporta (ZIP) senza allegati"
+    },
+    "fbCatMapViewer": {
+      "en": "Map Viewer",
+      "it": "Visualizzatore di mappe"
+    },
+    "fbCatValidator": {
+      "en": "Validator",
+      "it": "Validatore"
+    },
+    "fbCategory": {
+      "en": "Category",
+      "it": "Categoria"
+    },
+    "fbSendTo": {
+      "en": "Send to",
+      "it": "Invia a"
+    },
+    "featurecatalogueLinkDetails": {
+      "en": "Feature catalogue",
+      "it": "Catalogo delle entità"
+    },
+    "featuredUserSearches": {
+      "en": "Featured searches",
+      "it": "Ricerche in primo piano"
+    },
+    "fieldEmailNotValid": {
+      "en": "A valid email address is required",
+      "it": "È richiesto un indirizzo email valido"
+    },
+    "fieldRequired": {
+      "en": "The value is required",
+      "it": "Il valore è obbligatorio"
+    },
+    "fieldTooLong": {
+      "en": "The value is too long",
+      "it": "Il valore è troppo lungo"
+    },
+    "fieldTooLongMax": {
+      "en": "The value is too long (max {{maxChar}} characters)",
+      "it": "Il valore è troppo lungo (max {{maxChar}} caratteri)"
+    },
+    "fieldTooShort": {
+      "en": "The value is too short",
+      "it": "Il valore è troppo corto"
+    },
+    "fileLayerDetails": {
+      "en": "{{name}}. This dataset is available on the local network <strong>{{url}}</strong>.",
+      "it": "{{name}}. Questo dataset è disponibile sulla rete locale <strong>{{url}}</strong>."
+    },
+    "filterDataDescription": {
+      "en": "Select a layer on the map to begin filtering associated WFS features (if any). Features must first have been indexed by an administrator.",
+      "it": "Seleziona uno strato sulla mappa per iniziare a filtrare le entità WFS associate (se presenti). Le entità devono essere state prima indicizzate da un amministratore."
+    },
+    "geometryFilter": {
+      "en": "Bounding Box",
+      "it": "Riquadro di delimitazione"
+    },
+    "help": {
+      "en": "Help",
+      "it": "Aiuto"
+    },
+    "hotkeyPreviousPage": {
+      "en": "Move to previous page",
+      "it": "Vai alla pagina precedente"
+    },
+    "indexingErrorMsg-indexingStyleSheetError": {
+      "en": "Indexing stylesheet contains errors: {{message}} \n  Marking the metadata as _indexingError=1 in index.",
+      "it": "Il foglio di stile di indicizzazione contiene errori: {{message}} \n  Il metadato viene marcato come _indexingError=1 nell'indice."
+    },
+    "indexingErrorMsg-invalidBounds": {
+      "en": "Warning / Field resourceTemporalDateRange / Lower and upper bounds empty or not valid dates. Date range not indexed.",
+      "it": "Avviso / Campo resourceTemporalDateRange / Limiti inferiore e superiore vuoti o date non valide. Intervallo di date non indicizzato."
+    },
+    "indexingErrorMsg-invalidDateFormat": {
+      "en": "Warning / Date {{dateType}} with value '{{date}}' was not a valid date format.",
+      "it": "Avviso / La data {{dateType}} con valore '{{date}}' non è in un formato di data valido."
+    },
+    "indexingErrorMsg-keywordNotFoundInThesaurus": {
+      "en": "Warning / Keyword {{keyword}} not found in {{thesaurus}}.",
+      "it": "Avviso / Parola chiave {{keyword}} non trovata in {{thesaurus}}."
+    },
+    "indexingErrorMsg-schemaNotRegistered": {
+      "en": "Record {{record}} / Schema '{{schema}}' is not registered in this catalog. Install it or remove those records. Record is indexed indexing error flag.",
+      "it": "Record {{record}} / Lo schema '{{schema}}' non è registrato in questo catalogo. Installarlo o rimuovere tali record. Il record è indicizzato con il flag di errore di indicizzazione."
+    },
+    "indexingErrorMsg-temporalDateRangeLowerGreaterThanUpper": {
+      "en": "Warning / Field resourceTemporalDateRange / Lower range bound {{lowerBound}} can not be greater than upper bound {{upperBound}}. Date range not indexed.",
+      "it": "Avviso / Campo resourceTemporalDateRange / Il limite inferiore dell'intervallo {{lowerBound}} non può essere maggiore del limite superiore {{upperBound}}. Intervallo di date non indicizzato."
+    },
+    "indexingErrorMsg-temporalRangeLowerGreaterThanUpper": {
+      "en": "Warning / Field resourceTemporalDateRange / Lower range bound {{lowerBound}} can not be greater than upper bound {{upperBound}}.",
+      "it": "Avviso / Campo resourceTemporalDateRange / Il limite inferiore dell'intervallo {{lowerBound}} non può essere maggiore del limite superiore {{upperBound}}."
+    },
+    "initialFacet": {
+      "en": "initial ({{count}})",
+      "it": "iniziali ({{count}})"
+    },
+    "isValidInspire": {
+      "en": "Validation status (INSPIRE)",
+      "it": "Stato di validazione (INSPIRE)"
+    },
+    "landscape": {
+      "en": "Landscape",
+      "it": "Orizzontale"
+    },
+    "layerAddedNoExtent": {
+      "en": "Layer '{{layer}}' added to the map.",
+      "it": "Strato '{{layer}}' aggiunto alla mappa."
+    },
+    "lessFacet": {
+      "en": "{{count}} less",
+      "it": "{{count}} in meno"
+    },
+    "localStorageNotSupported": {
+      "en": "Browser local storage not supported",
+      "it": "Archiviazione locale del browser non supportata"
+    },
+    "mdinvalidcantpublish": {
+      "en": "Invalid metadata can't be published",
+      "it": "I metadati non validi non possono essere pubblicati"
+    },
+    "mdnonapprovedcantpublish": {
+      "en": "Non approved metadata can't be published",
+      "it": "I metadati non approvati non possono essere pubblicati"
+    },
+    "moreFacet": {
+      "en": "{{count}} more",
+      "it": "altri {{count}}"
+    },
+    "mousePosition": {
+      "en": "Position",
+      "it": "Posizione"
+    },
+    "mousePositionCopiedToClipboard": {
+      "en": "Coordinates {{position}} copied to clipboard.",
+      "it": "Coordinate {{position}} copiate negli appunti."
+    },
+    "msgCanDropFileOnMap": {
+      "en": "Note that you can also drop a file onto the map",
+      "it": "È possibile anche trascinare un file sulla mappa"
+    },
+    "noLayersFound": {
+      "en": "No layers found",
+      "it": "Nessuno strato trovato"
+    },
+    "noMaps": {
+      "en": "No maps found",
+      "it": "Nessuna mappa trovata"
+    },
+    "noRecentProcessFound": {
+      "en": "No process used recently.",
+      "it": "Nessun processo usato di recente."
+    },
+    "noRecordFoundWithResourceRegistered": {
+      "en": "No record found with one or more WMS layers registered.",
+      "it": "Nessun record trovato con uno o più strati WMS registrati."
+    },
+    "noRecordFoundWithResourceRegisteredmap": {
+      "en": "No record found with one or more maps registered.",
+      "it": "Nessun record trovato con una o più mappe registrate."
+    },
+    "otherKeywords": {
+      "en": "Other keywords",
+      "it": "Altre parole chiave"
+    },
+    "portrait": {
+      "en": "Portrait",
+      "it": "Verticale"
+    },
+    "printUnsupportedLayerTypes": {
+      "en": "The following layer types are present but cannot be printed",
+      "it": "I seguenti tipi di strato sono presenti ma non possono essere stampati"
+    },
+    "print_layout": {
+      "en": "Layout",
+      "it": "Composizione"
+    },
+    "privilegesBatchAlert": {
+      "en": "<span class='text-danger'>The privileges will be updated for all editable records in the selection. The privilege form is empty and does not reflect the selected records current privileges! Privileges are reset and replaced by the new one.</span><br/><br/>Clicking on <strong>Merge selected</strong> will add (checked with <strong>+</strong>) or remove (checkbox with <strong>-</strong>) selected privileges.<br/><br/>Clicking on <strong>Update</strong> will remove record privileges and then add (checked with <strong>+</strong>) or remove (checkbox with <strong>-</strong>) selected privileges.",
+      "it": "<span class='text-danger'>I privilegi saranno aggiornati per tutti i record modificabili nella selezione. Il modulo dei privilegi è vuoto e non riflette i privilegi attuali dei record selezionati! I privilegi vengono reimpostati e sostituiti da quelli nuovi.</span><br/><br/>Cliccando su <strong>Unisci selezionati</strong> verranno aggiunti (casella con <strong>+</strong>) o rimossi (casella con <strong>-</strong>) i privilegi selezionati.<br/><br/>Cliccando su <strong>Aggiorna</strong> verranno rimossi i privilegi del record e poi aggiunti (casella con <strong>+</strong>) o rimossi (casella con <strong>-</strong>) i privilegi selezionati."
+    },
+    "qualityLinkDetails": {
+      "en": "Quality report",
+      "it": "Rapporto sulla qualità"
+    },
+    "recordNotFound": {
+      "en": "The record with identifier <strong>{{uuid}}</strong> was not found or is not shared with you.",
+      "it": "Il record con identificatore <strong>{{uuid}}</strong> non è stato trovato o non è condiviso con te."
+    },
+    "rssFeed": {
+      "en": "RSS feed",
+      "it": "Feed RSS"
+    },
+    "saveInCatalogAndPublish-help": {
+      "en": "Create metadata record and make it public.",
+      "it": "Crea un record di metadati e rendilo pubblico."
+    },
+    "saveMapInCatalogActionAndPublish": {
+      "en": "Save as public record",
+      "it": "Salva come record pubblico"
+    },
+    "searchOver": {
+      "en": "Search <strong>{{records}}</strong> data sets, services and maps, ...",
+      "it": "Cerca tra <strong>{{records}}</strong> dataset, servizi e mappe, ..."
+    },
+    "searchPlaces": {
+      "en": "Search for a place",
+      "it": "Cerca un luogo"
+    },
+    "seeDraft": {
+      "en": "This record has a working copy version. Click here to see it.",
+      "it": "Questo record ha una copia di lavoro. Clicca qui per visualizzarla."
+    },
+    "seeNoDraft": {
+      "en": "This record has an approved and published version. Click here to see it.",
+      "it": "Questo record ha una versione approvata e pubblicata. Clicca qui per visualizzarla."
+    },
+    "seriesComposedOf": {
+      "en": "Composed of",
+      "it": "Componenti"
+    },
+    "seriesCoveringPeriod": {
+      "en": "Covering period",
+      "it": "Periodo di copertura"
+    },
+    "submit": {
+      "en": "Submit",
+      "it": "Invia"
+    },
+    "textContent": {
+      "en": "Text to display",
+      "it": "Testo da visualizzare"
+    },
+    "tipDrawText": {
+      "en": "Type some text and drop it on the map",
+      "it": "Digita un testo e posizionalo sulla mappa"
+    },
+    "tmsLinkDetails": {
+      "en": "This dataset is published in the view service (TMS) available at <a href='{{url}}' target='_blank'>{{url}}</a> with identifier <strong>{{layer}}</strong>.",
+      "it": "Questo dataset è pubblicato nel servizio di visualizzazione (TMS) disponibile all'indirizzo <a href='{{url}}' target='_blank'>{{url}}</a> con identificatore <strong>{{layer}}</strong>."
+    },
+    "trySignIn": {
+      "en": "Try <a href=\"{{signInFormAction}}?_csrf={{csrf}}&redirectUrl={{redirectUrlAfterSign}}\">to log in</a> if you have an account.",
+      "it": "Prova <a href=\"{{signInFormAction}}?_csrf={{csrf}}&redirectUrl={{redirectUrlAfterSign}}\">ad accedere</a> se hai un account."
+    },
+    "userSearchLogo": {
+      "en": "Logo url",
+      "it": "URL del logo"
+    },
+    "userSearchTblCreator": {
+      "en": "Creator",
+      "it": "Autore"
+    },
+    "versionDetails": {
+      "en": "Powered by GeoNetwork <span class='gn-version'>{{platform}} {{version}}.{{subversion}}</span>",
+      "it": "Realizzato con GeoNetwork <span class='gn-version'>{{platform}} {{version}}.{{subversion}}</span>"
+    },
+    "versionIdentifier": {
+      "en": "Version identifier",
+      "it": "Identificatore della versione"
+    },
+    "viewLayerInExternalViewer": {
+      "en": "View layer in external viewer",
+      "it": "Visualizza lo strato in un visualizzatore esterno"
+    },
+    "webserviceLinkonlinesrc": {
+      "en": "Open service",
+      "it": "Apri il servizio"
+    },
+    "wpsProcesslist": {
+      "en": "Processing services",
+      "it": "Servizi di elaborazione"
+    },
+    "wpsProcessrecent": {
+      "en": "Recent services",
+      "it": "Servizi recenti"
+    },
+    "wpsProcessurl": {
+      "en": "By URL",
+      "it": "Da URL"
+    }
+  },
+  "v4": {
+    "CatalogTimezone": {
+      "en": "Server timezone",
+      "it": "Fuso orario del server"
+    },
+    "CatalogUiTimezone": {
+      "en": "Recommended timezone",
+      "it": "Fuso orario consigliato"
+    },
+    "IndexReadOnlyHealthCheck": {
+      "en": "Index is in readonly mode",
+      "it": "L'indice è in modalità sola lettura"
+    },
+    "NoTimezone": {
+      "en": "No timezone",
+      "it": "Nessun fuso orario"
+    },
+    "YourTimezone": {
+      "en": "Your timezone",
+      "it": "Il tuo fuso orario"
+    },
+    "accessAndUseConstraints": {
+      "en": "Access and use constraints",
+      "it": "Vincoli di accesso e d'uso"
+    },
+    "accessManager": {
+      "en": "Access rights",
+      "it": "Diritti di accesso"
+    },
+    "addHarvesterFromClipboard": {
+      "en": "Paste harvester config",
+      "it": "Incolla la configurazione dell'harvester"
+    },
+    "addThoseCategories-help": {
+      "en": "Add (checked with +) or remove (checkbox with -) selected categories.",
+      "it": "Aggiungi (casella con +) o rimuovi (casella con -) le categorie selezionate."
+    },
+    "addThoseOperations-help": {
+      "en": "Append (checked with +) or remove (checkbox with -) selected privileges.",
+      "it": "Aggiungi (casella con +) o rimuovi (casella con -) i privilegi selezionati."
+    },
+    "addXpathCondition": {
+      "en": "an optional condition",
+      "it": "una condizione facoltativa"
+    },
+    "allValuesExcept": {
+      "en": "All values except",
+      "it": "Tutti i valori tranne"
+    },
+    "alternateTitle": {
+      "en": "Also named: ",
+      "it": "Noto anche come: "
+    },
+    "animationInterval": {
+      "en": "Animation interval: ",
+      "it": "Intervallo dell'animazione: "
+    },
+    "anyFieldTitle": {
+      "en": "Search. Type in to get suggestions. Use \" to search for phrases and exact match eg. \"reference grid\". Use q() for advanced querying eg. q(-cl_status_text:obsolete)",
+      "it": "Cerca. Digita per ottenere suggerimenti. Usa \" per cercare frasi e corrispondenze esatte, es. \"reference grid\". Usa q() per query avanzate, es. q(-cl_status_text:obsolete)"
+    },
+    "associatedTo": {
+      "en": "Associated ",
+      "it": "Associato "
+    },
+    "associatedUuid": {
+      "en": "Associated to metadata UUID",
+      "it": "Associato all'UUID del metadato"
+    },
+    "associationType": {
+      "en": "Association type",
+      "it": "Tipo di associazione"
+    },
+    "atom.content": {
+      "en": "Content",
+      "it": "Contenuto"
+    },
+    "atom.describedby": {
+      "en": "Described by",
+      "it": "Descritto da"
+    },
+    "atom.header": {
+      "en": "Atom feeds",
+      "it": "Feed Atom"
+    },
+    "atom.noresults": {
+      "en": "No atom feed available",
+      "it": "Nessun feed Atom disponibile"
+    },
+    "atom.rights": {
+      "en": "Rights",
+      "it": "Diritti"
+    },
+    "atom.updated": {
+      "en": "Updated",
+      "it": "Aggiornato"
+    },
+    "availableInServices-availableInViewService": {
+      "en": "View service",
+      "it": "Servizio di visualizzazione"
+    },
+    "batchEdits": {
+      "en": "Form editing",
+      "it": "Modifica tramite modulo"
+    },
+    "brothersAndSisters": {
+      "en": "Siblings",
+      "it": "Record correlati"
+    },
+    "cat": {
+      "en": "Category",
+      "it": "Categoria"
+    },
+    "chooseACatalogRecord": {
+      "en": "Choose a catalog record",
+      "it": "Scegli un record del catalogo"
+    },
+    "chooseASelection": {
+      "en": "Choose a selection",
+      "it": "Scegli una selezione"
+    },
+    "chooseAlinkStatus": {
+      "en": "Link status",
+      "it": "Stato del collegamento"
+    },
+    "chooseArequestStatus": {
+      "en": "Request status",
+      "it": "Stato della richiesta"
+    },
+    "chooseFileToUpload": {
+      "en": "Choose or drop a file here",
+      "it": "Scegli o trascina qui un file"
+    },
+    "chooseMetadataGroupOwner": {
+      "en": "Metadata group owner",
+      "it": "Gruppo proprietario dei metadati"
+    },
+    "chooseOptionsToCustomize": {
+      "en": "Choose an option to customize",
+      "it": "Scegli un'opzione da personalizzare"
+    },
+    "cite.dataset": {
+      "en": "Cite dataset",
+      "it": "Cita il dataset"
+    },
+    "cite.format.bibtex.help": {
+      "en": "A BibTeX database file is formed by a list of entries, with each entry corresponding to a bibliographical item.",
+      "it": "Un file di database BibTeX è costituito da un elenco di voci, ognuna corrispondente a un elemento bibliografico."
+    },
+    "cite.format.ris.help": {
+      "en": "Tag format developed by Research Information Systems.",
+      "it": "Formato a tag sviluppato da Research Information Systems."
+    },
+    "clearCheckboxFormChanges": {
+      "en": "Clear modified checkbox state. Checkboxes with '-' means that those values will be removed from the selection.",
+      "it": "Ripristina lo stato delle caselle di controllo modificate. Le caselle con '-' indicano che quei valori verranno rimossi dalla selezione."
+    },
+    "clearValidationStatus": {
+      "en": "Clear validation status",
+      "it": "Cancella lo stato di validazione"
+    },
+    "commonProtocols": {
+      "en": "General protocols:",
+      "it": "Protocolli generali:"
+    },
+    "condition": {
+      "en": "Condition",
+      "it": "Condizione"
+    },
+    "copyHarvesterConfig": {
+      "en": "Copy harvester config",
+      "it": "Copia la configurazione dell'harvester"
+    },
+    "copyListOfUuids": {
+      "en": "Copy list of UUIDs",
+      "it": "Copia l'elenco degli UUID"
+    },
+    "copyToClipboard": {
+      "en": "Copy to clipboard.",
+      "it": "Copia negli appunti."
+    },
+    "copyUrlToClipboard": {
+      "en": "Copy URL to clipboard.",
+      "it": "Copia l'URL negli appunti."
+    },
+    "createCollectionFromSelectionAs": {
+      "en": "Create collection from selection as",
+      "it": "Crea una collezione dalla selezione come"
+    },
+    "csw-sortByHelp": {
+      "en": "Define sort option for GetRecords query. This can solve issue for large sets where some records may change on the remote node during harvesting and returned in different pages. Sorting by 'identifier:A' means by UUID with alphabetical order. Any CSW queryables can be used in combination with A or D for setting the ordering.",
+      "it": "Definisce l'opzione di ordinamento per la query GetRecords. Può risolvere problemi con insiemi di grandi dimensioni, in cui alcuni record possono cambiare sul nodo remoto durante l'harvesting ed essere restituiti in pagine diverse. Ordinare per 'identifier:A' significa ordinare per UUID in ordine alfabetico. Qualsiasi campo interrogabile (queryable) CSW può essere usato in combinazione con A o D per impostare l'ordinamento."
+    },
+    "dataPreview": {
+      "en": "Discover data",
+      "it": "Esplora i dati"
+    },
+    "dateTypeForStatus": {
+      "en": "Date type",
+      "it": "Tipo di data"
+    },
+    "dateValueForStatus": {
+      "en": "Date",
+      "it": "Data"
+    },
+    "day(s)": {
+      "en": "day(s)",
+      "it": "giorno/i"
+    },
+    "deleteRecordConfirm": {
+      "en": "Do you really want to remove '{{resourceTitle}}'?",
+      "it": "Eliminare davvero '{{resourceTitle}}'?"
+    },
+    "dropIndexAndRebuild": {
+      "en": "Delete index and reindex",
+      "it": "Elimina l'indice e reindicizza"
+    },
+    "e101": {
+      "en": "Editor board selection [e101]",
+      "it": "Selezione dell'Editor [e101]"
+    },
+    "exactMatch": {
+      "en": "Exact match",
+      "it": "Corrispondenza esatta"
+    },
+    "exactMatch-help": {
+      "en": "Exact match means that '\"' are added to the search terms.",
+      "it": "Corrispondenza esatta significa che ai termini di ricerca vengono aggiunte le '\"'."
+    },
+    "extentDescription": {
+      "en": "Extent description",
+      "it": "Descrizione dell'estensione"
+    },
+    "extentIdentifier": {
+      "en": "Extent identifier",
+      "it": "Identificatore dell'estensione"
+    },
+    "facet-availableInServices": {
+      "en": "Available in",
+      "it": "Disponibile in"
+    },
+    "facet-cat": {
+      "en": "Category",
+      "it": "Categoria"
+    },
+    "facet-cl_spatialRepresentationType": {
+      "en": "Spatial representation type",
+      "it": "Tipo di rappresentazione spaziale"
+    },
+    "facet-dateStamp": {
+      "en": "Record update",
+      "it": "Aggiornamento del record"
+    },
+    "facet-geometry": {
+      "en": "Spatial filter",
+      "it": "Filtro spaziale"
+    },
+    "facet-groupOwner": {
+      "en": "Record groups",
+      "it": "Gruppi del record"
+    },
+    "facet-indexingErrorMsg": {
+      "en": "Indexing errors",
+      "it": "Errori di indicizzazione"
+    },
+    "facet-indexingErrorMsg.type": {
+      "en": "Index status",
+      "it": "Stato dell'indicizzazione"
+    },
+    "facet-indexingErrorType": {
+      "en": "Error types",
+      "it": "Tipi di errore"
+    },
+    "facet-indexingWarningMsg": {
+      "en": "Indexing warnings",
+      "it": "Avvisi di indicizzazione"
+    },
+    "facet-isHarvested": {
+      "en": "Harvested",
+      "it": "Harvesting"
+    },
+    "facet-isPublishedToAll": {
+      "en": "Access",
+      "it": "Accesso"
+    },
+    "facet-isTemplate": {
+      "en": "Record types",
+      "it": "Tipi di record"
+    },
+    "facet-linkUrl": {
+      "en": "Url",
+      "it": "URL"
+    },
+    "facet-recordOwner": {
+      "en": "Record authors",
+      "it": "Autori del record"
+    },
+    "facet-resolutionScaleDenominator": {
+      "en": "Scales",
+      "it": "Scale"
+    },
+    "facet-sourceCatalogue": {
+      "en": "Catalogues",
+      "it": "Cataloghi"
+    },
+    "facet-th_gemet_tree": {
+      "en": "Environmental tags",
+      "it": "Parole chiave ambientali"
+    },
+    "facet-th_httpinspireeceuropaeumetadatacodelistPriorityDataset-PriorityDataset_tree": {
+      "en": "INSPIRE Priority data set",
+      "it": "Dataset prioritari INSPIRE"
+    },
+    "facet-valid_inspire": {
+      "en": "INSPIRE validation status",
+      "it": "Stato di validazione INSPIRE"
+    },
+    "facetIncludeFilter": {
+      "en": "Filter values. Regular expression can be used using '/Land.*/'",
+      "it": "Filtra i valori. È possibile usare un'espressione regolare, es. '/Land.*/'"
+    },
+    "facets.temporalRange.help": {
+      "en": "Drag out a brush to select a data range or click on a bar on the lower chart. Click out the selected range to unset. Click the filter button to search.\n\nBlue series: current search, Grey series: all records.",
+      "it": "Trascina per selezionare un intervallo di date oppure fai clic su una barra del grafico inferiore. Fai clic fuori dall'intervallo selezionato per annullarlo. Fai clic sul pulsante del filtro per cercare.\n\nSerie blu: ricerca corrente, serie grigia: tutti i record."
+    },
+    "facets.temporalRange.seriesLegend": {
+      "en": "Blue series: current search, Grey series: all records",
+      "it": "Serie blu: ricerca corrente, serie grigia: tutti i record"
+    },
+    "featuresInMapExtent": {
+      "en": "Features in current map extent only",
+      "it": "Solo le entità nell'estensione corrente della mappa"
+    },
+    "filterHelp": {
+      "en": "Please click on one of the buttons below to activate the filter",
+      "it": "Cliccare su uno dei pulsanti sottostanti per attivare il filtro"
+    },
+    "filterWithValue": {
+      "en": "Filter with this value",
+      "it": "Filtra con questo valore"
+    },
+    "filteringAndProcessing": {
+      "en": "Filtering and processing response",
+      "it": "Filtraggio ed elaborazione della risposta"
+    },
+    "focusOn": {
+      "en": "Focus on ",
+      "it": "Filtra per "
+    },
+    "focusOnFrom": {
+      "en": "Focus on resources from ",
+      "it": "Filtra le risorse di "
+    },
+    "forMoreInformationContact": {
+      "en": "For more information contact ",
+      "it": "Per maggiori informazioni contattare "
+    },
+    "forceALanguage": {
+      "en": "in language:",
+      "it": "nella lingua:"
+    },
+    "gnbbox": {
+      "en": "Geographical area",
+      "it": "Area geografica"
+    },
+    "harvesterConfigIsNotJson": {
+      "en": "The harvester config must be a JSON configuration.",
+      "it": "La configurazione dell'harvester deve essere una configurazione JSON."
+    },
+    "harvesterConfigIsNotValid": {
+      "en": "The harvester config does not look to be a valid configuration.",
+      "it": "La configurazione dell'harvester non sembra essere una configurazione valida."
+    },
+    "heatmapAvailableForPointOnly": {
+      "en": "Heatmap only supported for point layer.",
+      "it": "La heatmap è supportata solo per strati di punti."
+    },
+    "hour(s)": {
+      "en": "hour(s)",
+      "it": "ora/e"
+    },
+    "httpStatus--200": {
+      "en": "Invalid status",
+      "it": "Stato non valido"
+    },
+    "httpStatus-200": {
+      "en": "200: Valid status",
+      "it": "200: Stato valido"
+    },
+    "httpStatus-401": {
+      "en": "401: Not authorized",
+      "it": "401: Non autorizzato"
+    },
+    "httpStatus-404": {
+      "en": "404: Not found",
+      "it": "404: Non trovato"
+    },
+    "httpStatus-500": {
+      "en": "500: Error",
+      "it": "500: Errore"
+    },
+    "indexInEsDone": {
+      "en": "The indexing operation was successful",
+      "it": "L'operazione di indicizzazione è stata completata con successo"
+    },
+    "indexInEsDoneError": {
+      "en": "There is an error with the index. See the logs for details",
+      "it": "Si è verificato un errore con l'indice. Consultare i log per i dettagli"
+    },
+    "indexNotAvailable": {
+      "en": "No search service available currently!",
+      "it": "Nessun servizio di ricerca attualmente disponibile!"
+    },
+    "indexRecordsWithErrors": {
+      "en": "Index records with errors / warnings",
+      "it": "Indicizza i record con errori / avvisi"
+    },
+    "indexStatusSynchronized": {
+      "en": "Records in index/db = <strong>{{indexStatus['index.count']}}/{{indexStatus['db.count']}}</strong>",
+      "it": "Record nell'indice/db = <strong>{{indexStatus['index.count']}}/{{indexStatus['db.count']}}</strong>"
+    },
+    "indexStatusSynchronized-error": {
+      "en": "When number of records is not equal in the database and in the index, check first that the catalogue point to the correct index. If yes, try to reindex the catalogue from admin > tools. If there is still a difference, check for indexing errors in the log file and fix the metadata record using the XML view.",
+      "it": "Quando il numero di record nel database e nell'indice non coincide, verificare prima che il catalogo punti all'indice corretto. In tal caso, provare a reindicizzare il catalogo da amministrazione > strumenti. Se la differenza persiste, cercare gli errori di indicizzazione nel file di log e correggere il record di metadati usando la vista XML."
+    },
+    "indexingErrorMessages": {
+      "en": "{{count}} indexing warnings and/or errors",
+      "it": "{{count}} avvisi e/o errori di indicizzazione"
+    },
+    "indexingErrorMsg.type-error": {
+      "en": "Error",
+      "it": "Errore"
+    },
+    "indexingErrorMsg.type-warning": {
+      "en": "Warning",
+      "it": "Avviso"
+    },
+    "initiativeType": {
+      "en": "Initiative type",
+      "it": "Tipo di iniziativa"
+    },
+    "inspireApiQuotaCurrentValue": {
+      "en": "JRC INSPIRE validator API usage information",
+      "it": "Informazioni sull'utilizzo dell'API del validatore INSPIRE del JRC"
+    },
+    "inspireApiQuotaRemaining": {
+      "en": "Remaining:",
+      "it": "Rimanenti:"
+    },
+    "inspireApiQuotaValidation": {
+      "en": "Number of validation:",
+      "it": "Numero di validazioni:"
+    },
+    "inspireValidationUsingPortalOnlyForPublicRecord": {
+      "en": "INSPIRE validation from a portal is only available for public records (directly accessible using CSW service).",
+      "it": "La validazione INSPIRE da un portale è disponibile solo per i record pubblici (accessibili direttamente tramite il servizio CSW)."
+    },
+    "isHarvested-true": {
+      "en": "Harvested",
+      "it": "Da harvesting"
+    },
+    "isPublishedToAll-false": {
+      "en": "Restricted records",
+      "it": "Record ad accesso limitato"
+    },
+    "isPublishedToAll-true": {
+      "en": "Public records",
+      "it": "Record pubblici"
+    },
+    "isReplacedBy": {
+      "en": "Replaced by",
+      "it": "Sostituito da"
+    },
+    "keywordAnchorLink": {
+      "en": "More information about ",
+      "it": "Maggiori informazioni su "
+    },
+    "language.add": {
+      "en": "Add other languages",
+      "it": "Aggiungi altre lingue"
+    },
+    "language.added": {
+      "en": "Language added.",
+      "it": "Lingua aggiunta."
+    },
+    "language.added.error": {
+      "en": "Error while adding language.",
+      "it": "Errore durante l'aggiunta della lingua."
+    },
+    "language.removal.error": {
+      "en": "Error while removing language.",
+      "it": "Errore durante la rimozione della lingua."
+    },
+    "language.remove": {
+      "en": "Remove language",
+      "it": "Rimuovi lingua"
+    },
+    "language.removed": {
+      "en": "Language removed.",
+      "it": "Lingua rimossa."
+    },
+    "languages.manage": {
+      "en": "Registered languages in database",
+      "it": "Lingue registrate nel database"
+    },
+    "languages.manage.help": {
+      "en": "Language stored in database are used to store translations for database entity like group names, portal titles, ... Limiting the list of languages to the minimum simplify admin console entry forms.",
+      "it": "Le lingue memorizzate nel database sono usate per salvare le traduzioni delle entità del database, come nomi dei gruppi, titoli dei portali, ... Limitare l'elenco delle lingue al minimo indispensabile semplifica i moduli della console di amministrazione."
+    },
+    "languagesAndTranslations.manage": {
+      "en": "Languages & translations",
+      "it": "Lingue e traduzioni"
+    },
+    "lastCreatedRecords": {
+      "en": "Last created records",
+      "it": "Ultimi record creati"
+    },
+    "layerName": {
+      "en": "Layer name",
+      "it": "Nome dello strato"
+    },
+    "layerNameTooltip": {
+      "en": "A layer name from the GetCapabilities document",
+      "it": "Un nome di strato presente nel documento GetCapabilities"
+    },
+    "layerParameter": {
+      "en": "Settings",
+      "it": "Impostazioni"
+    },
+    "linkChecker-excludeHarvestedMetadata": {
+      "en": "Exclude harvested metadata",
+      "it": "Escludi i metadati raccolti tramite harvesting"
+    },
+    "linkChecker-search": {
+      "en": "Search",
+      "it": "Ricerca"
+    },
+    "linkStatus": {
+      "en": "Link status",
+      "it": "Stato del collegamento"
+    },
+    "linkUrl": {
+      "en": "Link url",
+      "it": "URL del collegamento"
+    },
+    "loadMoreResults": {
+      "en": "load more results...",
+      "it": "carica altri risultati..."
+    },
+    "maintenanceNote": {
+      "en": "Maintenance note",
+      "it": "Nota di manutenzione"
+    },
+    "mdAddress": {
+      "en": "Address",
+      "it": "Indirizzo"
+    },
+    "mdOrganization": {
+      "en": "Organization",
+      "it": "Organizzazione"
+    },
+    "mdPhone": {
+      "en": "Phone",
+      "it": "Telefono"
+    },
+    "mdWebsite": {
+      "en": "Website",
+      "it": "Sito web"
+    },
+    "measureDate": {
+      "en": "Date",
+      "it": "Data"
+    },
+    "measureDescription": {
+      "en": "Description",
+      "it": "Descrizione"
+    },
+    "measureName": {
+      "en": "Measure",
+      "it": "Misura"
+    },
+    "measureType": {
+      "en": "Type",
+      "it": "Tipo"
+    },
+    "measureValue": {
+      "en": "Value",
+      "it": "Valore"
+    },
+    "memberOf": {
+      "en": "Member of:",
+      "it": "Fa parte di:"
+    },
+    "metadata/link": {
+      "en": "Link analysis",
+      "it": "Analisi dei collegamenti"
+    },
+    "metadata/link/excludedUrlPattern": {
+      "en": "Exclude URL from link analysis",
+      "it": "Escludi URL dall'analisi dei collegamenti"
+    },
+    "metadata/link/excludedUrlPattern-help": {
+      "en": "eg. (https://resources.domain.org/datasets/.*|https://uri.domain.org/.*)",
+      "it": "es. (https://resources.domain.org/datasets/.*|https://uri.domain.org/.*)"
+    },
+    "metadataRecords": {
+      "en": "Metadata records",
+      "it": "Record di metadati"
+    },
+    "minute(s)": {
+      "en": "minute(s)",
+      "it": "minuto/i"
+    },
+    "month(s)": {
+      "en": "month(s)",
+      "it": "mese/i"
+    },
+    "moreLikeThis": {
+      "en": "Similar records",
+      "it": "Record simili"
+    },
+    "moreLikeType": {
+      "en": "Similar ",
+      "it": "Altri record di tipo "
+    },
+    "nextUpdateDate": {
+      "en": "Next update",
+      "it": "Prossimo aggiornamento"
+    },
+    "noINSPIRETestTokenAvailable": {
+      "en": "INSPIRE validator returned an empty token. Validation status can't be checked now. Check you configuration and API key or retry later.",
+      "it": "Il validatore INSPIRE ha restituito un token vuoto. Non è possibile verificare ora lo stato della validazione. Controllare la configurazione e la chiave API oppure riprovare più tardi."
+    },
+    "noSearchAndReplaceChangesToApply": {
+      "en": "Define a search value first.",
+      "it": "Definire prima un valore da cercare."
+    },
+    "ogcServiceUrl": {
+      "en": "Service URL",
+      "it": "URL del servizio"
+    },
+    "onTheWeb": {
+      "en": "More online information",
+      "it": "Altre informazioni online"
+    },
+    "openPagebrothersAndSisters": {
+      "en": "Siblings",
+      "it": "Record correlati"
+    },
+    "openPagehassource": {
+      "en": "Is source dataset",
+      "it": "È dataset di origine"
+    },
+    "orUseRemoteRecordUrl": {
+      "en": "Link to a remote record",
+      "it": "Collegamento a un record remoto"
+    },
+    "orderingInstructions": {
+      "en": "Ordering instructions",
+      "it": "Istruzioni per l'ordine"
+    },
+    "origin": {
+      "en": "Origin",
+      "it": "Origine"
+    },
+    "otherKeywords-discipline": {
+      "en": "Discipline",
+      "it": "Disciplina"
+    },
+    "otherKeywords-place": {
+      "en": "Place",
+      "it": "Luogo"
+    },
+    "otherKeywords-stratum": {
+      "en": "Stratum",
+      "it": "Strato"
+    },
+    "otherKeywords-temporal": {
+      "en": "Temporal",
+      "it": "Temporale"
+    },
+    "overviewDescription": {
+      "en": "Overview description",
+      "it": "Descrizione della panoramica"
+    },
+    "overviewUrl": {
+      "en": "Overview URL",
+      "it": "URL della panoramica"
+    },
+    "pageApiLink": {
+      "en": "Page API link",
+      "it": "Collegamento API della pagina"
+    },
+    "pageContent": {
+      "en": "Page content",
+      "it": "Contenuto della pagina"
+    },
+    "pageContentFile": {
+      "en": "Page content file",
+      "it": "File del contenuto della pagina"
+    },
+    "pageIcon": {
+      "en": "Page icon",
+      "it": "Icona della pagina"
+    },
+    "pageIcon-help": {
+      "en": "Optionally, define a <a target='_blank' href='https://fontawesome.com/v4/icons/'>font-awesome icon</a>. Example: 'fa-wrench'.",
+      "it": "Facoltativamente, definisci un'<a target='_blank' href='https://fontawesome.com/v4/icons/'>icona font-awesome</a>. Esempio: 'fa-wrench'."
+    },
+    "pageId": {
+      "en": "Page identifier",
+      "it": "Identificativo della pagina"
+    },
+    "pageLabel": {
+      "en": "Page label",
+      "it": "Etichetta della pagina"
+    },
+    "pageLink": {
+      "en": "Link",
+      "it": "Collegamento"
+    },
+    "pageLink-help": {
+      "en": "URL can contain the following variables between '{' and '}': <ul><li><strong>uuid</strong> for the current metadata uuid</li><li><strong>id</strong> for the current metadata id</li></ul>",
+      "it": "L'URL può contenere le seguenti variabili tra '{' e '}': <ul><li><strong>uuid</strong> per l'uuid del metadato corrente</li><li><strong>id</strong> per l'id del metadato corrente</li></ul>"
+    },
+    "pagePopupBlocked": {
+      "en": "The window could not be opened. Allow popups for this site and try again.",
+      "it": "Impossibile aprire la finestra. Consentire i popup per questo sito e riprovare."
+    },
+    "pageSection": {
+      "en": "Page section",
+      "it": "Sezione della pagina"
+    },
+    "pageTarget": {
+      "en": "Window target",
+      "it": "Finestra di destinazione"
+    },
+    "pageTarget-help": {
+      "en": "Leave empty to open a new tab or window, except relative links in submenus, which open in the current page. With popup dimensions set, an empty target opens a new popup each time. Use _blank to always open a new tab or window, _self to use the current page, or a name (for example validator) to reuse the same window.",
+      "it": "Lasciare vuoto per aprire una nuova scheda o finestra, tranne per i collegamenti relativi nei sottomenu, che si aprono nella pagina corrente. Se sono impostate le dimensioni del popup, una destinazione vuota apre ogni volta un nuovo popup. Usare _blank per aprire sempre una nuova scheda o finestra, _self per usare la pagina corrente, oppure un nome (ad esempio validator) per riutilizzare la stessa finestra."
+    },
+    "pageVisibility-showOnApproved": {
+      "en": "Show on approved copies (workflow enabled)",
+      "it": "Mostra sulle copie approvate (flusso di lavoro abilitato)"
+    },
+    "pageVisibility-showOnNonApproved": {
+      "en": "Show on non-approved records (workflow enabled)",
+      "it": "Mostra sui record non approvati (flusso di lavoro abilitato)"
+    },
+    "pageVisibility-showWhenWorkflowDisabled": {
+      "en": "Show when workflow is disabled",
+      "it": "Mostra quando il flusso di lavoro è disabilitato"
+    },
+    "pageWindowHeight": {
+      "en": "Popup height (pixels)",
+      "it": "Altezza del popup (pixel)"
+    },
+    "pageWindowSize-help": {
+      "en": "Set a positive width or height to request a popup instead of a tab. Use _blank or a named target. Leave both empty for normal links. The browser may adjust the size or block popups.",
+      "it": "Impostare una larghezza o un'altezza positiva per richiedere un popup invece di una scheda. Usare _blank o una destinazione con nome. Lasciare entrambi vuoti per i collegamenti normali. Il browser può modificare le dimensioni o bloccare i popup."
+    },
+    "pageWindowWidth": {
+      "en": "Popup width (pixels)",
+      "it": "Larghezza del popup (pixel)"
+    },
+    "pdfReportTocTitle": {
+      "en": "Contents",
+      "it": "Indice"
+    },
+    "portals": {
+      "en": "Change Portals",
+      "it": "Cambia portale"
+    },
+    "preferredOptions": {
+      "en": "Preferred options",
+      "it": "Opzioni preferite"
+    },
+    "previewChangesAsDiff": {
+      "en": "Diff",
+      "it": "Differenze"
+    },
+    "previewChangesAsHtml": {
+      "en": "HTML Preview",
+      "it": "Anteprima HTML"
+    },
+    "previewChangesAsXml": {
+      "en": "XML Preview",
+      "it": "Anteprima XML"
+    },
+    "privilegesNeededForPublicationRecordGroupOnly-false": {
+      "en": "To publish a record, you need to be administrator or reviewer of record group or reviewer of a group with editing rights.",
+      "it": "Per pubblicare un record è necessario essere amministratore o revisore del gruppo del record, oppure revisore di un gruppo con diritti di modifica."
+    },
+    "privilegesNeededForPublicationRecordGroupOnly-true": {
+      "en": "To publish a record, you need to be administrator or reviewer of record group",
+      "it": "Per pubblicare un record è necessario essere amministratore o revisore del gruppo del record"
+    },
+    "processPreview": {
+      "en": "Process preview",
+      "it": "Anteprima del processo"
+    },
+    "processSteps": {
+      "en": "Process steps",
+      "it": "Fasi del processo"
+    },
+    "qualityMeasures": {
+      "en": "Quality",
+      "it": "Qualità"
+    },
+    "range-relation-contains": {
+      "en": "Contains",
+      "it": "Contiene"
+    },
+    "range-relation-intersects": {
+      "en": "Intersects",
+      "it": "Interseca"
+    },
+    "readMore": {
+      "en": "See more...",
+      "it": "Mostra altro..."
+    },
+    "rebuildIndex": {
+      "en": "Reindex records",
+      "it": "Reindicizza i record"
+    },
+    "rebuildIndexHelp": {
+      "en": "While rebuilding index, search may return incomplete results and the CSW GetRecords operation can be disabled (if you selected the option in the settings). Use this function, when catalog traffic is low. It's recommended to rebuild index manually from here when making changes directly in the database. If you change index mapping (cf. <a href='https://github.com/geonetwork/core-geonetwork/blob/es/web/src/main/webResources/WEB-INF/data/config/index/records.json'>records.json</a>), then you have to click on 'Delete index and reindex'.",
+      "it": "Durante la ricostruzione dell'indice, la ricerca può restituire risultati incompleti e l'operazione CSW GetRecords può essere disabilitata (se l'opzione è stata selezionata nelle impostazioni). Usare questa funzione quando il traffico sul catalogo è basso. Si consiglia di ricostruire manualmente l'indice da qui quando si apportano modifiche direttamente nel database. Se si modifica la mappatura dell'indice (cfr. <a href='https://github.com/geonetwork/core-geonetwork/blob/es/web/src/main/webResources/WEB-INF/data/config/index/records.json'>records.json</a>), è necessario fare clic su 'Elimina l'indice e reindicizza'."
+    },
+    "recordCreationOptions": {
+      "en": "Record creation options",
+      "it": "Opzioni di creazione dei record"
+    },
+    "recordFormatDownload": {
+      "en": "Download as ",
+      "it": "Scarica come "
+    },
+    "recordFormats": {
+      "en": "Distribution formats:",
+      "it": "Formati di distribuzione:"
+    },
+    "regexpFlags": {
+      "en": "Regular expression flags (depends on the database used)",
+      "it": "Flag delle espressioni regolari (dipendono dal database utilizzato)"
+    },
+    "regexpFlags-c": {
+      "en": "disables case insensitive matching",
+      "it": "disabilita la corrispondenza senza distinzione tra maiuscole e minuscole"
+    },
+    "regexpFlags-i": {
+      "en": "enables case insensitive matching",
+      "it": "abilita la corrispondenza senza distinzione tra maiuscole e minuscole"
+    },
+    "regexpFlags-m": {
+      "en": "enables multiline mode",
+      "it": "abilita la modalità multiriga"
+    },
+    "regexpFlags-n": {
+      "en": "allows the period to match the newline character",
+      "it": "consente al punto di corrispondere al carattere di nuova riga"
+    },
+    "remoteRecord": {
+      "en": "Record from external catalog",
+      "it": "Record da catalogo esterno"
+    },
+    "remoteRecordPropertiesError": {
+      "en": "Failed to extract title and UUID for remote record. Check the target document.",
+      "it": "Impossibile estrarre titolo e UUID del record remoto. Verificare il documento di destinazione."
+    },
+    "remoteRecordUrl-help": {
+      "en": "Remote record can be linked to record in this catalog by pointing to an URL of the remote record. If the remote record is in a GeoNetwork catalog, the landing page of the record is recommended (eg. https://catalog/geonetwork/srv/api/records/{uuid}). For GeoNode, the HTML page can work. For others, XML document can be used (eg. API call or CSW GetRecordById request).",
+      "it": "Un record remoto può essere collegato a un record di questo catalogo indicando un URL del record remoto. Se il record remoto si trova in un catalogo GeoNetwork, si consiglia di usare la pagina di dettaglio del record (es. https://catalog/geonetwork/srv/api/records/{uuid}). Per GeoNode può funzionare la pagina HTML. Negli altri casi si può usare un documento XML (es. una chiamata API o una richiesta CSW GetRecordById)."
+    },
+    "remoteRecordUrlReturnedError": {
+      "en": "Failed to access URL: ",
+      "it": "Impossibile accedere all'URL: "
+    },
+    "replaceByThoseCategories-help": {
+      "en": "Remove record categories and then add (checked with +) or remove (checkbox with -) selected categories.",
+      "it": "Rimuovi le categorie del record e poi aggiungi (casella con +) o rimuovi (casella con -) le categorie selezionate."
+    },
+    "replaceByThoseOperations-help": {
+      "en": "Remove record privileges and then add (checked with +) or remove (checkbox with -) selected privileges.",
+      "it": "Rimuovi i privilegi del record e poi aggiungi (casella con +) o rimuovi (casella con -) i privilegi selezionati."
+    },
+    "requestStatus": {
+      "en": "Request status",
+      "it": "Stato della richiesta"
+    },
+    "resourceEdition": {
+      "en": "Edition",
+      "it": "Edizione"
+    },
+    "resourceEvents": {
+      "en": "Resource events",
+      "it": "Eventi della risorsa"
+    },
+    "resourceTemporalDateRange": {
+      "en": "Resource temporal coverage",
+      "it": "Estensione temporale della risorsa"
+    },
+    "resourceVerticalRange": {
+      "en": "Vertical extent",
+      "it": "Estensione verticale"
+    },
+    "restApiUrl": {
+      "en": "REST API URL",
+      "it": "URL dell'API REST"
+    },
+    "s101": {
+      "en": "Search app selection [s101]",
+      "it": "Selezione dell'applicazione di ricerca [s101]"
+    },
+    "scaleLineTool": {
+      "en": "Map scale",
+      "it": "Scala della mappa"
+    },
+    "searchAllLanguages-help": {
+      "en": "Define which language is giving priorities to some records.",
+      "it": "Definisce quale lingua dà priorità ad alcuni record."
+    },
+    "searchAndReplaceEditsHelp": {
+      "en": "Use the database to run a search and replace operation.",
+      "it": "Usa il database per eseguire un'operazione di ricerca e sostituzione."
+    },
+    "searchBadRequest": {
+      "en": "Query returned an error. Check the console for details.",
+      "it": "La query ha restituito un errore. Consultare la console per i dettagli."
+    },
+    "searchInAllLanguages": {
+      "en": "in all languages",
+      "it": "in tutte le lingue"
+    },
+    "searchInDetectedLanguage": {
+      "en": "in detected language",
+      "it": "nella lingua rilevata"
+    },
+    "searchInUILanguage": {
+      "en": "in UI language",
+      "it": "nella lingua dell'interfaccia"
+    },
+    "searchInvalidResponse": {
+      "en": "Query returned an invalid response. Check the console for details.",
+      "it": "La query ha restituito una risposta non valida. Consultare la console per i dettagli."
+    },
+    "searchReplacement": {
+      "en": "Replacement",
+      "it": "Sostituzione"
+    },
+    "searchWithLang": {
+      "en": "Languages",
+      "it": "Lingue"
+    },
+    "second(s)": {
+      "en": "second(s)",
+      "it": "secondo/i"
+    },
+    "selectDOIResource": {
+      "en": "Search for a DOI",
+      "it": "Cerca un DOI"
+    },
+    "setAndReplaceOperations": {
+      "en": "Replace operations",
+      "it": "Sostituisci operazioni"
+    },
+    "setServiceConnectPoint": {
+      "en": "Add service connect point",
+      "it": "Aggiungi punto di connessione del servizio"
+    },
+    "siblingListToAdd": {
+      "en": "List of record links to add",
+      "it": "Elenco dei collegamenti a record da aggiungere"
+    },
+    "siblingsReverseLinks": {
+      "en": "Other resources (other record links)",
+      "it": "Altre risorse (collegamenti da altri record)"
+    },
+    "sortBy": {
+      "en": "Sort by",
+      "it": "Ordina per"
+    },
+    "sortBy-recordOwner": {
+      "en": "owner",
+      "it": "proprietario"
+    },
+    "sortBy-validDesc": {
+      "en": "validation status",
+      "it": "stato di validazione"
+    },
+    "sourceDescription": {
+      "en": "Source description",
+      "it": "Descrizione della fonte"
+    },
+    "specificationConformance": {
+      "en": "Specification conformance",
+      "it": "Conformità alla specifica"
+    },
+    "staticPageFormat-EMAILLINK": {
+      "en": "Email address link",
+      "it": "Collegamento a indirizzo email"
+    },
+    "staticPageFormat-HTML": {
+      "en": "HTML content displayed embedded in the app",
+      "it": "Contenuto HTML visualizzato all'interno dell'applicazione"
+    },
+    "staticPageFormat-HTMLPAGE": {
+      "en": "HTML content displayed in a new browser tab",
+      "it": "Contenuto HTML visualizzato in una nuova scheda del browser"
+    },
+    "staticPageFormat-LINK": {
+      "en": "Web link",
+      "it": "Collegamento web"
+    },
+    "staticPageFormat-TEXT": {
+      "en": "Plain text content",
+      "it": "Contenuto in testo semplice"
+    },
+    "staticPageStatus-GROUPS": {
+      "en": "Visible to users belonging to the groups",
+      "it": "Visibile agli utenti appartenenti ai gruppi"
+    },
+    "staticPageStatus-GROUPS_AND_ADMIN": {
+      "en": "Visible to users belonging to the groups and to administrators",
+      "it": "Visibile agli utenti appartenenti ai gruppi e agli amministratori"
+    },
+    "staticPageStatus-HIDDEN": {
+      "en": "Visible only to the administrator",
+      "it": "Visibile solo all'amministratore"
+    },
+    "staticPageStatus-PRIVATE": {
+      "en": "Visible to logged users",
+      "it": "Visibile agli utenti autenticati"
+    },
+    "staticPageStatus-PUBLIC": {
+      "en": "Visible to everyone",
+      "it": "Visibile a tutti"
+    },
+    "summary": {
+      "en": "Summary",
+      "it": "Riepilogo"
+    },
+    "supplementalInformation": {
+      "en": "Supplemental Information",
+      "it": "Informazioni supplementari"
+    },
+    "switchPortals": {
+      "en": "Switch to another Portal",
+      "it": "Passa a un altro portale"
+    },
+    "system/inspire/remotevalidation/apikey": {
+      "en": "API key",
+      "it": "Chiave API"
+    },
+    "system/inspire/remotevalidation/apikey-help": {
+      "en": "Users and organisations interested in receiving an API key will need to contact the Validator team by sending an e-mail to JRC-INSPIRE-SUPPORT AT ec.europa.eu and provide the following information: name of the organisation, responsible contact point and intended use of the API key.",
+      "it": "Gli utenti e le organizzazioni interessati a ricevere una chiave API devono contattare il team del Validatore inviando un'e-mail a JRC-INSPIRE-SUPPORT AT ec.europa.eu e fornendo le seguenti informazioni: nome dell'organizzazione, punto di contatto responsabile e uso previsto della chiave API."
+    },
+    "system/inspire/remotevalidation/nodeid": {
+      "en": "Portal identifier to use for the validation",
+      "it": "Identificativo del portale da usare per la validazione"
+    },
+    "system/inspire/remotevalidation/nodeid-help": {
+      "en": "If null, the record is uploaded to the validator, if a node is defined, then the CSW url of this node is used, the validator will make a GetRecordById request to retrieve the record. Only applicable for public records.",
+      "it": "Se nullo, il record viene caricato nel validatore; se è definito un nodo, viene usato l'URL CSW di quel nodo e il validatore effettuerà una richiesta GetRecordById per recuperare il record. Applicabile solo ai record pubblici."
+    },
+    "system/localrating/notificationLevel": {
+      "en": "Rating notification level",
+      "it": "Livello di notifica delle valutazioni"
+    },
+    "system/localrating/notificationLevel-help": {
+      "en": "Define which users to alert in case of rating.",
+      "it": "Definisce quali utenti avvisare in caso di valutazione."
+    },
+    "system/security/password/allowAdminReset": {
+      "en": "Allow password reset by administrator",
+      "it": "Consenti la reimpostazione della password da parte dell'amministratore"
+    },
+    "system/security/password/allowAdminReset-help": {
+      "en": "If a mail server is configured, then users can reset password directly. For security reason, enable this option only if there is no mail server configured.",
+      "it": "Se è configurato un server di posta, gli utenti possono reimpostare la password direttamente. Per motivi di sicurezza, abilitare questa opzione solo se non è configurato alcun server di posta."
+    },
+    "tableOfContents": {
+      "en": "Table of Contents",
+      "it": "Indice"
+    },
+    "testLink": {
+      "en": "Test",
+      "it": "Verifica"
+    },
+    "titleOnly": {
+      "en": "Search in title only",
+      "it": "Cerca solo nel titolo"
+    },
+    "titleOnly-help": {
+      "en": "Search in title only.",
+      "it": "Cerca solo nel titolo."
+    },
+    "toggleOptions": {
+      "en": "Toggle filter options (open or close filter tree)",
+      "it": "Mostra/nascondi le opzioni del filtro (apri o chiudi l'albero dei filtri)"
+    },
+    "top10IndexingErrors": {
+      "en": "Top 10 indexing errors:",
+      "it": "I 10 errori di indicizzazione più frequenti:"
+    },
+    "translation.addFor": {
+      "en": "Add a new translation for",
+      "it": "Aggiungi una nuova traduzione per"
+    },
+    "translation.added": {
+      "en": "Translation added",
+      "it": "Traduzione aggiunta"
+    },
+    "translation.added.error": {
+      "en": "Error while adding translation",
+      "it": "Errore durante l'aggiunta della traduzione"
+    },
+    "translation.json.view": {
+      "en": "JSON mode",
+      "it": "Modalità JSON"
+    },
+    "translation.table.view": {
+      "en": "Table mode",
+      "it": "Modalità tabella"
+    },
+    "translation.value": {
+      "en": "Translation",
+      "it": "Traduzione"
+    },
+    "translationPackCacheClearFailure": {
+      "en": "Error occurred while clearing translation packs cache!",
+      "it": "Si è verificato un errore durante lo svuotamento della cache dei pacchetti di traduzione!"
+    },
+    "translationPackCacheCleared": {
+      "en": "Translation packs cache cleared.",
+      "it": "Cache dei pacchetti di traduzione svuotata."
+    },
+    "translationPackClearCache": {
+      "en": "Clear translation packs cache",
+      "it": "Svuota la cache dei pacchetti di traduzione"
+    },
+    "translationPackClearCache-help": {
+      "en": "Required if you change JSON translation files of the Javascript application in catalog/locale, database translations or schema JSON translations.",
+      "it": "Necessario se si modificano i file di traduzione JSON dell'applicazione Javascript in catalog/locale, le traduzioni nel database o le traduzioni JSON degli schemi."
+    },
+    "translations.manage": {
+      "en": "Manage translations",
+      "it": "Gestisci traduzioni"
+    },
+    "translations.removal.error": {
+      "en": "Error while removing translation",
+      "it": "Errore durante la rimozione della traduzione"
+    },
+    "translations.remove.all": {
+      "en": "Remove all",
+      "it": "Rimuovi tutto"
+    },
+    "translations.remove.for": {
+      "en": "Remove translation for ",
+      "it": "Rimuovi la traduzione per "
+    },
+    "translations.removed": {
+      "en": "Translation removed",
+      "it": "Traduzione rimossa"
+    },
+    "translations.save": {
+      "en": "Save all translations",
+      "it": "Salva tutte le traduzioni"
+    },
+    "translations.synch.all": {
+      "en": "Synchronize with db languages",
+      "it": "Sincronizza con le lingue del database"
+    },
+    "translations.synch.all.help": {
+      "en": "For each db languages, check a key exist and add it if necessary.",
+      "it": "Per ogni lingua del database, verifica che la chiave esista e, se necessario, la aggiunge."
+    },
+    "ui-allowRemoteRecordLink": {
+      "en": "Allow remote record links",
+      "it": "Consenti collegamenti a record remoti"
+    },
+    "ui-autocompleteConfig": {
+      "en": "Autocompletion configuration",
+      "it": "Configurazione del completamento automatico"
+    },
+    "ui-autocompleteConfig-help": {
+      "en": "Configuration must have a query.multi_match.query which will be set on autocompletion.",
+      "it": "La configurazione deve contenere un query.multi_match.query, che verrà valorizzato durante il completamento automatico."
+    },
+    "ui-baseURLDetector": {
+      "en": "Base URL detection",
+      "it": "Rilevamento URL di base"
+    },
+    "ui-collectionTableConfig": {
+      "en": "For series, configure column of datasets table list",
+      "it": "Per le serie, configura le colonne della tabella con l'elenco dei dataset"
+    },
+    "ui-dateFormat": {
+      "en": "Date format",
+      "it": "Formato data"
+    },
+    "ui-dateFormat-help": {
+      "en": "Format of the dates in record default view.",
+      "it": "Formato delle date nella visualizzazione predefinita del record."
+    },
+    "ui-defaultTool": {
+      "en": "Default active tool",
+      "it": "Strumento attivo predefinito"
+    },
+    "ui-defaultToolAfterMapLoad": {
+      "en": "Active tool after map load",
+      "it": "Strumento attivo dopo il caricamento della mappa"
+    },
+    "ui-defaultToolAfterMapLoad-help": {
+      "en": "User can open a map from different location (eg. home page maps, record view, map selector panel, URL). Define which tool panel to open by default after map is loaded. Can be empty to not activate any tool. 'layers' or 'legend' allows to easily view the list of layers in the map.",
+      "it": "L'utente può aprire una mappa da punti diversi (es. mappe della home page, visualizzazione del record, pannello di selezione mappa, URL). Definire quale pannello strumenti aprire per impostazione predefinita dopo il caricamento della mappa. Può essere vuoto per non attivare alcuno strumento. 'layers' o 'legend' permettono di visualizzare facilmente l'elenco degli strati della mappa."
+    },
+    "ui-detectors": {
+      "en": "Detectors",
+      "it": "Rilevatori"
+    },
+    "ui-distributionConfig": {
+      "en": "Links configuration",
+      "it": "Configurazione dei collegamenti"
+    },
+    "ui-distributionConfig-help": {
+      "en": "Configure how to group links.",
+      "it": "Configura come raggruppare i collegamenti."
+    },
+    "ui-exactMatchToggle": {
+      "en": "Display exact match toggle",
+      "it": "Mostra il selettore di corrispondenza esatta"
+    },
+    "ui-facetConfig": {
+      "en": "Facets configuration",
+      "it": "Configurazione delle faccette"
+    },
+    "ui-facetConfig-help": {
+      "en": "This configuration is used to display facets, using either terms aggregations or filters. See <a href=\"https://geonetwork-opensource.org/manuals/4.0.x/en/customizing-application/configuring-faceted-search.html\">the documentation</a> for more information.",
+      "it": "Questa configurazione è usata per mostrare le faccette, tramite aggregazioni di termini (terms) o filtri. Vedere <a href=\"https://geonetwork-opensource.org/manuals/4.0.x/en/customizing-application/configuring-faceted-search.html\">la documentazione</a> per maggiori informazioni."
+    },
+    "ui-full-configuration": {
+      "en": "All default options (reset all current options)",
+      "it": "Tutte le opzioni predefinite (reimposta tutte le opzioni correnti)"
+    },
+    "ui-full-current-configuration": {
+      "en": "All current configuration",
+      "it": "Tutta la configurazione corrente"
+    },
+    "ui-hotkeys": {
+      "en": "Keyword shortcuts",
+      "it": "Scorciatoie da tastiera"
+    },
+    "ui-includePortals": {
+      "en": "User searches / Include portals",
+      "it": "Ricerche utente / Includi portali"
+    },
+    "ui-info": {
+      "en": "List of information tabs",
+      "it": "Elenco delle schede informative"
+    },
+    "ui-info-help": {
+      "en": "Can be of type <i>featuredUserSearches</i>, <i>Comments</i> or <i>search</i>. If search, define title and parameters <pre>{\n    \"type\": \"search\",\n    \"title\": \"lastRecords\",\n    \"active\": true,\n    \"params\": {\n      \"isTemplate\": \"n\",\n      \"sortBy\": \"createDate\",\n      \"sortOrder\": \"desc\",\n      \"from\": 1,\n      \"to\": 12\n    }\n  }</pre>. And define which one is the active panel on page load.",
+      "it": "Può essere di tipo <i>featuredUserSearches</i>, <i>Comments</i> o <i>search</i>. Se di tipo search, definire titolo e parametri <pre>{\n    \"type\": \"search\",\n    \"title\": \"lastRecords\",\n    \"active\": true,\n    \"params\": {\n      \"isTemplate\": \"n\",\n      \"sortBy\": \"createDate\",\n      \"sortOrder\": \"desc\",\n      \"from\": 1,\n      \"to\": 12\n    }\n  }</pre>. Definire inoltre quale pannello è attivo al caricamento della pagina."
+    },
+    "ui-internalThesaurus": {
+      "en": "Internal thesaurus",
+      "it": "Thesaurus interno"
+    },
+    "ui-internalThesaurus-help": {
+      "en": "Keywords to be displayed only for authenticated users. Usually thesaurus used for management purposes only.",
+      "it": "Parole chiave da mostrare solo agli utenti autenticati. Di solito thesaurus usati solo a fini gestionali."
+    },
+    "ui-isVegaEnabled": {
+      "en": "Enable interactive graphics facets (using Vega)",
+      "it": "Abilita grafici interattivi per le faccette (con Vega)"
+    },
+    "ui-langDetector": {
+      "en": "Lang detection",
+      "it": "Rilevamento lingua"
+    },
+    "ui-languageStrategy": {
+      "en": "Language strategy",
+      "it": "Strategia per la lingua"
+    },
+    "ui-languageStrategy-help": {
+      "en": "Language strategy can be: <ul><li>searchInAllLanguages: search using any.* fields (more records are returned)</li><li>searchInDetectedLanguage: restrict the search to the language detected based on user search. If language detection fails, search in all languages.</li><li>searchInThatLanguage: Force a language using searchInThatLanguage:fre (recommended if only one language used)</li><li>searchInUILanguage: search in UI languages eg. full text field is any.langfre if French</li></ul>",
+      "it": "La strategia per la lingua può essere: <ul><li>searchInAllLanguages: ricerca usando i campi any.* (restituisce più record)</li><li>searchInDetectedLanguage: limita la ricerca alla lingua rilevata in base alla ricerca dell'utente. Se il rilevamento della lingua non riesce, ricerca in tutte le lingue.</li><li>searchInThatLanguage: forza una lingua usando searchInThatLanguage:fre (consigliato se si usa una sola lingua)</li><li>searchInUILanguage: ricerca nella lingua dell'interfaccia, es. il campo di testo libero è any.langfre se francese</li></ul>"
+    },
+    "ui-languageWhitelist": {
+      "en": "Language whitelist",
+      "it": "Lingue ammesse"
+    },
+    "ui-languageWhitelist-help": {
+      "en": "Limit language detection to some languages only. If empty, the list of languages in catalogue records is used and if none found, mods.header.languages is used.",
+      "it": "Limita il rilevamento della lingua solo ad alcune lingue. Se vuoto, si usa l'elenco delle lingue presenti nei record del catalogo e, se non ne viene trovata nessuna, si usa mods.header.languages."
+    },
+    "ui-list": {
+      "en": "Record view list",
+      "it": "Elenco della visualizzazione record"
+    },
+    "ui-locationThesaurus": {
+      "en": "Location thesaurus",
+      "it": "Thesaurus dei luoghi"
+    },
+    "ui-locationThesaurus-help": {
+      "en": "Place keywords to be displayed below the map preview",
+      "it": "Parole chiave di luogo da mostrare sotto l'anteprima della mappa"
+    },
+    "ui-moreLikeThisConfig": {
+      "en": "More like this configuration",
+      "it": "Configurazione dei record simili"
+    },
+    "ui-moreLikeThisConfig-help": {
+      "en": "Configuration must have a more_like_this.like which will be set with the record title to search for similar records. (See <a href=\"https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-mlt-query.html\">Elasticsearch API</a>).",
+      "it": "La configurazione deve contenere un more_like_this.like, che verrà valorizzato con il titolo del record per cercare record simili. (Vedere <a href=\"https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-mlt-query.html\">Elasticsearch API</a>)."
+    },
+    "ui-moreLikeThisFilter": {
+      "en": "More like this query filter",
+      "it": "Filtro della query per i record simili"
+    },
+    "ui-moreLikeThisFilter-help": {
+      "en": "Optional filter expression to apply on the more like this query (eg. <pre>-cl_status.key:(obsolete OR historicalArchive OR superseded)</pre> to exclude obsolete records).",
+      "it": "Espressione di filtro facoltativa da applicare alla query dei record simili (es. <pre>-cl_status.key:(obsolete OR historicalArchive OR superseded)</pre> per escludere i record obsoleti)."
+    },
+    "ui-moreLikeThisSameType": {
+      "en": "More like this suggest records of the same type",
+      "it": "\"Record simili\" suggerisce record dello stesso tipo"
+    },
+    "ui-nodeDetector": {
+      "en": "Portal detection",
+      "it": "Rilevamento portale"
+    },
+    "ui-queryBase": {
+      "en": "Base query",
+      "it": "Query di base"
+    },
+    "ui-queryBase-help": {
+      "en": "For a simple full text search on all fields use '${any}'. To give more importance to the title, use '${any} resourceTitleObject.default:(${any})^2'. See <a href=\"https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html\">the documentation</a> for more details. Use '${searchLang}' to set the detected language or '${uiLang}' for the user interface language.",
+      "it": "Per una semplice ricerca a testo libero su tutti i campi usare '${any}'. Per dare più importanza al titolo, usare '${any} resourceTitleObject.default:(${any})^2'. Vedere <a href=\"https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html\">la documentazione</a> per maggiori dettagli. Usare '${searchLang}' per impostare la lingua rilevata o '${uiLang}' per la lingua dell'interfaccia utente."
+    },
+    "ui-queryBaseOptions": {
+      "en": "Search query options",
+      "it": "Opzioni della query di ricerca"
+    },
+    "ui-queryBaseOptions-help": {
+      "en": "Check <a href='https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-top-level-params'>documentation</a> for more details",
+      "it": "Consultare la <a href='https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-top-level-params'>documentazione</a> per maggiori dettagli"
+    },
+    "ui-queryExactMatch": {
+      "en": "Exact match query",
+      "it": "Query di corrispondenza esatta"
+    },
+    "ui-queryTitle": {
+      "en": "Query for title only search",
+      "it": "Query per la ricerca solo sul titolo"
+    },
+    "ui-queryTitleExactMatch": {
+      "en": "Exact match query on title only",
+      "it": "Query di corrispondenza esatta solo sul titolo"
+    },
+    "ui-related": {
+      "en": "Results / Type of related records to search for",
+      "it": "Risultati / Tipo di record correlati da cercare"
+    },
+    "ui-rssFeeds": {
+      "en": "List of RSS feeds",
+      "it": "Elenco dei feed RSS"
+    },
+    "ui-searchOptions": {
+      "en": "Search options",
+      "it": "Opzioni di ricerca"
+    },
+    "ui-serviceDetector": {
+      "en": "Service detection",
+      "it": "Rilevamento servizio"
+    },
+    "ui-showCitation": {
+      "en": "Display citation",
+      "it": "Mostra citazione"
+    },
+    "ui-showCitation-condition": {
+      "en": "Rules to display the citation",
+      "it": "Regole per mostrare la citazione"
+    },
+    "ui-showCitation-condition-help": {
+      "en": "eg. {'documentStandard': ['iso19115-3.2018']}",
+      "it": "es. {'documentStandard': ['iso19115-3.2018']}"
+    },
+    "ui-showMaps": {
+      "en": "Show latest maps in home page",
+      "it": "Mostra le ultime mappe nella pagina iniziale"
+    },
+    "ui-showMosaic": {
+      "en": "Show overview mosaic in home page",
+      "it": "Mostra il mosaico di panoramica nella pagina iniziale"
+    },
+    "ui-showPortalSwitcher": {
+      "en": "Display portal menu in top menu",
+      "it": "Mostra il menu dei portali nel menu superiore"
+    },
+    "ui-showSearch": {
+      "en": "Display search box",
+      "it": "Mostra la casella di ricerca"
+    },
+    "ui-showWelcomeMessage": {
+      "en": "Show welcome message in home page",
+      "it": "Mostra il messaggio di benvenuto nella pagina iniziale"
+    },
+    "ui-showWelcomeMessage-help": {
+      "en": "The message is configured in <a href='#/settings/languages' target='_blank'>Language and translations</a> with the key <strong>home-welcome-message</strong> for the main portal, or <strong>home-welcome-message-</strong> followed by the portal identifier for a sub-portal (eg. <strong>home-welcome-message-inspire</strong>). HTML is allowed. The message is not displayed in languages without a translation.",
+      "it": "Il messaggio si configura in <a href='#/settings/languages' target='_blank'>Lingue e traduzioni</a> con la chiave <strong>home-welcome-message</strong> per il portale principale, oppure <strong>home-welcome-message-</strong> seguita dall'identificatore del portale per un sotto-portale (es. <strong>home-welcome-message-inspire</strong>). È consentito l'HTML. Il messaggio non viene visualizzato nelle lingue prive di traduzione."
+    },
+    "ui-sortBy-help": {
+      "en": "Define default sort by option. eg. 'relevance' to use the computed search score (see score configuration) or 'dateStamp#desc' to return last updated record first.",
+      "it": "Definisce l'opzione di ordinamento predefinita, es. 'relevance' per usare il punteggio di ricerca calcolato (vedere la configurazione del punteggio) o 'dateStamp#desc' per restituire per primi i record aggiornati più di recente."
+    },
+    "ui-timezone": {
+      "en": "User interface time zone",
+      "it": "Fuso orario dell'interfaccia utente"
+    },
+    "ui-timezone-help": {
+      "en": "The time zone to use to render date in default view and option to be added to editor date picker. If there is no need to handle multiple timezone in the catalog, set this value to the server timezone (see admin > settings). 'browser' indicate to use the browser timezone.",
+      "it": "Il fuso orario da usare per mostrare le date nella visualizzazione predefinita e l'opzione da aggiungere al selettore di data dell'editor. Se non è necessario gestire più fusi orari nel catalogo, impostare questo valore sul fuso orario del server (vedi amministrazione > impostazioni). 'browser' indica di usare il fuso orario del browser."
+    },
+    "ui-wpsSource": {
+      "en": "Processing service",
+      "it": "Servizio di elaborazione"
+    },
+    "ui-wpsSource-help": {
+      "en": "An ordered array of 'list' (see list of service for WPS type), 'url' (user can put a URL) or 'recent' (recent WPS service used are stored in browser local storage).",
+      "it": "Un array ordinato di 'list' (vedi elenco dei servizi di tipo WPS), 'url' (l'utente può inserire un URL) o 'recent' (i servizi WPS usati di recente sono memorizzati nella memoria locale del browser)."
+    },
+    "ui/chooseAnOption-help": {
+      "en": "Current user configuration is empty. Choose one or more option above or create a full configuration.",
+      "it": "La configurazione utente corrente è vuota. Scegli una o più opzioni sopra o crea una configurazione completa."
+    },
+    "uiBasicConfig": {
+      "en": "Full configuration",
+      "it": "Configurazione completa"
+    },
+    "uiConfigForm": {
+      "en": "Configuration form",
+      "it": "Modulo di configurazione"
+    },
+    "uiConfigJsonForm": {
+      "en": "JSON form",
+      "it": "Modulo JSON"
+    },
+    "uiConfigPreview": {
+      "en": "Preview app",
+      "it": "Anteprima applicazione"
+    },
+    "uiCurrentConfig": {
+      "en": "Current configuration",
+      "it": "Configurazione corrente"
+    },
+    "uiRemoveDefaultOptions": {
+      "en": "Remove default options",
+      "it": "Rimuovi le opzioni predefinite"
+    },
+    "uiRestorePrevious": {
+      "en": "Restore last saved",
+      "it": "Ripristina l'ultimo salvataggio"
+    },
+    "uploadNetworkErrorException": {
+      "en": "File {{file}} failed to upload due to network error or connection reset.",
+      "it": "Caricamento del file {{file}} non riuscito a causa di un errore di rete o di una connessione interrotta."
+    },
+    "uploadedResourceAlreadyExistException": {
+      "en": "File {{file}} already exist in this record data store. Remove it first.",
+      "it": "Il file {{file}} è già presente nell'archivio di file di questo record. Rimuoverlo prima."
+    },
+    "uploadedResourceSizeExceededException": {
+      "en": "File {{file}} too large ({{humanizedSize}}).",
+      "it": "Il file {{file}} è troppo grande ({{humanizedSize}})."
+    },
+    "usingCswFromNode": {
+      "en": "Using portal CSW: ",
+      "it": "Uso del CSW del portale: "
+    },
+    "uuidMergePolicy": {
+      "en": "UUID merge policy",
+      "it": "Criterio di gestione degli UUID"
+    },
+    "valid_inspire-3": {
+      "en": "No rule applies",
+      "it": "Nessuna regola applicabile"
+    },
+    "validateInspireUsingNode": {
+      "en": "Remote INSPIRE validation using portal ",
+      "it": "Validazione INSPIRE remota tramite il portale "
+    },
+    "wfsDeleteWfsIndexingError": {
+      "en": "An error occurred while removing the task.",
+      "it": "Si è verificato un errore durante la rimozione dell'attività."
+    },
+    "wfsDeleteWfsIndexingSuccess": {
+      "en": "Harvesting task removed.",
+      "it": "Attività di harvesting rimossa."
+    },
+    "wfsIndexingEndDate": {
+      "en": "Last indexing date",
+      "it": "Data dell'ultima indicizzazione"
+    },
+    "wfsIndexingJobSaved": {
+      "en": "WFS indexing job saved.",
+      "it": "Attività di indicizzazione WFS salvata."
+    },
+    "wfsIndexingNewSchedule": {
+      "en": "Add WFS harvester",
+      "it": "Aggiungi harvester WFS"
+    },
+    "wfsIndexingScheduled": {
+      "en": "Scheduled?",
+      "it": "Programmato?"
+    },
+    "wfsIndexingTrigger": {
+      "en": "Start",
+      "it": "Avvia"
+    },
+    "wfsIndexingTriggerError": {
+      "en": "An error occurred while starting the task.",
+      "it": "Si è verificato un errore durante l'avvio dell'attività."
+    },
+    "wfsIndexingTriggerSuccess": {
+      "en": "Harvesting task started.",
+      "it": "Attività di harvesting avviata."
+    },
+    "wmselevation-info": {
+      "en": "Browse {{layerName}} elevation dimension. This dataset provides data for {{instantNumber}} elevations from {{start}} to {{end}}.",
+      "it": "Esplora la dimensione quota di {{layerName}}. Questo dataset fornisce dati per {{instantNumber}} quote da {{start}} a {{end}}."
+    },
+    "wmstime-info": {
+      "en": "Browse {{layerName}} over time. This dataset provides data for {{instantNumber}} dates from {{start}} to {{end}}.",
+      "it": "Esplora {{layerName}} nel tempo. Questo dataset fornisce dati per {{instantNumber}} date da {{start}} a {{end}}."
+    },
+    "wpsLoadReferenceInMap": {
+      "en": "Load reference in map",
+      "it": "Carica il riferimento nella mappa"
+    },
+    "wpsLoadReferenceInMap-help": {
+      "en": "Try to download the reference URL with the response and load it on the map (needs to be GeoJSON response).",
+      "it": "Prova a scaricare l'URL di riferimento con la risposta e a caricarlo sulla mappa (la risposta deve essere GeoJSON)."
+    },
+    "wpsOutputAsReference": {
+      "en": "Get output as reference",
+      "it": "Ottieni l'output come riferimento"
+    },
+    "wpsOutputAsReference-help": {
+      "en": "Request response as a URL (which will be available for download on success).",
+      "it": "Richiedi la risposta come URL (che sarà disponibile per lo scaricamento in caso di successo)."
+    },
+    "wpsStatus": {
+      "en": "Asynchronous",
+      "it": "Asincrono"
+    },
+    "wpsStoreExecuteResponse": {
+      "en": "Store execute response",
+      "it": "Memorizza la risposta dell'esecuzione"
+    },
+    "xpathEdits": {
+      "en": "XPath editing",
+      "it": "Modifica tramite XPath"
+    },
+    "year(s)": {
+      "en": "year(s)",
+      "it": "anno/i"
+    }
+  },
+  "core": {
+    "AnonymousUserlist": {
+      "en": "Favorite records",
+      "it": "Record preferiti"
+    },
+    "SystemPrivileges": {
+      "en": "System privileges",
+      "it": "Privilegi di sistema"
+    },
+    "_isHarvested": {
+      "en": "Harvested",
+      "it": "Raccolto"
+    },
+    "addLayersEsriRestTool": {
+      "en": "ArcGIS REST service",
+      "it": "Servizio ArcGIS REST"
+    },
+    "addLayersKmlTool": {
+      "en": "Files (KML, KMZ, GPX, GeoJSON, TopoJSON)",
+      "it": "File (KML, KMZ, GPX, GeoJSON, TopoJSON)"
+    },
+    "addLayersTypeDisabled": {
+      "en": "Adding {{type}} services is disabled in this catalog",
+      "it": "L'aggiunta di servizi {{type}} è disabilitata in questo catalogo"
+    },
+    "addLayersWfsTool": {
+      "en": "WFS service",
+      "it": "Servizio WFS"
+    },
+    "addLayersWmsTool": {
+      "en": "WMS service",
+      "it": "Servizio WMS"
+    },
+    "addLayersWmtsTool": {
+      "en": "WMTS service",
+      "it": "Servizio WMTS"
+    },
+    "addRecordToSelection": {
+      "en": "Add to the selection",
+      "it": "Aggiungi alla selezione"
+    },
+    "addThoseCategories": {
+      "en": "Merge selected",
+      "it": "Unisci selezionate"
+    },
+    "addThoseOperations": {
+      "en": "Merge selected",
+      "it": "Unisci selezionati"
+    },
+    "addToFavorites": {
+      "en": "Add to favorites",
+      "it": "Aggiungi ai preferiti"
+    },
+    "adminHome": {
+      "en": "Summary",
+      "it": "Riepilogo"
+    },
+    "allAdmins": {
+      "en": "Administrators",
+      "it": "Amministratori"
+    },
+    "analyseRecordFinished": {
+      "en": "Analyse over, {{total}} records processed",
+      "it": "Analisi completata, {{total}} record elaborati"
+    },
+    "analyseRecordFinishedWithErrors": {
+      "en": "Analyse over, {{total}} records processed with {{errors}} errorrs",
+      "it": "Analisi completata, {{total}} record elaborati con {{errors}} errori"
+    },
+    "analyseRecordRunning": {
+      "en": "{{total}} records to analyze...",
+      "it": "{{total}} record da analizzare..."
+    },
+    "anonymousAccessCreatedError": {
+      "en": "Error occurred while creating anonymous access: {{errorDescription}}",
+      "it": "Si è verificato un errore durante la creazione dell'accesso anonimo: {{errorDescription}}"
+    },
+    "anonymousAccessCreatedWarning": {
+      "en": "Make sure to copy the anonymous access link. You won't be able to see it again!",
+      "it": "Assicurati di copiare il link di accesso anonimo. Non sarà più possibile visualizzarlo!"
+    },
+    "applyFilter": {
+      "en": "Apply current filter to the map (build a SLD to apply to the WMS layer).",
+      "it": "Applica il filtro corrente alla mappa (crea un SLD da applicare allo strato WMS)."
+    },
+    "approvedRecord": {
+      "en": "Approved record",
+      "it": "Record approvato"
+    },
+    "atomChooseLayerToAdd": {
+      "en": "Select a source",
+      "it": "Seleziona una fonte"
+    },
+    "attachmentsExportLimitExceededBatch": {
+      "en": "Attachments exceed the export size limit for the selected records.",
+      "it": "Gli allegati superano il limite di dimensione per l'esportazione dei record selezionati."
+    },
+    "attachmentsExportLimitExceededSingle": {
+      "en": "Attachments exceed the export size limit for this record.",
+      "it": "Gli allegati superano il limite di dimensione per l'esportazione di questo record."
+    },
+    "attributeCardinality": {
+      "en": "Cardinality:",
+      "it": "Cardinalità:"
+    },
+    "basket": {
+      "en": "Favorites",
+      "it": "Preferiti"
+    },
+    "batchApproveDirect": {
+      "en": "Approve the metadata without requiring to be in submitted status",
+      "it": "Approva i metadati anche se non sono in stato 'Proposto'"
+    },
+    "batchApproveInfo": {
+      "en": "This option approves the selected metadata owned by the user. By default, only the metadata in submitted status is approved, select the option below to  approve directly the metadata that is not in submitted status.",
+      "it": "Questa opzione approva i metadati selezionati di proprietà dell'utente. Per impostazione predefinita vengono approvati solo i metadati in stato 'Proposto'; seleziona l'opzione sottostante per approvare direttamente anche i metadati che non sono in stato 'Proposto'."
+    },
+    "batchApproveTitle": {
+      "en": "Batch metadata approval",
+      "it": "Approvazione in batch dei metadati"
+    },
+    "batchDeleteTitle": {
+      "en": "Batch metadata delete",
+      "it": "Eliminazione in batch dei metadati"
+    },
+    "batchSubmitInfo": {
+      "en": "This option submits the selected metadata owned by the user.",
+      "it": "Questa opzione invia i metadati selezionati di proprietà dell'utente."
+    },
+    "batchSubmitTitle": {
+      "en": "Batch metadata submission",
+      "it": "Invio in batch dei metadati"
+    },
+    "batchValidationReport": {
+      "en": "Batch validation report",
+      "it": "Rapporto di validazione in batch"
+    },
+    "batchValidationReportMetadataId": {
+      "en": "Metadata identifier",
+      "it": "Identificatore dei metadati"
+    },
+    "batchValidationReportRecordsNotEditable": {
+      "en": "Records not editable",
+      "it": "Record non modificabili"
+    },
+    "batchValidationReportRecordsToValidate": {
+      "en": "Records to validate",
+      "it": "Record da validare"
+    },
+    "batchValidationReportRecordsValidated": {
+      "en": "Records validated",
+      "it": "Record validati"
+    },
+    "batchValidationReportRecordsWithErrors": {
+      "en": "Records with errors",
+      "it": "Record con errori"
+    },
+    "batchValidationReportRecordsWithWarnings": {
+      "en": "Records with warnings",
+      "it": "Record con avvisi"
+    },
+    "batchValidationReportValidRecords": {
+      "en": "Valid records",
+      "it": "Record validi"
+    },
+    "batchValidationReportValidationErrors": {
+      "en": "Validation errors",
+      "it": "Errori di validazione"
+    },
+    "batchValidationReportValidationWarnings": {
+      "en": "Validation warnings",
+      "it": "Avvisi di validazione"
+    },
+    "batchValidationReportWarning": {
+      "en": "Warning",
+      "it": "Avviso"
+    },
+    "cancelPublication": {
+      "en": "Cancel publication",
+      "it": "Annulla pubblicazione"
+    },
+    "cancelWorkingCopy": {
+      "en": "Cancel working copy",
+      "it": "Annulla la copia di lavoro"
+    },
+    "categoriesBatchAlert": {
+      "en": "When updating categories, user can choose to merge the new categories to the existing ones or to replace them.<br/><br/>Clicking on <strong>Merge selected</strong> will add (checked with <strong>+</strong>) or remove (checkbox with <strong>-</strong>) selected categories.<br/><br/>Clicking on <strong>Update</strong> will remove record categories and then add (checked with <strong>+</strong>) or remove (checkbox with <strong>-</strong>) categories.",
+      "it": "Durante l'aggiornamento delle categorie, l'utente può scegliere di unire le nuove categorie a quelle esistenti o di sostituirle.<br/><br/>Cliccando su <strong>Unisci selezionate</strong> verranno aggiunte (casella con <strong>+</strong>) o rimosse (casella con <strong>-</strong>) le categorie selezionate.<br/><br/>Cliccando su <strong>Aggiorna</strong> verranno rimosse le categorie del record e poi aggiunte (casella con <strong>+</strong>) o rimosse (casella con <strong>-</strong>) le categorie."
+    },
+    "categoriesUpdated": {
+      "en": "Categories updated.",
+      "it": "Categorie aggiornate."
+    },
+    "categoryNameMaxlength": {
+      "en": "Category name can not exceed 255 characters!",
+      "it": "Il nome della categoria non può superare i 255 caratteri!"
+    },
+    "changeCategoryError": {
+      "en": "An error occurred while updating category",
+      "it": "Si è verificato un errore durante l'aggiornamento della categoria"
+    },
+    "checkCapabilityUrlUnauthorized": {
+      "en": "URL {{url}} returned status '{{status}}'. That means that this service requires authentication. Try to connect to it first.",
+      "it": "L'URL {{url}} ha restituito lo stato '{{status}}'. Ciò significa che il servizio richiede l'autenticazione. Prova prima a connetterti al servizio."
+    },
+    "checkProjectionUrl": {
+      "en": "URL {{url}} returned status '{{status}}'. Please check the URL and verify that the service is online.",
+      "it": "L'URL {{url}} ha restituito lo stato '{{status}}'. Controlla l'URL e verifica che il servizio sia online."
+    },
+    "checkProjectionUrlUnauthorized": {
+      "en": "URL {{url}} returned status '{{status}}'. That means that this service requires authentication. Try to connect to it first.",
+      "it": "L'URL {{url}} ha restituito lo stato '{{status}}'. Ciò significa che il servizio richiede l'autenticazione. Prova prima a connetterti al servizio."
+    },
+    "chooseImage": {
+      "en": "Choose or drop an image here",
+      "it": "Scegli o trascina qui un'immagine"
+    },
+    "cl_couplingType": {
+      "en": "Coupling type",
+      "it": "Tipo di accoppiamento"
+    },
+    "clearRectangle": {
+      "en": "Clear extent",
+      "it": "Cancella estensione"
+    },
+    "clickToClearMapBox": {
+      "en": "Click to clear the map box.",
+      "it": "Clicca per cancellare il riquadro sulla mappa."
+    },
+    "clickToFilterOn": {
+      "en": "Focus on ",
+      "it": "Filtra per "
+    },
+    "closeTask": {
+      "en": "Close task",
+      "it": "Chiudi attività"
+    },
+    "cofirmEditApproved": {
+      "en": "Editing an approved record will bring it back to the draft state. Do you want to continue?",
+      "it": "La modifica di un record approvato lo riporterà allo stato di bozza. Vuoi continuare?"
+    },
+    "confirmRestore": {
+      "en": "Do you want to overwrite the current data with the values saved in the selected record?",
+      "it": "Vuoi sovrascrivere i dati correnti con i valori salvati nel record selezionato?"
+    },
+    "cookieWarning": {
+      "en": "This web page uses cookies. If you continue using this page, we will assume you accept this.",
+      "it": "Questa pagina web utilizza i cookie. Continuando a utilizzare questa pagina, si accetta il loro utilizzo."
+    },
+    "createDoiForRecord": {
+      "en": "Create DOI for the record",
+      "it": "Crea DOI per il record"
+    },
+    "createDoiForRecord-help": {
+      "en": "DOI can be created on public records only. Once created the DOI is associated with a landing page for the record which is inserted in the record distribution section.",
+      "it": "Il DOI può essere creato solo per i record pubblici. Una volta creato, il DOI è associato a una pagina di destinazione (landing page) del record, che viene inserita nella sezione distribuzione del record."
+    },
+    "currentStatus": {
+      "en": "Last status",
+      "it": "Ultimo stato"
+    },
+    "dan": {
+      "en": "Dansk",
+      "it": "Danese"
+    },
+    "deleteWorkingCopyRecordConfirm": {
+      "en": "Do you really want to remove the working copy '{{resourceTitle}}'?",
+      "it": "Vuoi davvero rimuovere la copia di lavoro '{{resourceTitle}}'?"
+    },
+    "docPageNotFoundAtUrl": {
+      "en": "Documentation page not available at URL:",
+      "it": "Pagina della documentazione non disponibile all'URL:"
+    },
+    "doiCheckExistingMetadata": {
+      "en": "Check DataCite metadata document",
+      "it": "Verifica il documento di metadati DataCite"
+    },
+    "doiCreationTaskCheckAction": {
+      "en": "Check pre-conditions",
+      "it": "Verifica i prerequisiti"
+    },
+    "doiCreationTaskCheckAction-help": {
+      "en": "Check that a record can be submitted to DataCite for DOI creation. DataCite API endpoint is configured in the catalogue settings, DataCite requires some fields to be populated, record must be public and provide a conversion to the DataCite format.",
+      "it": "Verifica che un record possa essere inviato a DataCite per la creazione del DOI. L'endpoint dell'API DataCite è configurato nelle impostazioni del catalogo, DataCite richiede la compilazione di alcuni campi, il record deve essere pubblico e fornire una conversione nel formato DataCite."
+    },
+    "doiCreationTaskCreateAction": {
+      "en": "Create DOI",
+      "it": "Crea DOI"
+    },
+    "doiCreationTaskCreateAction-help": {
+      "en": "Create the DOI for the record and close the task",
+      "it": "Crea il DOI per il record e chiudi l'attività"
+    },
+    "doiCreationTaskUpdateAction": {
+      "en": "Update DOI",
+      "it": "Aggiorna DOI"
+    },
+    "doiViewLink": {
+      "en": "Check DOI URL",
+      "it": "Verifica l'URL del DOI"
+    },
+    "doiViewMetadata": {
+      "en": "DataCite metadata",
+      "it": "Metadati DataCite"
+    },
+    "duplicatedValueFound": {
+      "en": "Value '{{value}}' already exists. Choose another one.",
+      "it": "Il valore '{{value}}' esiste già. Scegline un altro."
+    },
+    "duplicatedValueFoundHarvesterName": {
+      "en": "Harvester name '{{value}}' already exists. It is recommended to choose another name.",
+      "it": "Il nome dell'harvester '{{value}}' esiste già. Si consiglia di scegliere un altro nome."
+    },
+    "emptyBasket": {
+      "en": "Nothing in favorites",
+      "it": "Nessun elemento nei preferiti"
+    },
+    "eventType": {
+      "en": "Event",
+      "it": "Evento"
+    },
+    "failedToParseProjDefinition": {
+      "en": "Failed to parse projection definition response. Please try again later, contact the service provider, or report this issue.",
+      "it": "Impossibile analizzare la risposta con la definizione della proiezione. Riprova più tardi, contatta il fornitore del servizio o segnala il problema."
+    },
+    "featureAliases": {
+      "en": "Aliases",
+      "it": "Alias"
+    },
+    "featureAttributeTable": {
+      "en": "Attribute table",
+      "it": "Tabella degli attributi"
+    },
+    "featureIsAbstract": {
+      "en": "Abstract feature",
+      "it": "Entità astratta"
+    },
+    "featuredsearch": {
+      "en": "Featured search",
+      "it": "Ricerca in primo piano"
+    },
+    "feebackSentError": {
+      "en": "An error occurred sending your to the catalog manager. Please try again later, contact the service provider, or report this issue.",
+      "it": "Si è verificato un errore durante l'invio del messaggio al gestore del catalogo. Riprova più tardi, contatta il fornitore del servizio o segnala il problema."
+    },
+    "fin": {
+      "en": "Suomeksi",
+      "it": "Finlandese"
+    },
+    "groupDescriptionMaxlength": {
+      "en": "Group description can not exceed 255 characters!",
+      "it": "La descrizione del gruppo non può superare i 255 caratteri!"
+    },
+    "groupEmailMaxlength": {
+      "en": "Group email can not exceed 128 characters!",
+      "it": "L'email del gruppo non può superare i 128 caratteri!"
+    },
+    "groupNameMaxlength": {
+      "en": "Group name can not exceed 255 characters!",
+      "it": "Il nome del gruppo non può superare i 255 caratteri!"
+    },
+    "groupRecordOwner": {
+      "en": "Group record owner",
+      "it": "Gruppo proprietario del record"
+    },
+    "indexRecord": {
+      "en": "Index record",
+      "it": "Indicizza il record"
+    },
+    "indexRecords": {
+      "en": "Index records",
+      "it": "Indicizza i record"
+    },
+    "indexingTaskCanceled": {
+      "en": "Indexing canceled",
+      "it": "Indicizzazione annullata"
+    },
+    "indexingTaskFinished": {
+      "en": "Indexing finished, {{total}} records processed",
+      "it": "Indicizzazione completata, {{total}} record elaborati"
+    },
+    "indexingTaskFinishedWithErrors": {
+      "en": "Indexing finished, {{total}} records processed with {{errors}} errors",
+      "it": "Indicizzazione completata, {{total}} record elaborati con {{errors}} errori"
+    },
+    "indexingTaskRunning": {
+      "en": "Indexing {{total}} records...",
+      "it": "Indicizzazione di {{total}} record..."
+    },
+    "indexingTaskUndefined": {
+      "en": "Unknown indexing task (abnormal state)",
+      "it": "Attività di indicizzazione sconosciuta (stato anomalo)"
+    },
+    "inspireValidationTaskCanceled": {
+      "en": "INSPIRE validation canceled",
+      "it": "Validazione INSPIRE annullata"
+    },
+    "inspireValidationTaskFinished": {
+      "en": "INSPIRE validation finished, {{total}} records processed",
+      "it": "Validazione INSPIRE completata, {{total}} record elaborati"
+    },
+    "inspireValidationTaskFinishedWithErrors": {
+      "en": "INSPIRE validation finished, {{total}} records processed with {{errors}} errors",
+      "it": "Validazione INSPIRE completata, {{total}} record elaborati con {{errors}} errori"
+    },
+    "inspireValidationTaskRunning": {
+      "en": "INSPIRE validation {{total}} records...",
+      "it": "Validazione INSPIRE di {{total}} record..."
+    },
+    "inspireValidationTaskUndefined": {
+      "en": "Unknown INSPIRE validation task (abnormal state)",
+      "it": "Attività di validazione INSPIRE sconosciuta (stato anomalo)"
+    },
+    "internalServerError": {
+      "en": "Internal Server Error",
+      "it": "Errore interno del server"
+    },
+    "isHarvested": {
+      "en": "Harvested",
+      "it": "Raccolto"
+    },
+    "isHarvested-1": {
+      "en": "Harvested",
+      "it": "Raccolto"
+    },
+    "lastInspireValidationStatus": {
+      "en": "Last INSPIRE validation status",
+      "it": "Ultimo stato di validazione INSPIRE"
+    },
+    "layerNotAvailableInMapProj": {
+      "en": "The service does not provide the layer in the map projection '{{proj}}'. The layer will be added to the map but may not be displayed properly.",
+      "it": "Il servizio non fornisce lo strato nella proiezione della mappa '{{proj}}'. Lo strato verrà aggiunto alla mappa ma potrebbe non essere visualizzato correttamente."
+    },
+    "layerNotfoundInCapability": {
+      "en": "Layer '{{layer}}' not found in <a href='{{url}}'>{{type}} capability</a>. Try to <a href=\"#/map?add=[{%22url%22:%22{{url}}%22,%22type%22:%22{{type}}%22}]\">load another layer from the {{type}} service</a>?",
+      "it": "Strato '{{layer}}' non trovato nelle <a href='{{url}}'>capabilities {{type}}</a>. Vuoi <a href=\"#/map?add=[{%22url%22:%22{{url}}%22,%22type%22:%22{{type}}%22}]\">caricare un altro strato dal servizio {{type}}</a>?"
+    },
+    "layerProtocolNotSupported": {
+      "en": "The following protocol is not supported yet in the map viewer: {{type}}",
+      "it": "Il seguente protocollo non è ancora supportato nel visualizzatore di mappe: {{type}}"
+    },
+    "layersWithWhiteSpaces": {
+      "en": "Some layers on this map contains white spaces on their name. Layers with white spaces may not be properly printed.",
+      "it": "Alcuni strati di questa mappa contengono spazi nel nome. Gli strati con spazi nel nome potrebbero non essere stampati correttamente."
+    },
+    "link-children": {
+      "en": "Children",
+      "it": "\"Figli\""
+    },
+    "link-lUrl": {
+      "en": "Url",
+      "it": "URL"
+    },
+    "link-siblings": {
+      "en": "Siblings",
+      "it": "\"Fratelli\""
+    },
+    "listTypeBlocks": {
+      "en": "Switch to Blocked list",
+      "it": "Passa alla vista a blocchi"
+    },
+    "listTypeLarge": {
+      "en": "Switch to Large list",
+      "it": "Passa all'elenco esteso"
+    },
+    "listTypeSmall": {
+      "en": "Switch to Small list",
+      "it": "Passa all'elenco compatto"
+    },
+    "mdStatusButton-1": {
+      "en": "Submit",
+      "it": "Invia"
+    },
+    "mdStatusButton-2": {
+      "en": "Approve",
+      "it": "Approva"
+    },
+    "mdStatusButton-3": {
+      "en": "Retire",
+      "it": "Ritira"
+    },
+    "mdStatusButton-4": {
+      "en": "Submit",
+      "it": "Invia"
+    },
+    "mdStatusTitle-approved-to-retired-editor": {
+      "en": "Retire metadata",
+      "it": "Ritira i metadati"
+    },
+    "mdStatusTitle-approved-to-retired-reviewer": {
+      "en": "Retire metadata",
+      "it": "Ritira i metadati"
+    },
+    "mdStatusTitle-draft-to-approved-reviewer": {
+      "en": "Directly approve metadata",
+      "it": "Approva direttamente i metadati"
+    },
+    "mdStatusTitle-draft-to-submitted-editor": {
+      "en": "Submit for review",
+      "it": "Invia per la revisione"
+    },
+    "mdStatusTitle-draft-to-submitted-reviewer": {
+      "en": "Submit for review",
+      "it": "Invia per la revisione"
+    },
+    "mdStatusTitle-retired-to-draft-editor": {
+      "en": "Restore record to draft status",
+      "it": "Riporta il record allo stato di bozza"
+    },
+    "mdStatusTitle-retired-to-draft-reviewer": {
+      "en": "Restore record to draft status",
+      "it": "Riporta il record allo stato di bozza"
+    },
+    "mdStatusTitle-submitted-to-approved-editor": {
+      "en": "Approve metadata",
+      "it": "Approva i metadati"
+    },
+    "mdStatusTitle-submitted-to-approved-reviewer": {
+      "en": "Approve metadata",
+      "it": "Approva i metadati"
+    },
+    "mdStatusTitle-submitted-to-draft-editor": {
+      "en": "Cancel approval submission",
+      "it": "Annulla la richiesta di approvazione"
+    },
+    "mdStatusTitle-submitted-to-draft-reviewer": {
+      "en": "Reject approval submission",
+      "it": "Rifiuta la richiesta di approvazione"
+    },
+    "mdStatusWorkflowWithDraft": {
+      "en": "{{metadataStatus}} (Working copy is {{draftStatus}})",
+      "it": "{{metadataStatus}} (copia di lavoro: {{draftStatus}})"
+    },
+    "metadataApproved": {
+      "en": "Metadata approved.",
+      "it": "Metadati approvati."
+    },
+    "metadataBatchDeleteConfirm": {
+      "en": "Do you really want to delete the selected metadata?",
+      "it": "Vuoi davvero eliminare i metadati selezionati?"
+    },
+    "metadataDeleteConfirm": {
+      "en": "Do you really want to delete the metadata '{{title}}'?",
+      "it": "Vuoi davvero eliminare i metadati '{{title}}'?"
+    },
+    "metadataDeleteConfirmActionWordLabel": {
+      "en": "Write <strong>DELETE</strong> to confirm the metadata removal. The action will take action inmediately.",
+      "it": "Scrivi <strong>DELETE</strong> per confermare l'eliminazione dei metadati. L'azione avrà effetto immediato."
+    },
+    "metadataDeletedWithNoErrors": {
+      "en": "Metadata deleted successfully",
+      "it": "Metadati eliminati correttamente"
+    },
+    "metadataErrorReport": {
+      "en": "Metadata errors",
+      "it": "Errori nei metadati"
+    },
+    "metadataLinksValidated": {
+      "en": "Link validation started.",
+      "it": "Validazione dei collegamenti avviata."
+    },
+    "metadataPublished": {
+      "en": "Metadata published.",
+      "it": "Metadati pubblicati."
+    },
+    "metadataPublishedError": {
+      "en": "Error occurred while publishing metadata.",
+      "it": "Si è verificato un errore durante la pubblicazione dei metadati."
+    },
+    "metadataStatusUpdatedErrors": {
+      "en": "An error occurred while updating status",
+      "it": "Si è verificato un errore durante l'aggiornamento dello stato"
+    },
+    "metadataSubmitted": {
+      "en": "Metadata submitted.",
+      "it": "Metadati inviati."
+    },
+    "metadataUnpublished": {
+      "en": "Metadata un-published.",
+      "it": "Pubblicazione dei metadati annullata."
+    },
+    "metadataUnpublishedError": {
+      "en": "Error occurred while un-publishing metadata.",
+      "it": "Si è verificato un errore durante l'annullamento della pubblicazione dei metadati."
+    },
+    "metadataValidated": {
+      "en": "Metadata validated.",
+      "it": "Metadati validati."
+    },
+    "metadataViewLoadError": {
+      "en": "An error occurred while loading a metadata view",
+      "it": "Si è verificato un errore durante il caricamento di una vista dei metadati"
+    },
+    "missingTitle": {
+      "en": "Missing title",
+      "it": "Titolo mancante"
+    },
+    "moreOnCookie": {
+      "en": "Want to know more about this message?",
+      "it": "Vuoi saperne di più su questo messaggio?"
+    },
+    "mousePositionTool": {
+      "en": "Mouse position",
+      "it": "Posizione del mouse"
+    },
+    "msgNoCatalogInfo": {
+      "en": "Could not retrieve catalog information.",
+      "it": "Impossibile recuperare le informazioni sul catalogo."
+    },
+    "needAnAccount": {
+      "en": "Need an account?",
+      "it": "Hai bisogno di un account?"
+    },
+    "needHelp": {
+      "en": "Need help",
+      "it_core": "Bisogno di aiuto",
+      "it": "Serve aiuto?"
+    },
+    "newAccountInfo": {
+      "en": "When registering, an email will be sent to you with account details. The catalogue administrator will review group and profile requests.",
+      "it": "Al momento della registrazione riceverai un'email con i dettagli dell'account. L'amministratore del catalogo esaminerà le richieste di gruppo e di profilo."
+    },
+    "notAllowedError": {
+      "en": "Not allowed to current profile",
+      "it": "Non consentito per il profilo corrente"
+    },
+    "options": {
+      "en": "Options",
+      "it": "Opzioni"
+    },
+    "passwordMaxlength": {
+      "en": "Password must contain at most {{length}} characters!",
+      "it": "La password deve contenere al massimo {{length}} caratteri!"
+    },
+    "passwordMinlength": {
+      "en": "Password must contain at least {{length}} characters!",
+      "it": "La password deve contenere almeno {{length}} caratteri!"
+    },
+    "passwordOld": {
+      "en": "Old password",
+      "it": "Vecchia password"
+    },
+    "passwordPattern": {
+      "en": "Password must contain at least 1 uppercase, 1 lowercase, 1 number and 1 symbol. Symbols include: `~!@#$%^&*()-_=+[]{}\\|;:'\",.<>/?');",
+      "it": "La password deve contenere almeno 1 lettera maiuscola, 1 minuscola, 1 numero e 1 simbolo. I simboli ammessi sono: `~!@#$%^&*()-_=+[]{}\\|;:'\",.<>/?');"
+    },
+    "pasteFromClipboard": {
+      "en": "Paste the text from the clipboard",
+      "it": "Incolla il testo dagli appunti"
+    },
+    "personal": {
+      "en": "Personal",
+      "it": "Personale"
+    },
+    "portalIdMaxlength": {
+      "en": "Portal identifier can not exceed 255 characters!",
+      "it": "L'identificatore del portale non può superare i 255 caratteri!"
+    },
+    "portalNameMaxlength": {
+      "en": "Portal name can not exceed 255 characters!",
+      "it": "Il nome del portale non può superare i 255 caratteri!"
+    },
+    "poweredBy": {
+      "en": "Powered by GeoNetwork opensource",
+      "it": "Realizzato con GeoNetwork opensource"
+    },
+    "processReport-done": {
+      "en": "Number of records processed",
+      "it": "Numero di record elaborati"
+    },
+    "processReportErrors": {
+      "en": "Records with error(s)",
+      "it": "Record con errori"
+    },
+    "processReportNoProcessFound": {
+      "en": "Records with process not defined in their standard",
+      "it": "Record con processo non definito nel loro standard"
+    },
+    "processReportUnchangedRecords": {
+      "en": "Records unchanged",
+      "it": "Record non modificati"
+    },
+    "processesToolUrlDiscovery": {
+      "en": "WPS URL",
+      "it": "URL WPS"
+    },
+    "projection": {
+      "en": "Projection",
+      "it": "Proiezione"
+    },
+    "projectionSwitcher": {
+      "en": "Projection Switcher",
+      "it": "Selettore della proiezione"
+    },
+    "recordHistory": {
+      "en": "History",
+      "it": "Cronologia"
+    },
+    "recordHistory-workflow": {
+      "en": "Workflow status is now {{text}}.",
+      "it": "Lo stato del flusso di lavoro è ora {{text}}."
+    },
+    "recordOwner": {
+      "en": "Record owner",
+      "it": "Proprietario del record"
+    },
+    "recordPrivilegeGroup": {
+      "en": "Record Privilege Group",
+      "it": "Gruppo dei privilegi del record"
+    },
+    "recordRestored": {
+      "en": "Record restored",
+      "it": "Record ripristinato"
+    },
+    "removeFromFavorites": {
+      "en": "Remove from favorites",
+      "it": "Rimuovi dai preferiti"
+    },
+    "removeHistoryStep": {
+      "en": "Remove step",
+      "it": "Rimuovi passaggio"
+    },
+    "removeRecordFromSelection": {
+      "en": "Remove from the selection",
+      "it": "Rimuovi dalla selezione"
+    },
+    "requestedGroup": {
+      "en": "Requested group",
+      "it": "Gruppo richiesto"
+    },
+    "reservedGroup": {
+      "en": "Reserved Group",
+      "it": "Gruppo riservato"
+    },
+    "resetPasswordError": {
+      "en": "Error occurred while resetting password",
+      "it": "Si è verificato un errore durante la reimpostazione della password"
+    },
+    "resetUrl": {
+      "en": "Reset URL",
+      "it": "Reimposta URL"
+    },
+    "restore": {
+      "en": "Restore",
+      "it": "Ripristina"
+    },
+    "restoreValueFromHistoryConfirm": {
+      "en": "Confirm to restore the current element from history",
+      "it": "Conferma il ripristino dell'elemento corrente dalla cronologia"
+    },
+    "reviewerNotAllowedPublish": {
+      "en": "Reviewer not allowed to publish the metadata",
+      "it": "Il revisore non è autorizzato a pubblicare i metadati"
+    },
+    "reviewerNotAllowedPublishUnpublish": {
+      "en": "Reviewer not allowed to publish / un-publish the metadata",
+      "it": "Il revisore non è autorizzato a pubblicare / annullare la pubblicazione dei metadati"
+    },
+    "reviewerNotAllowedUnpublish": {
+      "en": "Reviewer not allowed to un-publish the metadata",
+      "it": "Il revisore non è autorizzato ad annullare la pubblicazione dei metadati"
+    },
+    "saveToFile": {
+      "en": "Save to file.",
+      "it": "Salva su file."
+    },
+    "searchOptions": {
+      "en": "Search options",
+      "it": "Opzioni di ricerca"
+    },
+    "sessionIsAboutToBeCancelled": {
+      "en": "Your session is about to be cancelled!",
+      "it": "La tua sessione sta per scadere!"
+    },
+    "sessionIsProbablyCancelled": {
+      "en": "Your session was probably cancelled on the server!",
+      "it": "La tua sessione è probabilmente scaduta sul server!"
+    },
+    "showOptions": {
+      "en": "Show options",
+      "it": "Mostra opzioni"
+    },
+    "signoutDescription": {
+      "en": "You are already logged in, click the button to logout.",
+      "it": "Hai già effettuato l'accesso, clicca sul pulsante per uscire."
+    },
+    "skipLink": {
+      "en": "Skip and go to the content",
+      "it": "Salta e vai al contenuto"
+    },
+    "sortBy-changeDateDesc": {
+      "en": "last updates",
+      "it": "ultimi aggiornamenti"
+    },
+    "sortBy-createDateDesc": {
+      "en": "new records",
+      "it": "nuovi record"
+    },
+    "sortBy-resourceTitleObject.default.sort": {
+      "en": "title (ascending)",
+      "it": "titolo (crescente)"
+    },
+    "sortBy-resourceTitleObject.default.sortDesc": {
+      "en": "title (descending)",
+      "it": "titolo (decrescente)"
+    },
+    "sortLinksBy": {
+      "en": "Sort by ",
+      "it": "Ordina per "
+    },
+    "statusLogMessage": {
+      "en": "Message",
+      "it": "Messaggio"
+    },
+    "stop": {
+      "en": "Stop",
+      "it": "Interrompi"
+    },
+    "swe": {
+      "en": "Svenska",
+      "it": "Svedese"
+    },
+    "taskCloseDate": {
+      "en": "Close date",
+      "it": "Data di chiusura"
+    },
+    "taskDueDate": {
+      "en": "Due date",
+      "it": "Data di scadenza"
+    },
+    "taskMessage": {
+      "en": "Message",
+      "it": "Messaggio"
+    },
+    "taskOwner": {
+      "en": "Task owner",
+      "it": "Responsabile dell'attività"
+    },
+    "taskProbable": {
+      "en": "Probable state",
+      "it": "Stato probabile"
+    },
+    "taskPublicationStatus": {
+      "en": "Record is scheduled for publication at {{ publicationDate }}",
+      "it": "Il record è programmato per la pubblicazione il {{ publicationDate }}"
+    },
+    "taskType": {
+      "en": "Task",
+      "it": "Attività"
+    },
+    "taskUndefined": {
+      "en": "Unknown state (abnormal state)",
+      "it": "Stato sconosciuto (stato anomalo)"
+    },
+    "testLinkFinished": {
+      "en": "Testing links over, {{total}} links tested",
+      "it": "Verifica dei collegamenti completata, {{total}} collegamenti verificati"
+    },
+    "testLinkRunning": {
+      "en": "{{total}} links to test...",
+      "it": "{{total}} collegamenti da verificare..."
+    },
+    "textCopied": {
+      "en": "Text has been copied to the clipboard.",
+      "it": "Il testo è stato copiato negli appunti."
+    },
+    "transfertPrivilegesError": {
+      "en": "Error transferring metadata ownership.",
+      "it": "Errore durante il trasferimento della proprietà dei metadati."
+    },
+    "transfertPrivilegesFinished": {
+      "en": "{{metadata}} record(s) transferred.",
+      "it": "{{metadata}} record trasferiti."
+    },
+    "triggerTask": {
+      "en": "Trigger task",
+      "it": "Avvia attività"
+    },
+    "typeToConfirm": {
+      "en": "Type the confirmation action word.",
+      "it": "Digita la parola di conferma dell'azione."
+    },
+    "unselectChoiceNotAllowed": {
+      "en": "Some choices can't be removed: {{notAllowedChoices}}",
+      "it": "Alcune scelte non possono essere rimosse: {{notAllowedChoices}}"
+    },
+    "unselectChoiceNotAllowedTitle": {
+      "en": "Unselect choices",
+      "it": "Deseleziona scelte"
+    },
+    "unselected": {
+      "en": "unselected",
+      "it": "non selezionato"
+    },
+    "userSearchNameMissing": {
+      "en": "- name missing -",
+      "it": "- nome mancante -"
+    },
+    "validInspireStatus--1": {
+      "en": "INSPIRE never validated",
+      "it": "INSPIRE mai validato"
+    },
+    "validInspireStatus-0": {
+      "en": "INSPIRE invalid",
+      "it": "INSPIRE non valido"
+    },
+    "validInspireStatus-1": {
+      "en": "INSPIRE valid",
+      "it": "INSPIRE valido"
+    },
+    "validateInspire": {
+      "en": "Remote INSPIRE validation",
+      "it": "Validazione INSPIRE remota"
+    },
+    "validateLinks": {
+      "en": "Validate record links",
+      "it": "Valida i collegamenti del record"
+    },
+    "validateLinksSelectedRecordConfirm": {
+      "en": "Do you really want to validate links of the {{selectedCount}} selected record(s)?",
+      "it": "Vuoi davvero validare i collegamenti dei {{selectedCount}} record selezionati?"
+    },
+    "validateSelectedRecordINSPIREConfirm": {
+      "en": "Do you really want to validate in INSPIRE validator the {{selectedCount}} selected record(s)?",
+      "it": "Vuoi davvero validare con il validatore INSPIRE i {{selectedCount}} record selezionati?"
+    },
+    "versions": {
+      "en": "Versions",
+      "it": "Versioni"
+    },
+    "viewChangedVersion": {
+      "en": "View Changed Version",
+      "it": "Visualizza versione modificata"
+    },
+    "viewPreviousVersion": {
+      "en": "View Previous Version",
+      "it": "Visualizza versione precedente"
+    },
+    "warnPublishDraft": {
+      "en": "When publishing records with workflow enabled, the status will change to 'Approve'. Are you sure you want to continue?",
+      "it": "Pubblicando record con il flusso di lavoro abilitato, lo stato cambierà in 'Approvato'. Sei sicuro di voler continuare?"
+    },
+    "wfsNoOutputFormats": {
+      "en": "No output format found in download service capability.",
+      "it": "Nessun formato di output trovato nelle capabilities del servizio di download."
+    },
+    "wmtsLayerNoUsableMatrixSet": {
+      "en": "The WMTS layer could not be added. This may be because none of the projections advertised in the service matches any of the known projections of the application.",
+      "it": "Impossibile aggiungere lo strato WMTS. Ciò può dipendere dal fatto che nessuna delle proiezioni dichiarate dal servizio corrisponde alle proiezioni note all'applicazione."
+    },
+    "workflow": {
+      "en": "Workflow",
+      "it": "Flusso di lavoro"
+    },
+    "workflowType": {
+      "en": "Workflow",
+      "it": "Flusso di lavoro"
+    },
+    "workingCopy": {
+      "en": "Working copy",
+      "it": "Copia di lavoro"
+    }
+  },
+  "editor": {
+    "accessManagerChooseGroups": {
+      "en": "Choose one or more groups",
+      "it": "Scegli uno o più gruppi"
+    },
+    "accessManagerChooseOperations": {
+      "en": "Choose one or more operation types",
+      "it": "Scegli uno o più tipi di operazione"
+    },
+    "accessManagerTitle": {
+      "en": "Access rights by records",
+      "it": "Diritti di accesso per record"
+    },
+    "add-extent-from-geokeywords-help": {
+      "en": "Search all keywords from thesaurus of type 'place' and add matching extents.",
+      "it": "Cerca tutte le parole chiave dei thesauri di tipo 'place' e aggiunge le estensioni corrispondenti."
+    },
+    "addFromDictionnary": {
+      "en": "Add from dictionary",
+      "it": "Aggiungi dal dizionario"
+    },
+    "addFromThesaurus": {
+      "en": "Choose keywords from thesaurus",
+      "it": "Scegli parole chiave dal thesaurus"
+    },
+    "addKeywordNotFromThesaurusHelp": {
+      "en": "Add free text keyword. Populate this information only if you can't find appropriate keywords in the proposed thesauri.",
+      "it": "Aggiungi una parola chiave a testo libero. Compila questa informazione solo se non trovi parole chiave appropriate nei thesauri proposti."
+    },
+    "addOnlinesrc#API": {
+      "en": "Add API",
+      "it": "Aggiungi API"
+    },
+    "addOnlinesrc#API-help": {
+      "en": "eg. view service, REST API",
+      "it": "es. servizio di visualizzazione, API REST"
+    },
+    "addOnlinesrc#links-help": {
+      "en": "eg. web links",
+      "it": "es. collegamenti web"
+    },
+    "addOnlinesrc#onlineDownload|localNetwork": {
+      "en": "Add download",
+      "it": "Aggiungi download"
+    },
+    "addOnlinesrc#onlineDownload|localNetwork-help": {
+      "en": "eg. file, download service, local network links",
+      "it": "es. file, servizio di download, collegamenti alla rete locale"
+    },
+    "addOnlinesrc#onlineUseLegend": {
+      "en": "Add portrayal",
+      "it": "Aggiungi rappresentazione"
+    },
+    "addOnlinesrc#onlineUseLegend-help": {
+      "en": "eg. LYR, QML, SLD files",
+      "it": "es. file LYR, QML, SLD"
+    },
+    "addOnlinesrc#onlineUseMap": {
+      "en": "Add map",
+      "it": "Aggiungi mappa"
+    },
+    "addOnlinesrc#onlineUseMap-help": {
+      "en": "eg. PDF static maps or OGC Web Map Context interactive maps",
+      "it": "es. mappe statiche PDF o mappe interattive OGC Web Map Context"
+    },
+    "addOnlinesrc#quality": {
+      "en": "Add quality info",
+      "it": "Aggiungi informazioni sulla qualità"
+    },
+    "addOnlinesrc#quality-help": {
+      "en": "eg. specification, reports",
+      "it": "es. specifiche, rapporti"
+    },
+    "addOnlinesrcTitle": {
+      "en": "New link",
+      "it": "Nuovo collegamento"
+    },
+    "addTheFollowingLinkInDataset": {
+      "en": "Add the following link to the dataset (as an online source in the distribution section):",
+      "it": "Aggiungi il seguente collegamento al dataset (come risorsa online nella sezione distribuzione):"
+    },
+    "addXpath-help": {
+      "en": "Updating records using XPath needs careful definition of the changes. A change is defined by:",
+      "it": "L'aggiornamento dei record tramite XPath richiede una definizione accurata delle modifiche. Una modifica è definita da:"
+    },
+    "addXpathTitle": {
+      "en": "an optional title",
+      "it": "un titolo facoltativo"
+    },
+    "addXpathValue": {
+      "en": "a value, which could be an XML snippet if the mode is not 'delete'",
+      "it": "un valore, che può essere un frammento XML se la modalità non è 'delete'"
+    },
+    "addXpathXpath": {
+      "en": "a mandatory <a href='https://www.w3.org/TR/1999/REC-xpath-19991116/'>XPath</a> to point to the element(s) to update. XPath may contain a filter expression.",
+      "it": "un <a href='https://www.w3.org/TR/1999/REC-xpath-19991116/'>XPath</a> obbligatorio che punta all'elemento o agli elementi da aggiornare. L'XPath può contenere un'espressione di filtro."
+    },
+    "advancedBatchEditMode": {
+      "en": "XPath mode",
+      "it": "Modalità XPath"
+    },
+    "allChangesCanceled": {
+      "en": "All changes cancelled.",
+      "it": "Tutte le modifiche sono state annullate."
+    },
+    "allowEditGroupMembers": {
+      "en": "Allow group editors to edit",
+      "it": "Consenti la modifica agli editor del gruppo"
+    },
+    "assignToCategory-help": {
+      "en": "This value is not used when importing metadata in MEF (ZIP) format, as the value defined in the ZIP file is used instead.",
+      "it": "Questo valore non viene usato quando si importano metadati in formato MEF (ZIP), poiché viene usato il valore definito nel file ZIP."
+    },
+    "badGmlProjectionCode": {
+      "en": "  The geometry projection <b>{{srsName}}</b> defined in the XML is not valid. Please edit the xml to fix the srs name or enter a new geometry.\n",
+      "it": "  La proiezione della geometria <b>{{srsName}}</b> definita nell'XML non è valida. Modifica l'XML per correggere il nome dell'SRS oppure inserisci una nuova geometria.\n"
+    },
+    "browseThesaurus": {
+      "en": "Browse vocabulary",
+      "it": "Sfoglia il thesaurus"
+    },
+    "cancelMetadataError": {
+      "en": "Error, please reload the page",
+      "it": "Errore, ricarica la pagina"
+    },
+    "cancelling": {
+      "en": "Cancelling ...",
+      "it": "Annullamento in corso ..."
+    },
+    "cantAddLinkToDataset": {
+      "en": "You cannot add the link to the target dataset, as you will likely be unable to edit the service record. The dataset will be updated to include the link to the service as a distribution, if you have selected that option in the dialogue box.",
+      "it": "Non puoi aggiungere il collegamento al dataset di destinazione, poiché probabilmente non potrai modificare il record del servizio. Il dataset verrà aggiornato per includere il collegamento al servizio come distribuzione, se hai selezionato tale opzione nella finestra di dialogo."
+    },
+    "cantAddLinkToService": {
+      "en": "You cannot add the link to the target service in the dataset, as you will likely be unable to edit the dataset record.",
+      "it": "Non puoi aggiungere nel dataset il collegamento al servizio di destinazione, poiché probabilmente non potrai modificare il record del dataset."
+    },
+    "chooseASetOfRecordHelp": {
+      "en": "Select one or more records before defining the elements to update. Only records that you can edit are proposed.",
+      "it": "Seleziona uno o più record prima di definire gli elementi da aggiornare. Vengono proposti solo i record che puoi modificare."
+    },
+    "chooseContactRole": {
+      "en": "Choose contact role",
+      "it": "Scegli il ruolo del contatto"
+    },
+    "column": {
+      "en": "Column",
+      "it": "Colonna"
+    },
+    "columnListAsCsv": {
+      "en": "Column list as text",
+      "it": "Elenco delle colonne come testo"
+    },
+    "columnListSeparator": {
+      "en": "Field separator",
+      "it": "Separatore dei campi"
+    },
+    "confirmCancelEdit": {
+      "en": "Do you want to cancel all changes and close the editor?",
+      "it": "Vuoi annullare tutte le modifiche e chiudere l'editor?"
+    },
+    "copyAttachmentsOfSource": {
+      "en": "Copy attachments",
+      "it": "Copia gli allegati"
+    },
+    "copyAttachmentsOfSource-help": {
+      "en": "Copy all attachments from the source record to the new record",
+      "it": "Copia tutti gli allegati dal record di origine al nuovo record"
+    },
+    "createARecord": {
+      "en": "Create a record",
+      "it": "Crea un record"
+    },
+    "createCopyOf": {
+      "en": "Create copy",
+      "it": "Crea una copia"
+    },
+    "createMetadataForGroup": {
+      "en": "Publish for group editors",
+      "it": "Pubblica per gli editor del gruppo"
+    },
+    "createMetadataUniformResourceName": {
+      "en": "Metadata Uniform Resource Name",
+      "it": "Uniform Resource Name dei metadati"
+    },
+    "dateOnlyMode": {
+      "en": "Date",
+      "it": "Data"
+    },
+    "dateTimeMode": {
+      "en": "Date and time",
+      "it": "Data e ora"
+    },
+    "defineEditsHelp": {
+      "en": "Depending on the type of records selected, the list of fields that you can update may change. When editing a mandatory field like title, the field is updated. When editing a field which can contain multiple values, the new value is added.",
+      "it": "A seconda del tipo di record selezionati, l'elenco dei campi che puoi aggiornare può variare. Quando si modifica un campo obbligatorio come il titolo, il campo viene aggiornato. Quando si modifica un campo che può contenere più valori, il nuovo valore viene aggiunto."
+    },
+    "directoryEntry-removeError-referenced": {
+      "en": "You can't remove this subtemplate cause it is used in some records.",
+      "it": "Non puoi rimuovere questa voce di rubrica perché è utilizzata in alcuni record."
+    },
+    "directoryManagerError": {
+      "en": "Error when importing the full XML",
+      "it": "Errore durante l'importazione dell'XML completo"
+    },
+    "distributionPanel": {
+      "en": "Distributions",
+      "it": "Distribuzioni"
+    },
+    "draft": {
+      "en": "Working copy",
+      "it": "Copia di lavoro"
+    },
+    "draftCanNoBeATemplateOrMinorEdit": {
+      "en": "A draft cannot be a template and cannot use minor edit mode.",
+      "it": "Una bozza non può essere un modello e non può usare la modalità di modifica minore."
+    },
+    "errors": {
+      "en": "errors",
+      "it": "errori"
+    },
+    "esriRestServiceUrl": {
+      "en": "ESRI REST URL",
+      "it": "URL ESRI REST"
+    },
+    "externalResourceManagement": {
+      "en": "Click to go to external resource manager",
+      "it": "Clicca per accedere al gestore delle risorse esterne"
+    },
+    "featureCatReplace": {
+      "en": "Replace existing feature catalog?",
+      "it": "Sostituire il catalogo delle entità esistente?"
+    },
+    "fileStoreDuplicatedFilename": {
+      "en": "The filename is already used in the file store.",
+      "it": "Il nome del file è già utilizzato nell'archivio dei file."
+    },
+    "filestoreChooseAFile": {
+      "en": "or choose a file from the filestore",
+      "it": "oppure scegli un file dall'archivio dei file"
+    },
+    "filestoreUploadAFile": {
+      "en": "or upload a new file",
+      "it": "oppure carica un nuovo file"
+    },
+    "filestoreUploadFromUrl": {
+      "en": "or upload a file from a URL",
+      "it": "oppure carica un file da un URL"
+    },
+    "gn_add": {
+      "en": "Add the element or value (in all matching parents) or create it",
+      "it": "Aggiungi l'elemento o il valore (in tutti i genitori corrispondenti) o crealo"
+    },
+    "gn_replace": {
+      "en": "Replace the element or value (in all matching parents)",
+      "it": "Sostituisci l'elemento o il valore (in tutti i genitori corrispondenti)"
+    },
+    "hotkeyAccessManager": {
+      "en": "Access rights manager",
+      "it": "Gestione dei diritti di accesso"
+    },
+    "indexingErrors": {
+      "en": "Errors",
+      "it": "Errori"
+    },
+    "indexingIssues": {
+      "en": "Indexing issues",
+      "it": "Problemi di indicizzazione"
+    },
+    "indexingWarnings": {
+      "en": "Warnings",
+      "it": "Avvisi"
+    },
+    "inputGeometryHint": {
+      "en": "Paste a geometry here in the selected format and projection system.",
+      "it": "Incolla qui una geometria nel formato e nel sistema di proiezione selezionati."
+    },
+    "link-text": {
+      "en": "Link text",
+      "it": "Testo del collegamento"
+    },
+    "linkToMdNoRecordError": {
+      "en": "Select at least one record to link.",
+      "it": "Seleziona almeno un record da collegare."
+    },
+    "linkToSibling": {
+      "en": "Link to records",
+      "it": "Collegamento ad altri record"
+    },
+    "linkToXmlTab": {
+      "en": "Some kind of errors can be fixed using <a href=\"#/metadata/{{metadataId}}?tab=xml\">XML editor</a>.",
+      "it": "Alcuni tipi di errore possono essere corretti usando l'<a href=\"#/metadata/{{metadataId}}?tab=xml\">editor XML</a>."
+    },
+    "listOfValuesAsCsv": {
+      "en": "Value list as text",
+      "it": "Elenco dei valori come testo"
+    },
+    "listOfValuesSeparator": {
+      "en": "Field separator",
+      "it": "Separatore dei campi"
+    },
+    "localNetwork": {
+      "en": "Download (local network)",
+      "it": "Download (rete locale)"
+    },
+    "localNetworkRasterFile": {
+      "en": "Raster file",
+      "it": "File raster"
+    },
+    "localNetworkVectorFile": {
+      "en": "Vector file",
+      "it": "File vettoriale"
+    },
+    "mdq:DQ_AbsoluteExternalPositionalAccuracy": {
+      "en": "External position accuracy",
+      "it": "Accuratezza posizionale esterna"
+    },
+    "mdq:DQ_DomainConsistency": {
+      "en": "Domain consistency",
+      "it": "Coerenza del dominio"
+    },
+    "metadataDuplicatedField-altTitle": {
+      "en": "The metadata alternate title is used in another metadata record.",
+      "it": "Il titolo alternativo dei metadati è utilizzato in un altro record di metadati."
+    },
+    "metadataDuplicatedField-identifier": {
+      "en": "The metadata resource identifier is used in another metadata record.",
+      "it": "L'identificatore della risorsa dei metadati è utilizzato in un altro record di metadati."
+    },
+    "metadataDuplicatedField-title": {
+      "en": "The metadata title is used in another metadata record.",
+      "it": "Il titolo dei metadati è utilizzato in un altro record di metadati."
+    },
+    "noTemplatesAvailableContactAdmin": {
+      "en": "Warning! No metadata templates available. Please contact your administrator.",
+      "it": "Attenzione! Nessun modello di metadati disponibile. Contatta l'amministratore."
+    },
+    "notFoundInThesaurus": {
+      "en": "<strong>Warning! Keywords {{invalid}} not found in thesaurus.</strong> Others {{found}} were found in the thesaurus. 2 reasons: <ul><li>keywords in this record are in a language that is not in the current user interface language</li><li>keywords does not exists in the thesaurus</li></ul><strong>Those keywords will not be modified by this editing session</strong> unless you remove this thesaurus section.",
+      "it": "<strong>Attenzione! Le parole chiave {{invalid}} non sono state trovate nel thesaurus.</strong> Le altre {{found}} sono state trovate nel thesaurus. 2 possibili cause: <ul><li>le parole chiave di questo record sono in una lingua diversa da quella corrente dell'interfaccia utente</li><li>le parole chiave non esistono nel thesaurus</li></ul><strong>Queste parole chiave non verranno modificate in questa sessione di modifica</strong> a meno che non si rimuova questa sezione del thesaurus."
+    },
+    "onlineDiscoverArcGISTiled": {
+      "en": "View service ArcGIS (Tiled)",
+      "it": "Servizio di visualizzazione ArcGIS (Tiled)"
+    },
+    "onlineDiscoverArcGISTitle": {
+      "en": "Link to an ESRI service",
+      "it": "Collegamento a un servizio ESRI"
+    },
+    "onlineDiscoverWMSTitle": {
+      "en": "Link to a WMS service",
+      "it": "Collegamento a un servizio WMS"
+    },
+    "onlineDownloadINSPIREATOM": {
+      "en": "Download from ATOM feed",
+      "it": "Scarica da feed ATOM"
+    },
+    "onlinesrcUploadHelp": {
+      "en": "Drag & drop one resource here",
+      "it": "Trascina qui una risorsa"
+    },
+    "overwriteFile": {
+      "en": "Overwrite file if it exists",
+      "it": "Sovrascrivi il file se esiste"
+    },
+    "overwriteReplaceRecord": {
+      "en": "Delete and replace the existing record",
+      "it": "Elimina e sostituisci il record esistente"
+    },
+    "overwriteReplaceRecordHint": {
+      "en": "If checked, existing privileges and attachments on the existing record will be completely deleted. Otherwise, they are preserved and only the metadata document is updated.",
+      "it": "Se selezionato, i privilegi e gli allegati del record esistente verranno eliminati completamente. Altrimenti vengono mantenuti e viene aggiornato solo il documento di metadati."
+    },
+    "processNotFound": {
+      "en": "Process not found",
+      "it": "Processo non trovato"
+    },
+    "remoteAssociatedMetadataTitlePlaceholder": {
+      "en": "Remote associated metadata title",
+      "it": "Titolo dei metadati remoti associati"
+    },
+    "removeFileFromStoreConfirm": {
+      "en": "Do you really want to remove '{{url}}' from the file store? This will not remove references to this file in the metadata record. You have to update the record manually.",
+      "it": "Vuoi veramente rimuovere '{{url}}' dall'archivio dei file? I riferimenti a questo file nel record di metadati non verranno rimossi. Devi aggiornare il record manualmente."
+    },
+    "removeOnlinesrcConfirm": {
+      "en": "Do you really want to remove the link to '{{url}}'?",
+      "it": "Vuoi veramente rimuovere il collegamento a '{{url}}'?"
+    },
+    "removeThumbnailConfirm": {
+      "en": "Do you really want to remove the overview '{{url}}'?",
+      "it": "Vuoi veramente rimuovere la panoramica '{{url}}'?"
+    },
+    "renameResource": {
+      "en": "Rename resource",
+      "it": "Rinomina la risorsa"
+    },
+    "replaceColumns": {
+      "en": "Replace existing columns",
+      "it": "Sostituisci le colonne esistenti"
+    },
+    "replaceListOfValues": {
+      "en": "Replace existing list of values",
+      "it": "Sostituisci l'elenco di valori esistente"
+    },
+    "resetInvalidKeywords": {
+      "en": "Remove not found keywords only",
+      "it": "Rimuovi solo le parole chiave non trovate"
+    },
+    "resetKeywordsAnyway": {
+      "en": "Remove all keywords",
+      "it": "Rimuovi tutte le parole chiave"
+    },
+    "runServiceError": {
+      "en": "Error happened while calling service",
+      "it": "Si è verificato un errore durante la chiamata al servizio"
+    },
+    "saveAndApprove": {
+      "en": "Save and Approve",
+      "it": "Salva e approva"
+    },
+    "saveAndSubmit": {
+      "en": "Save and Submit",
+      "it": "Salva e invia"
+    },
+    "saveDraft": {
+      "en": "Save draft",
+      "it": "Salva la bozza"
+    },
+    "searchAcontact": {
+      "en": "Search for organisation or contact ...",
+      "it": "Cerca un'organizzazione o un contatto ..."
+    },
+    "searchAextent": {
+      "en": "Search for an extent ...",
+      "it": "Cerca un'estensione ..."
+    },
+    "searchAlogo": {
+      "en": "Search for a logo ...",
+      "it": "Cerca un logo ..."
+    },
+    "searchAreport": {
+      "en": "Search for a quality report ...",
+      "it": "Cerca un rapporto di qualità ..."
+    },
+    "searchAresourceConstraints": {
+      "en": "Search for a constraint statement ...",
+      "it": "Cerca una dichiarazione di vincolo ..."
+    },
+    "searchByTitle": {
+      "en": "Filter by title",
+      "it": "Filtra per titolo"
+    },
+    "serviceDetachedToCurrentRecord": {
+      "en": "Service detached from current record",
+      "it": "Servizio scollegato dal record corrente"
+    },
+    "showMessages": {
+      "en": "Show messages:",
+      "it": "Mostra messaggi:"
+    },
+    "status-no-status": {
+      "en": "Workflow not active",
+      "it": "Flusso di lavoro non attivo"
+    },
+    "success": {
+      "en": "success",
+      "it": "successo"
+    },
+    "successes": {
+      "en": "successes",
+      "it": "successi"
+    },
+    "suggest-add-info-from-wms": {
+      "en": "Update with view service info (bbox, crs, overview)",
+      "it": "Aggiorna con le informazioni del servizio di visualizzazione (bbox, crs, panoramica)"
+    },
+    "suggest-create-featurecatalogue-from-wfs": {
+      "en": "Add or replace data model",
+      "it": "Aggiungi o sostituisci il modello di dati"
+    },
+    "thumbnailMaker-help": {
+      "en": "All WMS layers registered in the metadata record are added to the map. Choose a layout, a scale, zoom to the area of interest to generate the thumbnail.",
+      "it": "Tutti gli strati WMS registrati nel record di metadati vengono aggiunti alla mappa. Scegli un layout, una scala ed esegui lo zoom sull'area di interesse per generare la miniatura."
+    },
+    "to-iso19115-3.2018-keyword": {
+      "en": "text",
+      "it": "testo"
+    },
+    "to-iso19115-3.2018-keyword-with-anchor-help": {
+      "en": "Useful for having an hyperlink on the keyword which usually is the keyword identifier. A gcx:Anchor element is used for each keywords.",
+      "it": "Utile per avere un collegamento ipertestuale sulla parola chiave, che di solito è l'identificatore della parola chiave. Per ogni parola chiave viene usato un elemento gcx:Anchor."
+    },
+    "tooManyRecordInSelForSearch": {
+      "en": "There are too many (ie. {{count}}) records in current selection to be displayed here as a full list. But the process will run on the current selection (see first tab).",
+      "it": "La selezione corrente contiene troppi record (cioè {{count}}) per essere visualizzata qui come elenco completo. Il processo verrà comunque eseguito sulla selezione corrente (vedi la prima scheda)."
+    },
+    "unsupportedFileExtension": {
+      "en": "Only files with XML, ZIP or MEF extensions are supported.",
+      "it": "Sono supportati solo i file con estensione XML, ZIP o MEF."
+    },
+    "updateDateStamp": {
+      "en": "Update the modification date in the metadata document (for example, gmd:dateStamp for ISO 19139)",
+      "it": "Aggiorna la data di modifica nel documento di metadati (ad esempio, gmd:dateStamp per ISO 19139)"
+    },
+    "validationErrorLabel": {
+      "en": "errors",
+      "it": "errori"
+    },
+    "validationServiceError": {
+      "en": "Server error",
+      "it": "Errore del server"
+    },
+    "validationServiceErrorDetail": {
+      "en": "More information about this issue can be found in the server logs.",
+      "it": "Ulteriori informazioni su questo problema sono disponibili nei log del server."
+    },
+    "validationServiceErrorHeader": {
+      "en": "Schematron error occurred, rules could not be verified.",
+      "it": "Si è verificato un errore Schematron, non è stato possibile verificare le regole."
+    },
+    "validationSuccessLabel": {
+      "en": "success",
+      "it": "successi"
+    },
+    "warning": {
+      "en": "warning",
+      "it": "avviso"
+    },
+    "warnings": {
+      "en": "warnings",
+      "it": "avvisi"
+    },
+    "wmsLayerName": {
+      "en": "Layer name",
+      "it": "Nome dello strato"
+    },
+    "wmsSelectedLayers": {
+      "en": "Selected layers",
+      "it": "Strati selezionati"
+    },
+    "wmsSelectedLayersNone": {
+      "en": "No layers selected",
+      "it": "Nessuno strato selezionato"
+    },
+    "youAreNotMemberOfAnyGroup": {
+      "en": "You are not editor of any groups, so you can't create new records. Ask the catalogue administrator to set your role to editor in at least one group.",
+      "it": "Non sei editor in nessun gruppo, quindi non puoi creare nuovi record. Chiedi all'amministratore del catalogo di assegnarti il ruolo di editor in almeno un gruppo."
+    }
+  },
+  "_missing": {
+    "Comments": {
+      "en": "Comments",
+      "it": "Commenti"
+    }
+  }
+}
